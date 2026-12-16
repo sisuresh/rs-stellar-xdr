@@ -8,6 +8,8 @@ use super::*;
 #[allow(clippy::large_enum_variant)]
 pub enum FeeBumpTransactionInnerTx {
     Tx(TransactionV1Envelope),
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TxV2(TransactionV2Envelope),
 }
 
 impl FeeBumpTransactionInnerTx {
@@ -16,6 +18,8 @@ impl FeeBumpTransactionInnerTx {
         #[allow(clippy::match_same_arms)]
         match self {
             Self::Tx(_) => EnvelopeType::Tx,
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TxV2(_) => EnvelopeType::TxV2,
         }
     }
 }
@@ -69,6 +73,10 @@ impl ConstWriter<'_> {
         match v {
             FeeBumpTransactionInnerTx::Tx(value) => {
                 self.write_type_transaction_v1_envelope(value);
+            }
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            FeeBumpTransactionInnerTx::TxV2(value) => {
+                self.write_type_transaction_v2_envelope(value);
             }
         }
     }

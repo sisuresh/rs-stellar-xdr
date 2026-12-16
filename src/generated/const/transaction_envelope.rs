@@ -10,6 +10,10 @@ pub enum TransactionEnvelope {
     TxV0(TransactionV0Envelope),
     Tx(TransactionV1Envelope),
     TxFeeBump(FeeBumpTransactionEnvelope),
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TxV2(TransactionV2Envelope),
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TxFeeBumpV2(FeeBumpTransactionV2Envelope),
 }
 
 impl TransactionEnvelope {
@@ -20,6 +24,10 @@ impl TransactionEnvelope {
             Self::TxV0(_) => EnvelopeType::TxV0,
             Self::Tx(_) => EnvelopeType::Tx,
             Self::TxFeeBump(_) => EnvelopeType::TxFeeBump,
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TxV2(_) => EnvelopeType::TxV2,
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TxFeeBumpV2(_) => EnvelopeType::TxFeeBumpV2,
         }
     }
 }
@@ -76,6 +84,14 @@ impl ConstWriter<'_> {
             }
             TransactionEnvelope::TxFeeBump(value) => {
                 self.write_type_fee_bump_transaction_envelope(value);
+            }
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TransactionEnvelope::TxV2(value) => {
+                self.write_type_transaction_v2_envelope(value);
+            }
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TransactionEnvelope::TxFeeBumpV2(value) => {
+                self.write_type_fee_bump_transaction_v2_envelope(value);
             }
         }
     }

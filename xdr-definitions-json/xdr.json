@@ -6904,7 +6904,7 @@
     {
       "kind": "enum",
       "name": "EnvelopeType",
-      "source": "enum EnvelopeType\n{\n    ENVELOPE_TYPE_TX_V0 = 0,\n    ENVELOPE_TYPE_SCP = 1,\n    ENVELOPE_TYPE_TX = 2,\n    ENVELOPE_TYPE_AUTH = 3,\n    ENVELOPE_TYPE_SCPVALUE = 4,\n    ENVELOPE_TYPE_TX_FEE_BUMP = 5,\n    ENVELOPE_TYPE_OP_ID = 6,\n    ENVELOPE_TYPE_POOL_REVOKE_OP_ID = 7,\n    ENVELOPE_TYPE_CONTRACT_ID = 8,\n    ENVELOPE_TYPE_SOROBAN_AUTHORIZATION = 9,\n    ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS = 10\n};",
+      "source": "enum EnvelopeType\n{\n    ENVELOPE_TYPE_TX_V0 = 0,\n    ENVELOPE_TYPE_SCP = 1,\n    ENVELOPE_TYPE_TX = 2,\n    ENVELOPE_TYPE_AUTH = 3,\n    ENVELOPE_TYPE_SCPVALUE = 4,\n    ENVELOPE_TYPE_TX_FEE_BUMP = 5,\n    ENVELOPE_TYPE_OP_ID = 6,\n    ENVELOPE_TYPE_POOL_REVOKE_OP_ID = 7,\n    ENVELOPE_TYPE_CONTRACT_ID = 8,\n    ENVELOPE_TYPE_SOROBAN_AUTHORIZATION = 9,\n    ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS = 10\n#ifdef CAP_0091_KEYED_SIGNATURES\n    ,\n    ENVELOPE_TYPE_TX_V2 = 11,\n    ENVELOPE_TYPE_TX_FEE_BUMP_V2 = 12\n#endif\n};",
       "file_index": 8,
       "member_prefix": "ENVELOPE_TYPE_",
       "members": [
@@ -14174,7 +14174,7 @@
       "kind": "union",
       "name": "FeeBumpTransactionInnerTx",
       "fixed_size": null,
-      "source": "union switch (EnvelopeType type)\n    {\n    case ENVELOPE_TYPE_TX:\n        TransactionV1Envelope v1;\n    }",
+      "source": "union switch (EnvelopeType type)\n    {\n    case ENVELOPE_TYPE_TX:\n        TransactionV1Envelope v1;\n#ifdef CAP_0091_KEYED_SIGNATURES\n    case ENVELOPE_TYPE_TX_V2:\n        TransactionV2Envelope v2;\n#endif\n    }",
       "file_index": 11,
       "discriminant": {
         "name": "type",
@@ -14226,7 +14226,7 @@
       "kind": "struct",
       "name": "FeeBumpTransaction",
       "fixed_size": null,
-      "source": "struct FeeBumpTransaction\n{\n    MuxedAccount feeSource;\n    int64 fee;\n    union switch (EnvelopeType type)\n    {\n    case ENVELOPE_TYPE_TX:\n        TransactionV1Envelope v1;\n    }\n    innerTx;\n    union switch (int v)\n    {\n    case 0:\n        void;\n    }\n    ext;\n};",
+      "source": "struct FeeBumpTransaction\n{\n    MuxedAccount feeSource;\n    int64 fee;\n    union switch (EnvelopeType type)\n    {\n    case ENVELOPE_TYPE_TX:\n        TransactionV1Envelope v1;\n#ifdef CAP_0091_KEYED_SIGNATURES\n    case ENVELOPE_TYPE_TX_V2:\n        TransactionV2Envelope v2;\n#endif\n    }\n    innerTx;\n    union switch (int v)\n    {\n    case 0:\n        void;\n    }\n    ext;\n};",
       "file_index": 11,
       "fields": [
         {
@@ -14290,7 +14290,7 @@
       "kind": "union",
       "name": "TransactionEnvelope",
       "fixed_size": null,
-      "source": "union TransactionEnvelope switch (EnvelopeType type)\n{\ncase ENVELOPE_TYPE_TX_V0:\n    TransactionV0Envelope v0;\ncase ENVELOPE_TYPE_TX:\n    TransactionV1Envelope v1;\ncase ENVELOPE_TYPE_TX_FEE_BUMP:\n    FeeBumpTransactionEnvelope feeBump;\n};",
+      "source": "union TransactionEnvelope switch (EnvelopeType type)\n{\ncase ENVELOPE_TYPE_TX_V0:\n    TransactionV0Envelope v0;\ncase ENVELOPE_TYPE_TX:\n    TransactionV1Envelope v1;\ncase ENVELOPE_TYPE_TX_FEE_BUMP:\n    FeeBumpTransactionEnvelope feeBump;\n#ifdef CAP_0091_KEYED_SIGNATURES\ncase ENVELOPE_TYPE_TX_V2:\n    TransactionV2Envelope v2;\ncase ENVELOPE_TYPE_TX_FEE_BUMP_V2:\n    FeeBumpTransactionV2Envelope feeBumpV2;\n#endif\n};",
       "file_index": 11,
       "discriminant": {
         "name": "type",

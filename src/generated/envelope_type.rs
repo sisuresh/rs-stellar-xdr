@@ -17,6 +17,11 @@ use super::*;
 ///     ENVELOPE_TYPE_CONTRACT_ID = 8,
 ///     ENVELOPE_TYPE_SOROBAN_AUTHORIZATION = 9,
 ///     ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS = 10
+/// #ifdef CAP_0091_KEYED_SIGNATURES
+///     ,
+///     ENVELOPE_TYPE_TX_V2 = 11,
+///     ENVELOPE_TYPE_TX_FEE_BUMP_V2 = 12
+/// #endif
 /// };
 /// ```
 ///
@@ -44,6 +49,10 @@ pub enum EnvelopeType {
     ContractId = 8,
     SorobanAuthorization = 9,
     SorobanAuthorizationWithAddress = 10,
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TxV2 = 11,
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TxFeeBumpV2 = 12,
 }
 
 impl EnvelopeType {
@@ -59,6 +68,10 @@ impl EnvelopeType {
         EnvelopeType::ContractId,
         EnvelopeType::SorobanAuthorization,
         EnvelopeType::SorobanAuthorizationWithAddress,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        EnvelopeType::TxV2,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        EnvelopeType::TxFeeBumpV2,
     ];
     pub const VARIANTS: [EnvelopeType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
@@ -81,6 +94,10 @@ impl EnvelopeType {
         "ContractId",
         "SorobanAuthorization",
         "SorobanAuthorizationWithAddress",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "TxV2",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "TxFeeBumpV2",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
@@ -106,6 +123,10 @@ impl EnvelopeType {
             Self::ContractId => "ContractId",
             Self::SorobanAuthorization => "SorobanAuthorization",
             Self::SorobanAuthorizationWithAddress => "SorobanAuthorizationWithAddress",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TxV2 => "TxV2",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TxFeeBumpV2 => "TxFeeBumpV2",
         }
     }
 
@@ -152,6 +173,10 @@ impl TryFrom<i32> for EnvelopeType {
             8 => EnvelopeType::ContractId,
             9 => EnvelopeType::SorobanAuthorization,
             10 => EnvelopeType::SorobanAuthorizationWithAddress,
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            11 => EnvelopeType::TxV2,
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            12 => EnvelopeType::TxFeeBumpV2,
             #[allow(unreachable_patterns)]
             _ => return Err(Error::Invalid),
         };

@@ -135,6 +135,60 @@ fn txfeebump() -> Result<(), Error> {
     Ok(())
 }
 
+#[cfg(feature = "cap_0091_keyed_signatures")]
+#[test]
+fn txv2_and_feebumpv2() -> Result<(), Error> {
+    use crate::{FeeBumpTransactionV2Envelope, TransactionV2Envelope};
+
+    let auth1 = create_soroban_auth_entry(1);
+    let auth2 = create_soroban_auth_entry(2);
+    let auth3 = create_soroban_auth_entry(3);
+
+    let invoke_op_some = create_invoke_host_op(&[auth1.clone(), auth2.clone()]);
+    let invoke_op_more = create_invoke_host_op(std::slice::from_ref(&auth3));
+    let invoke_op_none = create_invoke_host_op(&[]);
+    let other_op = create_payment_op();
+
+    let v2 = TransactionV2Envelope {
+        tx: Transaction {
+            source_account: MuxedAccount::Ed25519(Uint256([0; 32])),
+            fee: 100,
+            seq_num: SequenceNumber(1),
+            cond: Preconditions::None,
+            memo: Memo::None,
+            operations: [invoke_op_some, invoke_op_none, other_op, invoke_op_more]
+                .to_vec()
+                .try_into()?,
+            ext: TransactionExt::V0,
+        },
+        signatures: [].to_vec().try_into()?,
+    };
+
+    let mut tx = TransactionEnvelope::TxV2(v2.clone());
+    let tx_auths: Vec<_> = tx.auths().collect();
+    assert_eq!(tx_auths, [&auth1, &auth2, &auth3]);
+    #[allow(unused_mut)]
+    let mut tx_auths: Vec<_> = tx.auths_mut().collect();
+    assert_eq!(tx_auths, [&auth1, &auth2, &auth3]);
+
+    let mut tx = TransactionEnvelope::TxFeeBumpV2(FeeBumpTransactionV2Envelope {
+        tx: FeeBumpTransaction {
+            fee_source: MuxedAccount::Ed25519(Uint256([0; 32])),
+            fee: 200,
+            inner_tx: FeeBumpTransactionInnerTx::TxV2(v2),
+            ext: FeeBumpTransactionExt::V0,
+        },
+        signatures: [].to_vec().try_into()?,
+    });
+    let tx_auths: Vec<_> = tx.auths().collect();
+    assert_eq!(tx_auths, [&auth1, &auth2, &auth3]);
+    #[allow(unused_mut)]
+    let mut tx_auths: Vec<_> = tx.auths_mut().collect();
+    assert_eq!(tx_auths, [&auth1, &auth2, &auth3]);
+
+    Ok(())
+}
+
 fn create_soroban_auth_entry(id: u64) -> SorobanAuthorizationEntry {
     SorobanAuthorizationEntry {
         credentials: SorobanCredentials::SourceAccount,

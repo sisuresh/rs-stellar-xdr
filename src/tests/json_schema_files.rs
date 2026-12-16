@@ -59,6 +59,12 @@ fn arbitrary_json_validates_against_xdr_json_schema() {
     use arbitrary::Unstructured;
     use rand::{rngs::StdRng, RngCore, SeedableRng};
 
+    // xdr-json is generated with no XDR features, so it does not describe the
+    // types and arms they add.
+    if crate::VERSION.features.iter().any(|f| *f != "test_feature") {
+        return;
+    }
+
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("xdr-json");
     // Each type is independent, so check them in parallel.
     let failures: Vec<String> = std::thread::scope(|scope| {

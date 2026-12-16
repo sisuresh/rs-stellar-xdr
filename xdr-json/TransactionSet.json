@@ -667,7 +667,7 @@
       ]
     },
     "FeeBumpTransaction": {
-      "description": "FeeBumpTransaction is an XDR Struct defined as:\n\n```text struct FeeBumpTransaction { MuxedAccount feeSource; int64 fee; union switch (EnvelopeType type) { case ENVELOPE_TYPE_TX: TransactionV1Envelope v1; } innerTx; union switch (int v) { case 0: void; } ext; }; ```",
+      "description": "FeeBumpTransaction is an XDR Struct defined as:\n\n```text struct FeeBumpTransaction { MuxedAccount feeSource; int64 fee; union switch (EnvelopeType type) { case ENVELOPE_TYPE_TX: TransactionV1Envelope v1; #ifdef CAP_0091_KEYED_SIGNATURES case ENVELOPE_TYPE_TX_V2: TransactionV2Envelope v2; #endif } innerTx; union switch (int v) { case 0: void; } ext; }; ```",
       "type": "object",
       "required": [
         "ext",
@@ -718,7 +718,7 @@
       ]
     },
     "FeeBumpTransactionInnerTx": {
-      "description": "FeeBumpTransactionInnerTx is an XDR NestedUnion defined as:\n\n```text union switch (EnvelopeType type) { case ENVELOPE_TYPE_TX: TransactionV1Envelope v1; } ```",
+      "description": "FeeBumpTransactionInnerTx is an XDR NestedUnion defined as:\n\n```text union switch (EnvelopeType type) { case ENVELOPE_TYPE_TX: TransactionV1Envelope v1; #ifdef CAP_0091_KEYED_SIGNATURES case ENVELOPE_TYPE_TX_V2: TransactionV2Envelope v2; #endif } ```",
       "oneOf": [
         {
           "type": "object",
@@ -2910,7 +2910,7 @@
       }
     },
     "TransactionEnvelope": {
-      "description": "TransactionEnvelope is an XDR Union defined as:\n\n```text union TransactionEnvelope switch (EnvelopeType type) { case ENVELOPE_TYPE_TX_V0: TransactionV0Envelope v0; case ENVELOPE_TYPE_TX: TransactionV1Envelope v1; case ENVELOPE_TYPE_TX_FEE_BUMP: FeeBumpTransactionEnvelope feeBump; }; ```",
+      "description": "TransactionEnvelope is an XDR Union defined as:\n\n```text union TransactionEnvelope switch (EnvelopeType type) { case ENVELOPE_TYPE_TX_V0: TransactionV0Envelope v0; case ENVELOPE_TYPE_TX: TransactionV1Envelope v1; case ENVELOPE_TYPE_TX_FEE_BUMP: FeeBumpTransactionEnvelope feeBump; #ifdef CAP_0091_KEYED_SIGNATURES case ENVELOPE_TYPE_TX_V2: TransactionV2Envelope v2; case ENVELOPE_TYPE_TX_FEE_BUMP_V2: FeeBumpTransactionV2Envelope feeBumpV2; #endif }; ```",
       "oneOf": [
         {
           "type": "object",

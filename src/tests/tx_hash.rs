@@ -117,3 +117,74 @@ fn test_fee_bump_transaction_hash() -> Result<(), crate::Error> {
 
     Ok(())
 }
+
+#[cfg(feature = "cap_0091_keyed_signatures")]
+#[test]
+fn test_transaction_v2_hashes_like_v1() -> Result<(), crate::Error> {
+    use crate::{
+        Ed25519KeyedSignature, FeeBumpTransactionV2Envelope, TransactionSignature,
+        TransactionV2Envelope,
+    };
+
+    let tx = Transaction {
+        source_account: MuxedAccount::Ed25519(Uint256([0; 32])),
+        fee: 100,
+        seq_num: SequenceNumber(1),
+        cond: Preconditions::None,
+        operations: [].try_into()?,
+        memo: Memo::Text("inner".as_bytes().try_into()?),
+        ext: TransactionExt::V0,
+    };
+    let v1 = TransactionV1Envelope {
+        tx: tx.clone(),
+        signatures: [].try_into()?,
+    };
+    let v2 = TransactionV2Envelope {
+        tx,
+        signatures: [TransactionSignature::Ed25519(Ed25519KeyedSignature {
+            ed25519: Uint256([1; 32]),
+            signature: [2; 64],
+        })]
+        .try_into()?,
+    };
+    let v1_hash = "9f8bd4d2b3bb1ad9b4aac192fd4ee430a12862115d4464b904b4836ab2a60a35";
+    assert_eq!(hex::encode(v1.hash(NETWORK_ID)?), v1_hash);
+    assert_eq!(
+        hex::encode(TransactionEnvelope::TxV2(v2.clone()).hash(NETWORK_ID)?),
+        v1_hash
+    );
+    assert_eq!(
+        hex::encode(FeeBumpTransactionInnerTx::TxV2(v2.clone()).hash(NETWORK_ID)?),
+        v1_hash
+    );
+
+    let fee_bump_tx = FeeBumpTransaction {
+        fee_source: MuxedAccount::Ed25519(Uint256([0; 32])),
+        fee: 200,
+        inner_tx: FeeBumpTransactionInnerTx::Tx(v1),
+        ext: crate::FeeBumpTransactionExt::V0,
+    };
+    let fee_bump_v2_env = TransactionEnvelope::TxFeeBumpV2(FeeBumpTransactionV2Envelope {
+        tx: fee_bump_tx.clone(),
+        signatures: [].try_into()?,
+    });
+    assert_eq!(
+        hex::encode(fee_bump_v2_env.hash(NETWORK_ID)?),
+        "93136bdb126dfda1154143c5e16894fc9ccad41c1a54ed1f8dc8ed0964d53330"
+    );
+
+    let fee_bump_v2_inner = FeeBumpTransaction {
+        inner_tx: FeeBumpTransactionInnerTx::TxV2(v2),
+        ..fee_bump_tx
+    };
+    assert_eq!(
+        TransactionEnvelope::TxFeeBumpV2(FeeBumpTransactionV2Envelope {
+            tx: fee_bump_v2_inner.clone(),
+            signatures: [].try_into()?,
+        })
+        .hash(NETWORK_ID)?,
+        fee_bump_v2_inner.hash(NETWORK_ID)?
+    );
+
+    Ok(())
+}

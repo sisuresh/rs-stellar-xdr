@@ -3,6 +3,8 @@ use super::{
     InvokeHostFunctionOp, Operation, OperationBody, SorobanAuthorizationEntry, Transaction,
     TransactionEnvelope, TransactionV0, TransactionV0Envelope, TransactionV1Envelope, VecM,
 };
+#[cfg(feature = "cap_0091_keyed_signatures")]
+use super::{FeeBumpTransactionV2Envelope, TransactionV2Envelope};
 
 impl TransactionEnvelope {
     pub fn auths(&self) -> FlatMapOperationToSorobanAuthorizationEntryIter<'_> {
@@ -10,6 +12,10 @@ impl TransactionEnvelope {
             TransactionEnvelope::TxV0(e) => e.auths(),
             TransactionEnvelope::Tx(e) => e.auths(),
             TransactionEnvelope::TxFeeBump(e) => e.auths(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TransactionEnvelope::TxV2(e) => e.auths(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TransactionEnvelope::TxFeeBumpV2(e) => e.auths(),
         }
     }
 
@@ -19,11 +25,27 @@ impl TransactionEnvelope {
             TransactionEnvelope::TxV0(e) => e.auths_mut(),
             TransactionEnvelope::Tx(e) => e.auths_mut(),
             TransactionEnvelope::TxFeeBump(e) => e.auths_mut(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TransactionEnvelope::TxV2(e) => e.auths_mut(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TransactionEnvelope::TxFeeBumpV2(e) => e.auths_mut(),
         }
     }
 }
 
 impl FeeBumpTransactionEnvelope {
+    pub fn auths(&self) -> FlatMapOperationToSorobanAuthorizationEntryIter<'_> {
+        self.tx.auths()
+    }
+
+    #[cfg(feature = "alloc")]
+    pub fn auths_mut(&mut self) -> FlatMapOperationToSorobanAuthorizationEntryIterMut<'_> {
+        self.tx.auths_mut()
+    }
+}
+
+#[cfg(feature = "cap_0091_keyed_signatures")]
+impl FeeBumpTransactionV2Envelope {
     pub fn auths(&self) -> FlatMapOperationToSorobanAuthorizationEntryIter<'_> {
         self.tx.auths()
     }
@@ -49,6 +71,8 @@ impl FeeBumpTransactionInnerTx {
     pub fn auths(&self) -> FlatMapOperationToSorobanAuthorizationEntryIter<'_> {
         match self {
             FeeBumpTransactionInnerTx::Tx(e) => e.auths(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            FeeBumpTransactionInnerTx::TxV2(e) => e.auths(),
         }
     }
 
@@ -56,11 +80,25 @@ impl FeeBumpTransactionInnerTx {
     pub fn auths_mut(&mut self) -> FlatMapOperationToSorobanAuthorizationEntryIterMut<'_> {
         match self {
             FeeBumpTransactionInnerTx::Tx(e) => e.auths_mut(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            FeeBumpTransactionInnerTx::TxV2(e) => e.auths_mut(),
         }
     }
 }
 
 impl TransactionV1Envelope {
+    pub fn auths(&self) -> FlatMapOperationToSorobanAuthorizationEntryIter<'_> {
+        self.tx.auths()
+    }
+
+    #[cfg(feature = "alloc")]
+    pub fn auths_mut(&mut self) -> FlatMapOperationToSorobanAuthorizationEntryIterMut<'_> {
+        self.tx.auths_mut()
+    }
+}
+
+#[cfg(feature = "cap_0091_keyed_signatures")]
+impl TransactionV2Envelope {
     pub fn auths(&self) -> FlatMapOperationToSorobanAuthorizationEntryIter<'_> {
         self.tx.auths()
     }

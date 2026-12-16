@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema",
   "title": "FeeBumpTransactionInnerTx",
-  "description": "FeeBumpTransactionInnerTx is an XDR NestedUnion defined as:\n\n```text union switch (EnvelopeType type) { case ENVELOPE_TYPE_TX: TransactionV1Envelope v1; } ```",
+  "description": "FeeBumpTransactionInnerTx is an XDR NestedUnion defined as:\n\n```text union switch (EnvelopeType type) { case ENVELOPE_TYPE_TX: TransactionV1Envelope v1; #ifdef CAP_0091_KEYED_SIGNATURES case ENVELOPE_TYPE_TX_V2: TransactionV2Envelope v2; #endif } ```",
   "oneOf": [
     {
       "type": "object",

@@ -12,6 +12,12 @@ use super::*;
 ///     TransactionV1Envelope v1;
 /// case ENVELOPE_TYPE_TX_FEE_BUMP:
 ///     FeeBumpTransactionEnvelope feeBump;
+/// #ifdef CAP_0091_KEYED_SIGNATURES
+/// case ENVELOPE_TYPE_TX_V2:
+///     TransactionV2Envelope v2;
+/// case ENVELOPE_TYPE_TX_FEE_BUMP_V2:
+///     FeeBumpTransactionV2Envelope feeBumpV2;
+/// #endif
 /// };
 /// ```
 ///
@@ -31,6 +37,10 @@ pub enum TransactionEnvelope {
     TxV0(TransactionV0Envelope),
     Tx(TransactionV1Envelope),
     TxFeeBump(FeeBumpTransactionEnvelope),
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TxV2(TransactionV2Envelope),
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TxFeeBumpV2(FeeBumpTransactionV2Envelope),
 }
 
 impl TransactionEnvelope {
@@ -38,6 +48,10 @@ impl TransactionEnvelope {
         EnvelopeType::TxV0,
         EnvelopeType::Tx,
         EnvelopeType::TxFeeBump,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        EnvelopeType::TxV2,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        EnvelopeType::TxFeeBumpV2,
     ];
     pub const VARIANTS: [EnvelopeType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
@@ -48,7 +62,15 @@ impl TransactionEnvelope {
         }
         arr
     };
-    const _VARIANTS_STR: &[&str] = &["TxV0", "Tx", "TxFeeBump"];
+    const _VARIANTS_STR: &[&str] = &[
+        "TxV0",
+        "Tx",
+        "TxFeeBump",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "TxV2",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "TxFeeBumpV2",
+    ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
         let mut i = 1;
@@ -65,6 +87,10 @@ impl TransactionEnvelope {
             Self::TxV0(_) => "TxV0",
             Self::Tx(_) => "Tx",
             Self::TxFeeBump(_) => "TxFeeBump",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TxV2(_) => "TxV2",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TxFeeBumpV2(_) => "TxFeeBumpV2",
         }
     }
 
@@ -75,6 +101,10 @@ impl TransactionEnvelope {
             Self::TxV0(_) => EnvelopeType::TxV0,
             Self::Tx(_) => EnvelopeType::Tx,
             Self::TxFeeBump(_) => EnvelopeType::TxFeeBump,
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TxV2(_) => EnvelopeType::TxV2,
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TxFeeBumpV2(_) => EnvelopeType::TxFeeBumpV2,
         }
     }
 
@@ -118,6 +148,12 @@ impl ReadXdr for TransactionEnvelope {
                 EnvelopeType::TxFeeBump => {
                     Self::TxFeeBump(FeeBumpTransactionEnvelope::read_xdr(r)?)
                 }
+                #[cfg(feature = "cap_0091_keyed_signatures")]
+                EnvelopeType::TxV2 => Self::TxV2(TransactionV2Envelope::read_xdr(r)?),
+                #[cfg(feature = "cap_0091_keyed_signatures")]
+                EnvelopeType::TxFeeBumpV2 => {
+                    Self::TxFeeBumpV2(FeeBumpTransactionV2Envelope::read_xdr(r)?)
+                }
                 #[allow(unreachable_patterns)]
                 _ => return Err(Error::Invalid),
             };
@@ -136,6 +172,10 @@ impl WriteXdr for TransactionEnvelope {
                 Self::TxV0(v) => v.write_xdr(w)?,
                 Self::Tx(v) => v.write_xdr(w)?,
                 Self::TxFeeBump(v) => v.write_xdr(w)?,
+                #[cfg(feature = "cap_0091_keyed_signatures")]
+                Self::TxV2(v) => v.write_xdr(w)?,
+                #[cfg(feature = "cap_0091_keyed_signatures")]
+                Self::TxFeeBumpV2(v) => v.write_xdr(w)?,
             };
             Ok(())
         })

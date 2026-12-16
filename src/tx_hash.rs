@@ -5,6 +5,8 @@ use super::{
     TransactionSignaturePayloadTaggedTransaction, TransactionV0, TransactionV0Envelope,
     TransactionV1Envelope, WriteXdr,
 };
+#[cfg(feature = "cap_0091_keyed_signatures")]
+use super::{FeeBumpTransactionV2Envelope, TransactionV2Envelope};
 
 use sha2::{Digest, Sha256};
 
@@ -27,6 +29,10 @@ impl TransactionEnvelope {
             TransactionEnvelope::TxV0(e) => e.hash(network_id),
             TransactionEnvelope::Tx(e) => e.hash(network_id),
             TransactionEnvelope::TxFeeBump(e) => e.hash(network_id),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TransactionEnvelope::TxV2(e) => e.hash(network_id),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TransactionEnvelope::TxFeeBumpV2(e) => e.hash(network_id),
         }
     }
 }
@@ -52,6 +58,26 @@ impl TransactionV0Envelope {
 
 impl TransactionV1Envelope {
     /// Computes the hash of the V1 transaction envelope.
+    ///
+    /// # Arguments
+    ///
+    /// * `network_id` - The network ID to include in the hash computation.
+    ///
+    /// # Returns
+    ///
+    /// The transaction hash.
+    ///
+    /// # Errors
+    ///
+    /// If there is any issue serializing to XDR.
+    pub fn hash(&self, network_id: [u8; 32]) -> Result<[u8; 32], super::Error> {
+        self.tx.hash(network_id)
+    }
+}
+
+#[cfg(feature = "cap_0091_keyed_signatures")]
+impl TransactionV2Envelope {
+    /// Computes the hash of the V2 transaction envelope.
     ///
     /// # Arguments
     ///
@@ -107,6 +133,26 @@ impl FeeBumpTransactionEnvelope {
     }
 }
 
+#[cfg(feature = "cap_0091_keyed_signatures")]
+impl FeeBumpTransactionV2Envelope {
+    /// Computes the hash of the V2 fee bump transaction envelope.
+    ///
+    /// # Arguments
+    ///
+    /// * `network_id` - The network ID to include in the hash computation.
+    ///
+    /// # Returns
+    ///
+    /// The transaction hash.
+    ///
+    /// # Errors
+    ///
+    /// If there is any issue serializing to XDR.
+    pub fn hash(&self, network_id: [u8; 32]) -> Result<[u8; 32], super::Error> {
+        self.tx.hash(network_id)
+    }
+}
+
 impl FeeBumpTransactionInnerTx {
     /// Computes the hash of the fee bump transaction inner tx.
     ///
@@ -124,6 +170,8 @@ impl FeeBumpTransactionInnerTx {
     pub fn hash(&self, network_id: [u8; 32]) -> Result<[u8; 32], super::Error> {
         match self {
             Self::Tx(inner_tx) => inner_tx.hash(network_id),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TxV2(inner_tx) => inner_tx.hash(network_id),
         }
     }
 }

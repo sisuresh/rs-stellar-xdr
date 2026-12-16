@@ -374,10 +374,20 @@ pub enum TypeVariant {
     Transaction,
     TransactionExt,
     TransactionV1Envelope,
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TransactionSignatureType,
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    Ed25519KeyedSignature,
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TransactionSignature,
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TransactionV2Envelope,
     FeeBumpTransaction,
     FeeBumpTransactionInnerTx,
     FeeBumpTransactionExt,
     FeeBumpTransactionEnvelope,
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    FeeBumpTransactionV2Envelope,
     TransactionEnvelope,
     TransactionSignaturePayload,
     TransactionSignaturePayloadTaggedTransaction,
@@ -854,10 +864,20 @@ impl TypeVariant {
         TypeVariant::Transaction,
         TypeVariant::TransactionExt,
         TypeVariant::TransactionV1Envelope,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        TypeVariant::TransactionSignatureType,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        TypeVariant::Ed25519KeyedSignature,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        TypeVariant::TransactionSignature,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        TypeVariant::TransactionV2Envelope,
         TypeVariant::FeeBumpTransaction,
         TypeVariant::FeeBumpTransactionInnerTx,
         TypeVariant::FeeBumpTransactionExt,
         TypeVariant::FeeBumpTransactionEnvelope,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        TypeVariant::FeeBumpTransactionV2Envelope,
         TypeVariant::TransactionEnvelope,
         TypeVariant::TransactionSignaturePayload,
         TypeVariant::TransactionSignaturePayloadTaggedTransaction,
@@ -1340,10 +1360,20 @@ impl TypeVariant {
         "Transaction",
         "TransactionExt",
         "TransactionV1Envelope",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "TransactionSignatureType",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "Ed25519KeyedSignature",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "TransactionSignature",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "TransactionV2Envelope",
         "FeeBumpTransaction",
         "FeeBumpTransactionInnerTx",
         "FeeBumpTransactionExt",
         "FeeBumpTransactionEnvelope",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "FeeBumpTransactionV2Envelope",
         "TransactionEnvelope",
         "TransactionSignaturePayload",
         "TransactionSignaturePayloadTaggedTransaction",
@@ -1844,10 +1874,20 @@ impl TypeVariant {
             Self::Transaction => "Transaction",
             Self::TransactionExt => "TransactionExt",
             Self::TransactionV1Envelope => "TransactionV1Envelope",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionSignatureType => "TransactionSignatureType",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::Ed25519KeyedSignature => "Ed25519KeyedSignature",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionSignature => "TransactionSignature",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionV2Envelope => "TransactionV2Envelope",
             Self::FeeBumpTransaction => "FeeBumpTransaction",
             Self::FeeBumpTransactionInnerTx => "FeeBumpTransactionInnerTx",
             Self::FeeBumpTransactionExt => "FeeBumpTransactionExt",
             Self::FeeBumpTransactionEnvelope => "FeeBumpTransactionEnvelope",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::FeeBumpTransactionV2Envelope => "FeeBumpTransactionV2Envelope",
             Self::TransactionEnvelope => "TransactionEnvelope",
             Self::TransactionSignaturePayload => "TransactionSignaturePayload",
             Self::TransactionSignaturePayloadTaggedTransaction => {
@@ -2487,6 +2527,16 @@ impl TypeVariant {
             Self::Transaction => gen.into_root_schema_for::<Transaction>(),
             Self::TransactionExt => gen.into_root_schema_for::<TransactionExt>(),
             Self::TransactionV1Envelope => gen.into_root_schema_for::<TransactionV1Envelope>(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionSignatureType => {
+                gen.into_root_schema_for::<TransactionSignatureType>()
+            }
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::Ed25519KeyedSignature => gen.into_root_schema_for::<Ed25519KeyedSignature>(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionSignature => gen.into_root_schema_for::<TransactionSignature>(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionV2Envelope => gen.into_root_schema_for::<TransactionV2Envelope>(),
             Self::FeeBumpTransaction => gen.into_root_schema_for::<FeeBumpTransaction>(),
             Self::FeeBumpTransactionInnerTx => {
                 gen.into_root_schema_for::<FeeBumpTransactionInnerTx>()
@@ -2494,6 +2544,10 @@ impl TypeVariant {
             Self::FeeBumpTransactionExt => gen.into_root_schema_for::<FeeBumpTransactionExt>(),
             Self::FeeBumpTransactionEnvelope => {
                 gen.into_root_schema_for::<FeeBumpTransactionEnvelope>()
+            }
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::FeeBumpTransactionV2Envelope => {
+                gen.into_root_schema_for::<FeeBumpTransactionV2Envelope>()
             }
             Self::TransactionEnvelope => gen.into_root_schema_for::<TransactionEnvelope>(),
             Self::TransactionSignaturePayload => {
@@ -3093,10 +3147,20 @@ impl core::str::FromStr for TypeVariant {
             "Transaction" => Ok(Self::Transaction),
             "TransactionExt" => Ok(Self::TransactionExt),
             "TransactionV1Envelope" => Ok(Self::TransactionV1Envelope),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            "TransactionSignatureType" => Ok(Self::TransactionSignatureType),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            "Ed25519KeyedSignature" => Ok(Self::Ed25519KeyedSignature),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            "TransactionSignature" => Ok(Self::TransactionSignature),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            "TransactionV2Envelope" => Ok(Self::TransactionV2Envelope),
             "FeeBumpTransaction" => Ok(Self::FeeBumpTransaction),
             "FeeBumpTransactionInnerTx" => Ok(Self::FeeBumpTransactionInnerTx),
             "FeeBumpTransactionExt" => Ok(Self::FeeBumpTransactionExt),
             "FeeBumpTransactionEnvelope" => Ok(Self::FeeBumpTransactionEnvelope),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            "FeeBumpTransactionV2Envelope" => Ok(Self::FeeBumpTransactionV2Envelope),
             "TransactionEnvelope" => Ok(Self::TransactionEnvelope),
             "TransactionSignaturePayload" => Ok(Self::TransactionSignaturePayload),
             "TransactionSignaturePayloadTaggedTransaction" => {
@@ -3593,10 +3657,20 @@ pub enum Type {
     Transaction(Box<Transaction>),
     TransactionExt(Box<TransactionExt>),
     TransactionV1Envelope(Box<TransactionV1Envelope>),
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TransactionSignatureType(Box<TransactionSignatureType>),
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    Ed25519KeyedSignature(Box<Ed25519KeyedSignature>),
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TransactionSignature(Box<TransactionSignature>),
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TransactionV2Envelope(Box<TransactionV2Envelope>),
     FeeBumpTransaction(Box<FeeBumpTransaction>),
     FeeBumpTransactionInnerTx(Box<FeeBumpTransactionInnerTx>),
     FeeBumpTransactionExt(Box<FeeBumpTransactionExt>),
     FeeBumpTransactionEnvelope(Box<FeeBumpTransactionEnvelope>),
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    FeeBumpTransactionV2Envelope(Box<FeeBumpTransactionV2Envelope>),
     TransactionEnvelope(Box<TransactionEnvelope>),
     TransactionSignaturePayload(Box<TransactionSignaturePayload>),
     TransactionSignaturePayloadTaggedTransaction(Box<TransactionSignaturePayloadTaggedTransaction>),
@@ -4073,10 +4147,20 @@ impl Type {
         TypeVariant::Transaction,
         TypeVariant::TransactionExt,
         TypeVariant::TransactionV1Envelope,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        TypeVariant::TransactionSignatureType,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        TypeVariant::Ed25519KeyedSignature,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        TypeVariant::TransactionSignature,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        TypeVariant::TransactionV2Envelope,
         TypeVariant::FeeBumpTransaction,
         TypeVariant::FeeBumpTransactionInnerTx,
         TypeVariant::FeeBumpTransactionExt,
         TypeVariant::FeeBumpTransactionEnvelope,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        TypeVariant::FeeBumpTransactionV2Envelope,
         TypeVariant::TransactionEnvelope,
         TypeVariant::TransactionSignaturePayload,
         TypeVariant::TransactionSignaturePayloadTaggedTransaction,
@@ -4559,10 +4643,20 @@ impl Type {
         "Transaction",
         "TransactionExt",
         "TransactionV1Envelope",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "TransactionSignatureType",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "Ed25519KeyedSignature",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "TransactionSignature",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "TransactionV2Envelope",
         "FeeBumpTransaction",
         "FeeBumpTransactionInnerTx",
         "FeeBumpTransactionExt",
         "FeeBumpTransactionEnvelope",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "FeeBumpTransactionV2Envelope",
         "TransactionEnvelope",
         "TransactionSignaturePayload",
         "TransactionSignaturePayloadTaggedTransaction",
@@ -6263,6 +6357,30 @@ impl Type {
                     TransactionV1Envelope::read_xdr(r)?,
                 )))
             }),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignatureType => r.with_limited_depth(|r| {
+                Ok(Self::TransactionSignatureType(Box::new(
+                    TransactionSignatureType::read_xdr(r)?,
+                )))
+            }),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::Ed25519KeyedSignature => r.with_limited_depth(|r| {
+                Ok(Self::Ed25519KeyedSignature(Box::new(
+                    Ed25519KeyedSignature::read_xdr(r)?,
+                )))
+            }),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignature => r.with_limited_depth(|r| {
+                Ok(Self::TransactionSignature(Box::new(
+                    TransactionSignature::read_xdr(r)?,
+                )))
+            }),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionV2Envelope => r.with_limited_depth(|r| {
+                Ok(Self::TransactionV2Envelope(Box::new(
+                    TransactionV2Envelope::read_xdr(r)?,
+                )))
+            }),
             TypeVariant::FeeBumpTransaction => r.with_limited_depth(|r| {
                 Ok(Self::FeeBumpTransaction(Box::new(
                     FeeBumpTransaction::read_xdr(r)?,
@@ -6281,6 +6399,12 @@ impl Type {
             TypeVariant::FeeBumpTransactionEnvelope => r.with_limited_depth(|r| {
                 Ok(Self::FeeBumpTransactionEnvelope(Box::new(
                     FeeBumpTransactionEnvelope::read_xdr(r)?,
+                )))
+            }),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::FeeBumpTransactionV2Envelope => r.with_limited_depth(|r| {
+                Ok(Self::FeeBumpTransactionV2Envelope(Box::new(
+                    FeeBumpTransactionV2Envelope::read_xdr(r)?,
                 )))
             }),
             TypeVariant::TransactionEnvelope => r.with_limited_depth(|r| {
@@ -8371,6 +8495,26 @@ impl Type {
                 ReadXdrIter::<_, TransactionV1Envelope>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::TransactionV1Envelope(Box::new(t)))),
             ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignatureType => Box::new(
+                ReadXdrIter::<_, TransactionSignatureType>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::TransactionSignatureType(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::Ed25519KeyedSignature => Box::new(
+                ReadXdrIter::<_, Ed25519KeyedSignature>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::Ed25519KeyedSignature(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignature => Box::new(
+                ReadXdrIter::<_, TransactionSignature>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::TransactionSignature(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionV2Envelope => Box::new(
+                ReadXdrIter::<_, TransactionV2Envelope>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::TransactionV2Envelope(Box::new(t)))),
+            ),
             TypeVariant::FeeBumpTransaction => Box::new(
                 ReadXdrIter::<_, FeeBumpTransaction>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::FeeBumpTransaction(Box::new(t)))),
@@ -8386,6 +8530,11 @@ impl Type {
             TypeVariant::FeeBumpTransactionEnvelope => Box::new(
                 ReadXdrIter::<_, FeeBumpTransactionEnvelope>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::FeeBumpTransactionEnvelope(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::FeeBumpTransactionV2Envelope => Box::new(
+                ReadXdrIter::<_, FeeBumpTransactionV2Envelope>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::FeeBumpTransactionV2Envelope(Box::new(t)))),
             ),
             TypeVariant::TransactionEnvelope => Box::new(
                 ReadXdrIter::<_, TransactionEnvelope>::new(&mut r.inner, r.limits.clone())
@@ -10655,6 +10804,29 @@ impl Type {
                 ReadXdrIter::<_, Frame<TransactionV1Envelope>>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::TransactionV1Envelope(Box::new(t.0)))),
             ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignatureType => Box::new(
+                ReadXdrIter::<_, Frame<TransactionSignatureType>>::new(
+                    &mut r.inner,
+                    r.limits.clone(),
+                )
+                .map(|r| r.map(|t| Self::TransactionSignatureType(Box::new(t.0)))),
+            ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::Ed25519KeyedSignature => Box::new(
+                ReadXdrIter::<_, Frame<Ed25519KeyedSignature>>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::Ed25519KeyedSignature(Box::new(t.0)))),
+            ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignature => Box::new(
+                ReadXdrIter::<_, Frame<TransactionSignature>>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::TransactionSignature(Box::new(t.0)))),
+            ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionV2Envelope => Box::new(
+                ReadXdrIter::<_, Frame<TransactionV2Envelope>>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::TransactionV2Envelope(Box::new(t.0)))),
+            ),
             TypeVariant::FeeBumpTransaction => Box::new(
                 ReadXdrIter::<_, Frame<FeeBumpTransaction>>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::FeeBumpTransaction(Box::new(t.0)))),
@@ -10676,6 +10848,14 @@ impl Type {
                     r.limits.clone(),
                 )
                 .map(|r| r.map(|t| Self::FeeBumpTransactionEnvelope(Box::new(t.0)))),
+            ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::FeeBumpTransactionV2Envelope => Box::new(
+                ReadXdrIter::<_, Frame<FeeBumpTransactionV2Envelope>>::new(
+                    &mut r.inner,
+                    r.limits.clone(),
+                )
+                .map(|r| r.map(|t| Self::FeeBumpTransactionV2Envelope(Box::new(t.0)))),
             ),
             TypeVariant::TransactionEnvelope => Box::new(
                 ReadXdrIter::<_, Frame<TransactionEnvelope>>::new(&mut r.inner, r.limits.clone())
@@ -12740,6 +12920,26 @@ impl Type {
                 ReadXdrIter::<_, TransactionV1Envelope>::new(dec, r.limits.clone())
                     .map(|r| r.map(|t| Self::TransactionV1Envelope(Box::new(t)))),
             ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignatureType => Box::new(
+                ReadXdrIter::<_, TransactionSignatureType>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::TransactionSignatureType(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::Ed25519KeyedSignature => Box::new(
+                ReadXdrIter::<_, Ed25519KeyedSignature>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::Ed25519KeyedSignature(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignature => Box::new(
+                ReadXdrIter::<_, TransactionSignature>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::TransactionSignature(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionV2Envelope => Box::new(
+                ReadXdrIter::<_, TransactionV2Envelope>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::TransactionV2Envelope(Box::new(t)))),
+            ),
             TypeVariant::FeeBumpTransaction => Box::new(
                 ReadXdrIter::<_, FeeBumpTransaction>::new(dec, r.limits.clone())
                     .map(|r| r.map(|t| Self::FeeBumpTransaction(Box::new(t)))),
@@ -12755,6 +12955,11 @@ impl Type {
             TypeVariant::FeeBumpTransactionEnvelope => Box::new(
                 ReadXdrIter::<_, FeeBumpTransactionEnvelope>::new(dec, r.limits.clone())
                     .map(|r| r.map(|t| Self::FeeBumpTransactionEnvelope(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::FeeBumpTransactionV2Envelope => Box::new(
+                ReadXdrIter::<_, FeeBumpTransactionV2Envelope>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::FeeBumpTransactionV2Envelope(Box::new(t)))),
             ),
             TypeVariant::TransactionEnvelope => Box::new(
                 ReadXdrIter::<_, TransactionEnvelope>::new(dec, r.limits.clone())
@@ -14235,6 +14440,22 @@ impl Type {
             TypeVariant::TransactionV1Envelope => Ok(Self::TransactionV1Envelope(Box::new(
                 serde_json::from_reader(r)?,
             ))),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignatureType => Ok(Self::TransactionSignatureType(Box::new(
+                serde_json::from_reader(r)?,
+            ))),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::Ed25519KeyedSignature => Ok(Self::Ed25519KeyedSignature(Box::new(
+                serde_json::from_reader(r)?,
+            ))),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignature => Ok(Self::TransactionSignature(Box::new(
+                serde_json::from_reader(r)?,
+            ))),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionV2Envelope => Ok(Self::TransactionV2Envelope(Box::new(
+                serde_json::from_reader(r)?,
+            ))),
             TypeVariant::FeeBumpTransaction => Ok(Self::FeeBumpTransaction(Box::new(
                 serde_json::from_reader(r)?,
             ))),
@@ -14245,6 +14466,10 @@ impl Type {
                 serde_json::from_reader(r)?,
             ))),
             TypeVariant::FeeBumpTransactionEnvelope => Ok(Self::FeeBumpTransactionEnvelope(
+                Box::new(serde_json::from_reader(r)?),
+            )),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::FeeBumpTransactionV2Envelope => Ok(Self::FeeBumpTransactionV2Envelope(
                 Box::new(serde_json::from_reader(r)?),
             )),
             TypeVariant::TransactionEnvelope => Ok(Self::TransactionEnvelope(Box::new(
@@ -15724,6 +15949,22 @@ impl Type {
             TypeVariant::TransactionV1Envelope => Ok(Self::TransactionV1Envelope(Box::new(
                 serde::de::Deserialize::deserialize(r)?,
             ))),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignatureType => Ok(Self::TransactionSignatureType(Box::new(
+                serde::de::Deserialize::deserialize(r)?,
+            ))),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::Ed25519KeyedSignature => Ok(Self::Ed25519KeyedSignature(Box::new(
+                serde::de::Deserialize::deserialize(r)?,
+            ))),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignature => Ok(Self::TransactionSignature(Box::new(
+                serde::de::Deserialize::deserialize(r)?,
+            ))),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionV2Envelope => Ok(Self::TransactionV2Envelope(Box::new(
+                serde::de::Deserialize::deserialize(r)?,
+            ))),
             TypeVariant::FeeBumpTransaction => Ok(Self::FeeBumpTransaction(Box::new(
                 serde::de::Deserialize::deserialize(r)?,
             ))),
@@ -15734,6 +15975,10 @@ impl Type {
                 serde::de::Deserialize::deserialize(r)?,
             ))),
             TypeVariant::FeeBumpTransactionEnvelope => Ok(Self::FeeBumpTransactionEnvelope(
+                Box::new(serde::de::Deserialize::deserialize(r)?),
+            )),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::FeeBumpTransactionV2Envelope => Ok(Self::FeeBumpTransactionV2Envelope(
                 Box::new(serde::de::Deserialize::deserialize(r)?),
             )),
             TypeVariant::TransactionEnvelope => Ok(Self::TransactionEnvelope(Box::new(
@@ -17984,6 +18229,30 @@ impl Type {
             })
             .map(|t| Self::TransactionV1Envelope(Box::new(t)))
             .map_err(Error::Json),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignatureType => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::TransactionSignatureType(Box::new(t)))
+            .map_err(Error::Json),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::Ed25519KeyedSignature => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::Ed25519KeyedSignature(Box::new(t)))
+            .map_err(Error::Json),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignature => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::TransactionSignature(Box::new(t)))
+            .map_err(Error::Json),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionV2Envelope => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::TransactionV2Envelope(Box::new(t)))
+            .map_err(Error::Json),
             TypeVariant::FeeBumpTransaction => serde_ignored::deserialize(r, |path| {
                 ignored.borrow_mut().push(path.to_string());
             })
@@ -18003,6 +18272,12 @@ impl Type {
                 ignored.borrow_mut().push(path.to_string());
             })
             .map(|t| Self::FeeBumpTransactionEnvelope(Box::new(t)))
+            .map_err(Error::Json),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::FeeBumpTransactionV2Envelope => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::FeeBumpTransactionV2Envelope(Box::new(t)))
             .map_err(Error::Json),
             TypeVariant::TransactionEnvelope => serde_ignored::deserialize(r, |path| {
                 ignored.borrow_mut().push(path.to_string());
@@ -19577,6 +19852,22 @@ impl Type {
             TypeVariant::TransactionV1Envelope => Ok(Self::TransactionV1Envelope(Box::new(
                 TransactionV1Envelope::arbitrary(u)?,
             ))),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignatureType => Ok(Self::TransactionSignatureType(Box::new(
+                TransactionSignatureType::arbitrary(u)?,
+            ))),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::Ed25519KeyedSignature => Ok(Self::Ed25519KeyedSignature(Box::new(
+                Ed25519KeyedSignature::arbitrary(u)?,
+            ))),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignature => Ok(Self::TransactionSignature(Box::new(
+                TransactionSignature::arbitrary(u)?,
+            ))),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionV2Envelope => Ok(Self::TransactionV2Envelope(Box::new(
+                TransactionV2Envelope::arbitrary(u)?,
+            ))),
             TypeVariant::FeeBumpTransaction => Ok(Self::FeeBumpTransaction(Box::new(
                 FeeBumpTransaction::arbitrary(u)?,
             ))),
@@ -19588,6 +19879,10 @@ impl Type {
             ))),
             TypeVariant::FeeBumpTransactionEnvelope => Ok(Self::FeeBumpTransactionEnvelope(
                 Box::new(FeeBumpTransactionEnvelope::arbitrary(u)?),
+            )),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::FeeBumpTransactionV2Envelope => Ok(Self::FeeBumpTransactionV2Envelope(
+                Box::new(FeeBumpTransactionV2Envelope::arbitrary(u)?),
             )),
             TypeVariant::TransactionEnvelope => Ok(Self::TransactionEnvelope(Box::new(
                 TransactionEnvelope::arbitrary(u)?,
@@ -20412,6 +20707,14 @@ impl Type {
             TypeVariant::Transaction => Self::Transaction(Box::default()),
             TypeVariant::TransactionExt => Self::TransactionExt(Box::default()),
             TypeVariant::TransactionV1Envelope => Self::TransactionV1Envelope(Box::default()),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignatureType => Self::TransactionSignatureType(Box::default()),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::Ed25519KeyedSignature => Self::Ed25519KeyedSignature(Box::default()),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionSignature => Self::TransactionSignature(Box::default()),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::TransactionV2Envelope => Self::TransactionV2Envelope(Box::default()),
             TypeVariant::FeeBumpTransaction => Self::FeeBumpTransaction(Box::default()),
             TypeVariant::FeeBumpTransactionInnerTx => {
                 Self::FeeBumpTransactionInnerTx(Box::default())
@@ -20419,6 +20722,10 @@ impl Type {
             TypeVariant::FeeBumpTransactionExt => Self::FeeBumpTransactionExt(Box::default()),
             TypeVariant::FeeBumpTransactionEnvelope => {
                 Self::FeeBumpTransactionEnvelope(Box::default())
+            }
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            TypeVariant::FeeBumpTransactionV2Envelope => {
+                Self::FeeBumpTransactionV2Envelope(Box::default())
             }
             TypeVariant::TransactionEnvelope => Self::TransactionEnvelope(Box::default()),
             TypeVariant::TransactionSignaturePayload => {
@@ -20968,10 +21275,20 @@ impl Type {
             Self::Transaction(ref v) => v.as_ref(),
             Self::TransactionExt(ref v) => v.as_ref(),
             Self::TransactionV1Envelope(ref v) => v.as_ref(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionSignatureType(ref v) => v.as_ref(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::Ed25519KeyedSignature(ref v) => v.as_ref(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionSignature(ref v) => v.as_ref(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionV2Envelope(ref v) => v.as_ref(),
             Self::FeeBumpTransaction(ref v) => v.as_ref(),
             Self::FeeBumpTransactionInnerTx(ref v) => v.as_ref(),
             Self::FeeBumpTransactionExt(ref v) => v.as_ref(),
             Self::FeeBumpTransactionEnvelope(ref v) => v.as_ref(),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::FeeBumpTransactionV2Envelope(ref v) => v.as_ref(),
             Self::TransactionEnvelope(ref v) => v.as_ref(),
             Self::TransactionSignaturePayload(ref v) => v.as_ref(),
             Self::TransactionSignaturePayloadTaggedTransaction(ref v) => v.as_ref(),
@@ -21472,10 +21789,20 @@ impl Type {
             Self::Transaction(_) => "Transaction",
             Self::TransactionExt(_) => "TransactionExt",
             Self::TransactionV1Envelope(_) => "TransactionV1Envelope",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionSignatureType(_) => "TransactionSignatureType",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::Ed25519KeyedSignature(_) => "Ed25519KeyedSignature",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionSignature(_) => "TransactionSignature",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionV2Envelope(_) => "TransactionV2Envelope",
             Self::FeeBumpTransaction(_) => "FeeBumpTransaction",
             Self::FeeBumpTransactionInnerTx(_) => "FeeBumpTransactionInnerTx",
             Self::FeeBumpTransactionExt(_) => "FeeBumpTransactionExt",
             Self::FeeBumpTransactionEnvelope(_) => "FeeBumpTransactionEnvelope",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::FeeBumpTransactionV2Envelope(_) => "FeeBumpTransactionV2Envelope",
             Self::TransactionEnvelope(_) => "TransactionEnvelope",
             Self::TransactionSignaturePayload(_) => "TransactionSignaturePayload",
             Self::TransactionSignaturePayloadTaggedTransaction(_) => {
@@ -22016,10 +22343,20 @@ impl Type {
             Self::Transaction(_) => TypeVariant::Transaction,
             Self::TransactionExt(_) => TypeVariant::TransactionExt,
             Self::TransactionV1Envelope(_) => TypeVariant::TransactionV1Envelope,
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionSignatureType(_) => TypeVariant::TransactionSignatureType,
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::Ed25519KeyedSignature(_) => TypeVariant::Ed25519KeyedSignature,
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionSignature(_) => TypeVariant::TransactionSignature,
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionV2Envelope(_) => TypeVariant::TransactionV2Envelope,
             Self::FeeBumpTransaction(_) => TypeVariant::FeeBumpTransaction,
             Self::FeeBumpTransactionInnerTx(_) => TypeVariant::FeeBumpTransactionInnerTx,
             Self::FeeBumpTransactionExt(_) => TypeVariant::FeeBumpTransactionExt,
             Self::FeeBumpTransactionEnvelope(_) => TypeVariant::FeeBumpTransactionEnvelope,
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::FeeBumpTransactionV2Envelope(_) => TypeVariant::FeeBumpTransactionV2Envelope,
             Self::TransactionEnvelope(_) => TypeVariant::TransactionEnvelope,
             Self::TransactionSignaturePayload(_) => TypeVariant::TransactionSignaturePayload,
             Self::TransactionSignaturePayloadTaggedTransaction(_) => {
@@ -22542,10 +22879,20 @@ impl WriteXdr for Type {
             Self::Transaction(v) => v.write_xdr(w),
             Self::TransactionExt(v) => v.write_xdr(w),
             Self::TransactionV1Envelope(v) => v.write_xdr(w),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionSignatureType(v) => v.write_xdr(w),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::Ed25519KeyedSignature(v) => v.write_xdr(w),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionSignature(v) => v.write_xdr(w),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TransactionV2Envelope(v) => v.write_xdr(w),
             Self::FeeBumpTransaction(v) => v.write_xdr(w),
             Self::FeeBumpTransactionInnerTx(v) => v.write_xdr(w),
             Self::FeeBumpTransactionExt(v) => v.write_xdr(w),
             Self::FeeBumpTransactionEnvelope(v) => v.write_xdr(w),
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::FeeBumpTransactionV2Envelope(v) => v.write_xdr(w),
             Self::TransactionEnvelope(v) => v.write_xdr(w),
             Self::TransactionSignaturePayload(v) => v.write_xdr(w),
             Self::TransactionSignaturePayloadTaggedTransaction(v) => v.write_xdr(w),

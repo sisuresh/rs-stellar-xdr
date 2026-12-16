@@ -2078,6 +2078,22 @@ pub use transaction::*;
 mod transaction_v1_envelope;
 #[allow(unused_imports)]
 pub use transaction_v1_envelope::*;
+mod transaction_signature_type;
+#[cfg(feature = "cap_0091_keyed_signatures")]
+pub use super::TransactionSignatureType;
+#[allow(unused_imports)]
+pub use transaction_signature_type::*;
+mod ed25519_keyed_signature;
+#[cfg(feature = "cap_0091_keyed_signatures")]
+pub use super::Ed25519KeyedSignature;
+#[allow(unused_imports)]
+pub use ed25519_keyed_signature::*;
+mod transaction_signature;
+#[allow(unused_imports)]
+pub use transaction_signature::*;
+mod transaction_v2_envelope;
+#[allow(unused_imports)]
+pub use transaction_v2_envelope::*;
 mod fee_bump_transaction_inner_tx;
 #[allow(unused_imports)]
 pub use fee_bump_transaction_inner_tx::*;
@@ -2091,6 +2107,9 @@ pub use fee_bump_transaction::*;
 mod fee_bump_transaction_envelope;
 #[allow(unused_imports)]
 pub use fee_bump_transaction_envelope::*;
+mod fee_bump_transaction_v2_envelope;
+#[allow(unused_imports)]
+pub use fee_bump_transaction_v2_envelope::*;
 mod transaction_envelope;
 #[allow(unused_imports)]
 pub use transaction_envelope::*;

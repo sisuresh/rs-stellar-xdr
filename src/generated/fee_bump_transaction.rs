@@ -12,6 +12,10 @@ use super::*;
 ///     {
 ///     case ENVELOPE_TYPE_TX:
 ///         TransactionV1Envelope v1;
+/// #ifdef CAP_0091_KEYED_SIGNATURES
+///     case ENVELOPE_TYPE_TX_V2:
+///         TransactionV2Envelope v2;
+/// #endif
 ///     }
 ///     innerTx;
 ///     union switch (int v)

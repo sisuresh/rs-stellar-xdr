@@ -8,6 +8,10 @@ use super::*;
 ///     {
 ///     case ENVELOPE_TYPE_TX:
 ///         TransactionV1Envelope v1;
+/// #ifdef CAP_0091_KEYED_SIGNATURES
+///     case ENVELOPE_TYPE_TX_V2:
+///         TransactionV2Envelope v2;
+/// #endif
 ///     }
 /// ```
 ///
@@ -25,6 +29,8 @@ use super::*;
 #[allow(clippy::large_enum_variant)]
 pub enum FeeBumpTransactionInnerTx {
     Tx(TransactionV1Envelope),
+    #[cfg(feature = "cap_0091_keyed_signatures")]
+    TxV2(TransactionV2Envelope),
 }
 
 #[cfg(feature = "alloc")]
@@ -35,7 +41,11 @@ impl Default for FeeBumpTransactionInnerTx {
 }
 
 impl FeeBumpTransactionInnerTx {
-    const _VARIANTS: &[EnvelopeType] = &[EnvelopeType::Tx];
+    const _VARIANTS: &[EnvelopeType] = &[
+        EnvelopeType::Tx,
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        EnvelopeType::TxV2,
+    ];
     pub const VARIANTS: [EnvelopeType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
         let mut i = 1;
@@ -45,7 +55,11 @@ impl FeeBumpTransactionInnerTx {
         }
         arr
     };
-    const _VARIANTS_STR: &[&str] = &["Tx"];
+    const _VARIANTS_STR: &[&str] = &[
+        "Tx",
+        #[cfg(feature = "cap_0091_keyed_signatures")]
+        "TxV2",
+    ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
         let mut i = 1;
@@ -60,6 +74,8 @@ impl FeeBumpTransactionInnerTx {
     pub const fn name(&self) -> &'static str {
         match self {
             Self::Tx(_) => "Tx",
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TxV2(_) => "TxV2",
         }
     }
 
@@ -68,6 +84,8 @@ impl FeeBumpTransactionInnerTx {
         #[allow(clippy::match_same_arms)]
         match self {
             Self::Tx(_) => EnvelopeType::Tx,
+            #[cfg(feature = "cap_0091_keyed_signatures")]
+            Self::TxV2(_) => EnvelopeType::TxV2,
         }
     }
 
@@ -107,6 +125,8 @@ impl ReadXdr for FeeBumpTransactionInnerTx {
             #[allow(clippy::match_same_arms, clippy::match_wildcard_for_single_variants)]
             let v = match dv {
                 EnvelopeType::Tx => Self::Tx(TransactionV1Envelope::read_xdr(r)?),
+                #[cfg(feature = "cap_0091_keyed_signatures")]
+                EnvelopeType::TxV2 => Self::TxV2(TransactionV2Envelope::read_xdr(r)?),
                 #[allow(unreachable_patterns)]
                 _ => return Err(Error::Invalid),
             };
@@ -123,6 +143,8 @@ impl WriteXdr for FeeBumpTransactionInnerTx {
             #[allow(clippy::match_same_arms)]
             match self {
                 Self::Tx(v) => v.write_xdr(w)?,
+                #[cfg(feature = "cap_0091_keyed_signatures")]
+                Self::TxV2(v) => v.write_xdr(w)?,
             };
             Ok(())
         })
