@@ -10,6 +10,10 @@ use super::*;
 ///     SIGNER_KEY_TYPE_PRE_AUTH_TX = KEY_TYPE_PRE_AUTH_TX,
 ///     SIGNER_KEY_TYPE_HASH_X = KEY_TYPE_HASH_X,
 ///     SIGNER_KEY_TYPE_ED25519_SIGNED_PAYLOAD = KEY_TYPE_ED25519_SIGNED_PAYLOAD
+/// #ifdef CAP_0092_ML_DSA_SIGNATURES
+///     ,
+///     SIGNER_KEY_TYPE_ML_DSA_65 = KEY_TYPE_ML_DSA_65
+/// #endif
 /// };
 /// ```
 ///
@@ -30,6 +34,8 @@ pub enum SignerKeyType {
     PreAuthTx = 1,
     HashX = 2,
     Ed25519SignedPayload = 3,
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    MlDsa65 = 4,
 }
 
 impl SignerKeyType {
@@ -38,6 +44,8 @@ impl SignerKeyType {
         SignerKeyType::PreAuthTx,
         SignerKeyType::HashX,
         SignerKeyType::Ed25519SignedPayload,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        SignerKeyType::MlDsa65,
     ];
     pub const VARIANTS: [SignerKeyType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
@@ -48,7 +56,14 @@ impl SignerKeyType {
         }
         arr
     };
-    const _VARIANTS_STR: &[&str] = &["Ed25519", "PreAuthTx", "HashX", "Ed25519SignedPayload"];
+    const _VARIANTS_STR: &[&str] = &[
+        "Ed25519",
+        "PreAuthTx",
+        "HashX",
+        "Ed25519SignedPayload",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "MlDsa65",
+    ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
         let mut i = 1;
@@ -66,6 +81,8 @@ impl SignerKeyType {
             Self::PreAuthTx => "PreAuthTx",
             Self::HashX => "HashX",
             Self::Ed25519SignedPayload => "Ed25519SignedPayload",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsa65 => "MlDsa65",
         }
     }
 
@@ -105,6 +122,8 @@ impl TryFrom<i32> for SignerKeyType {
             1 => SignerKeyType::PreAuthTx,
             2 => SignerKeyType::HashX,
             3 => SignerKeyType::Ed25519SignedPayload,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            4 => SignerKeyType::MlDsa65,
             #[allow(unreachable_patterns)]
             _ => return Err(Error::Invalid),
         };

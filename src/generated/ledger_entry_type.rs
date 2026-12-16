@@ -16,6 +16,10 @@ use super::*;
 ///     CONTRACT_CODE = 7,
 ///     CONFIG_SETTING = 8,
 ///     TTL = 9
+/// #ifdef CAP_0092_ML_DSA_SIGNATURES
+///     ,
+///     ML_DSA_KEY = 10
+/// #endif
 /// };
 /// ```
 ///
@@ -42,6 +46,8 @@ pub enum LedgerEntryType {
     ContractCode = 7,
     ConfigSetting = 8,
     Ttl = 9,
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    MlDsaKey = 10,
 }
 
 impl LedgerEntryType {
@@ -56,6 +62,8 @@ impl LedgerEntryType {
         LedgerEntryType::ContractCode,
         LedgerEntryType::ConfigSetting,
         LedgerEntryType::Ttl,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        LedgerEntryType::MlDsaKey,
     ];
     pub const VARIANTS: [LedgerEntryType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
@@ -77,6 +85,8 @@ impl LedgerEntryType {
         "ContractCode",
         "ConfigSetting",
         "Ttl",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "MlDsaKey",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
@@ -101,6 +111,8 @@ impl LedgerEntryType {
             Self::ContractCode => "ContractCode",
             Self::ConfigSetting => "ConfigSetting",
             Self::Ttl => "Ttl",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKey => "MlDsaKey",
         }
     }
 
@@ -146,6 +158,8 @@ impl TryFrom<i32> for LedgerEntryType {
             7 => LedgerEntryType::ContractCode,
             8 => LedgerEntryType::ConfigSetting,
             9 => LedgerEntryType::Ttl,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            10 => LedgerEntryType::MlDsaKey,
             #[allow(unreachable_patterns)]
             _ => return Err(Error::Invalid),
         };

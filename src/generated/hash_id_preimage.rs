@@ -45,6 +45,17 @@ use super::*;
 ///         SCAddress address;
 ///         SorobanAuthorizedInvocation invocation;
 ///     } sorobanAuthorizationWithAddress;
+/// #ifdef CAP_0091_KEYED_SIGNATURES
+/// #ifdef CAP_0092_ML_DSA_SIGNATURES
+/// case ENVELOPE_TYPE_SCOPED_TX_SIGNATURE:
+///     struct
+///     {
+///         Hash networkID;
+///         Hash txHash;
+///         SignatureScope scope;
+///     } scopedTxSignature;
+/// #endif
+/// #endif
 /// };
 /// ```
 ///
@@ -66,6 +77,11 @@ pub enum HashIdPreimage {
     ContractId(HashIdPreimageContractId),
     SorobanAuthorization(HashIdPreimageSorobanAuthorization),
     SorobanAuthorizationWithAddress(HashIdPreimageSorobanAuthorizationWithAddress),
+    #[cfg(all(
+        feature = "cap_0091_keyed_signatures",
+        feature = "cap_0092_ml_dsa_signatures"
+    ))]
+    ScopedTxSignature(HashIdPreimageScopedTxSignature),
 }
 
 #[cfg(feature = "alloc")]
@@ -82,6 +98,11 @@ impl HashIdPreimage {
         EnvelopeType::ContractId,
         EnvelopeType::SorobanAuthorization,
         EnvelopeType::SorobanAuthorizationWithAddress,
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        EnvelopeType::ScopedTxSignature,
     ];
     pub const VARIANTS: [EnvelopeType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
@@ -98,6 +119,11 @@ impl HashIdPreimage {
         "ContractId",
         "SorobanAuthorization",
         "SorobanAuthorizationWithAddress",
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        "ScopedTxSignature",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
@@ -117,6 +143,11 @@ impl HashIdPreimage {
             Self::ContractId(_) => "ContractId",
             Self::SorobanAuthorization(_) => "SorobanAuthorization",
             Self::SorobanAuthorizationWithAddress(_) => "SorobanAuthorizationWithAddress",
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::ScopedTxSignature(_) => "ScopedTxSignature",
         }
     }
 
@@ -131,6 +162,11 @@ impl HashIdPreimage {
             Self::SorobanAuthorizationWithAddress(_) => {
                 EnvelopeType::SorobanAuthorizationWithAddress
             }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::ScopedTxSignature(_) => EnvelopeType::ScopedTxSignature,
         }
     }
 
@@ -184,6 +220,13 @@ impl ReadXdr for HashIdPreimage {
                         HashIdPreimageSorobanAuthorizationWithAddress::read_xdr(r)?,
                     )
                 }
+                #[cfg(all(
+                    feature = "cap_0091_keyed_signatures",
+                    feature = "cap_0092_ml_dsa_signatures"
+                ))]
+                EnvelopeType::ScopedTxSignature => {
+                    Self::ScopedTxSignature(HashIdPreimageScopedTxSignature::read_xdr(r)?)
+                }
                 #[allow(unreachable_patterns)]
                 _ => return Err(Error::Invalid),
             };
@@ -204,6 +247,11 @@ impl WriteXdr for HashIdPreimage {
                 Self::ContractId(v) => v.write_xdr(w)?,
                 Self::SorobanAuthorization(v) => v.write_xdr(w)?,
                 Self::SorobanAuthorizationWithAddress(v) => v.write_xdr(w)?,
+                #[cfg(all(
+                    feature = "cap_0091_keyed_signatures",
+                    feature = "cap_0092_ml_dsa_signatures"
+                ))]
+                Self::ScopedTxSignature(v) => v.write_xdr(w)?,
             };
             Ok(())
         })

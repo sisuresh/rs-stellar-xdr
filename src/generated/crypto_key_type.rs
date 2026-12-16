@@ -10,6 +10,9 @@ use super::*;
 ///     KEY_TYPE_PRE_AUTH_TX = 1,
 ///     KEY_TYPE_HASH_X = 2,
 ///     KEY_TYPE_ED25519_SIGNED_PAYLOAD = 3,
+/// #ifdef CAP_0092_ML_DSA_SIGNATURES
+///     KEY_TYPE_ML_DSA_65 = 4,
+/// #endif
 ///     // MUXED enum values for supported type are derived from the enum values
 ///     // above by ORing them with 0x100
 ///     KEY_TYPE_MUXED_ED25519 = 0x100
@@ -33,6 +36,8 @@ pub enum CryptoKeyType {
     PreAuthTx = 1,
     HashX = 2,
     Ed25519SignedPayload = 3,
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    MlDsa65 = 4,
     MuxedEd25519 = 256,
 }
 
@@ -42,6 +47,8 @@ impl CryptoKeyType {
         CryptoKeyType::PreAuthTx,
         CryptoKeyType::HashX,
         CryptoKeyType::Ed25519SignedPayload,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        CryptoKeyType::MlDsa65,
         CryptoKeyType::MuxedEd25519,
     ];
     pub const VARIANTS: [CryptoKeyType; Self::_VARIANTS.len()] = {
@@ -58,6 +65,8 @@ impl CryptoKeyType {
         "PreAuthTx",
         "HashX",
         "Ed25519SignedPayload",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "MlDsa65",
         "MuxedEd25519",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
@@ -77,6 +86,8 @@ impl CryptoKeyType {
             Self::PreAuthTx => "PreAuthTx",
             Self::HashX => "HashX",
             Self::Ed25519SignedPayload => "Ed25519SignedPayload",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsa65 => "MlDsa65",
             Self::MuxedEd25519 => "MuxedEd25519",
         }
     }
@@ -117,6 +128,8 @@ impl TryFrom<i32> for CryptoKeyType {
             1 => CryptoKeyType::PreAuthTx,
             2 => CryptoKeyType::HashX,
             3 => CryptoKeyType::Ed25519SignedPayload,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            4 => CryptoKeyType::MlDsa65,
             256 => CryptoKeyType::MuxedEd25519,
             #[allow(unreachable_patterns)]
             _ => return Err(Error::Invalid),

@@ -341,3 +341,26 @@ fn test_config_setting_entry_to_key() {
     };
     assert_eq!(ledger_entry.to_key(), ledger_key);
 }
+
+#[cfg(feature = "cap_0092_ml_dsa_signatures")]
+#[test]
+fn test_ml_dsa_key_entry_to_key() {
+    let entry = crate::MlDsaKeyEntry {
+        key_id: Hash([7u8; 32]),
+        public_key: [1u8; 1952],
+        ext: crate::MlDsaKeyEntryExt::V0,
+    };
+    let key = entry.to_key();
+    assert_eq!(
+        key,
+        crate::LedgerKeyMlDsaKey {
+            key_id: Hash([7u8; 32]),
+        }
+    );
+    let ledger_entry = LedgerEntry {
+        data: LedgerEntryData::MlDsaKey(entry),
+        ext: LedgerEntryExt::V0,
+        last_modified_ledger_seq: 0,
+    };
+    assert_eq!(ledger_entry.to_key(), LedgerKey::MlDsaKey(key));
+}

@@ -11,6 +11,8 @@ pub enum SignerKey {
     PreAuthTx(Uint256),
     HashX(Uint256),
     Ed25519SignedPayload(SignerKeyEd25519SignedPayload),
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    MlDsa65(Hash),
 }
 
 impl SignerKey {
@@ -22,6 +24,8 @@ impl SignerKey {
             Self::PreAuthTx(_) => SignerKeyType::PreAuthTx,
             Self::HashX(_) => SignerKeyType::HashX,
             Self::Ed25519SignedPayload(_) => SignerKeyType::Ed25519SignedPayload,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsa65(_) => SignerKeyType::MlDsa65,
         }
     }
 }
@@ -81,6 +85,10 @@ impl ConstWriter<'_> {
             }
             SignerKey::Ed25519SignedPayload(value) => {
                 self.write_type_signer_key_ed25519_signed_payload(value);
+            }
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            SignerKey::MlDsa65(value) => {
+                self.write_type_hash(value);
             }
         }
     }

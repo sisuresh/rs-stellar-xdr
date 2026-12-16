@@ -1363,6 +1363,16 @@ mod ttl_entry;
 pub use super::TtlEntry;
 #[allow(unused_imports)]
 pub use ttl_entry::*;
+mod ml_dsa_key_entry_ext;
+#[cfg(feature = "cap_0092_ml_dsa_signatures")]
+pub use super::MlDsaKeyEntryExt;
+#[allow(unused_imports)]
+pub use ml_dsa_key_entry_ext::*;
+mod ml_dsa_key_entry;
+#[cfg(feature = "cap_0092_ml_dsa_signatures")]
+pub use super::MlDsaKeyEntry;
+#[allow(unused_imports)]
+pub use ml_dsa_key_entry::*;
 mod ledger_entry_extension_v1_ext;
 pub use super::LedgerEntryExtensionV1Ext;
 #[allow(unused_imports)]
@@ -1419,6 +1429,11 @@ mod ledger_key_ttl;
 pub use super::LedgerKeyTtl;
 #[allow(unused_imports)]
 pub use ledger_key_ttl::*;
+mod ledger_key_ml_dsa_key;
+#[cfg(feature = "cap_0092_ml_dsa_signatures")]
+pub use super::LedgerKeyMlDsaKey;
+#[allow(unused_imports)]
+pub use ledger_key_ml_dsa_key::*;
 mod ledger_key;
 #[allow(unused_imports)]
 pub use ledger_key::*;
@@ -1992,12 +2007,25 @@ mod restore_footprint_op;
 pub use super::RestoreFootprintOp;
 #[allow(unused_imports)]
 pub use restore_footprint_op::*;
+mod register_ml_dsa_key_op;
+#[cfg(feature = "cap_0092_ml_dsa_signatures")]
+pub use super::RegisterMlDsaKeyOp;
+#[allow(unused_imports)]
+pub use register_ml_dsa_key_op::*;
 mod operation_body;
 #[allow(unused_imports)]
 pub use operation_body::*;
 mod operation;
 #[allow(unused_imports)]
 pub use operation::*;
+mod signature_scope;
+#[cfg(all(
+    feature = "cap_0091_keyed_signatures",
+    feature = "cap_0092_ml_dsa_signatures"
+))]
+pub use super::SignatureScope;
+#[allow(unused_imports)]
+pub use signature_scope::*;
 mod hash_id_preimage_operation_id;
 pub use super::HashIdPreimageOperationId;
 #[allow(unused_imports)]
@@ -2016,6 +2044,14 @@ pub use hash_id_preimage_soroban_authorization::*;
 mod hash_id_preimage_soroban_authorization_with_address;
 #[allow(unused_imports)]
 pub use hash_id_preimage_soroban_authorization_with_address::*;
+mod hash_id_preimage_scoped_tx_signature;
+#[cfg(all(
+    feature = "cap_0091_keyed_signatures",
+    feature = "cap_0092_ml_dsa_signatures"
+))]
+pub use super::HashIdPreimageScopedTxSignature;
+#[allow(unused_imports)]
+pub use hash_id_preimage_scoped_tx_signature::*;
 mod hash_id_preimage;
 #[allow(unused_imports)]
 pub use hash_id_preimage::*;
@@ -2088,6 +2124,14 @@ mod ed25519_keyed_signature;
 pub use super::Ed25519KeyedSignature;
 #[allow(unused_imports)]
 pub use ed25519_keyed_signature::*;
+mod ml_dsa65_signature;
+#[cfg(all(
+    feature = "cap_0091_keyed_signatures",
+    feature = "cap_0092_ml_dsa_signatures"
+))]
+pub use super::MlDsa65Signature;
+#[allow(unused_imports)]
+pub use ml_dsa65_signature::*;
 mod transaction_signature;
 #[allow(unused_imports)]
 pub use transaction_signature::*;
@@ -2367,6 +2411,16 @@ mod restore_footprint_result;
 pub use super::RestoreFootprintResult;
 #[allow(unused_imports)]
 pub use restore_footprint_result::*;
+mod register_ml_dsa_key_result_code;
+#[cfg(feature = "cap_0092_ml_dsa_signatures")]
+pub use super::RegisterMlDsaKeyResultCode;
+#[allow(unused_imports)]
+pub use register_ml_dsa_key_result_code::*;
+mod register_ml_dsa_key_result;
+#[cfg(feature = "cap_0092_ml_dsa_signatures")]
+pub use super::RegisterMlDsaKeyResult;
+#[allow(unused_imports)]
+pub use register_ml_dsa_key_result::*;
 mod operation_result_code;
 pub use super::OperationResultCode;
 #[allow(unused_imports)]

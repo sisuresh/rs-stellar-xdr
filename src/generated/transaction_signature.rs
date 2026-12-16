@@ -10,6 +10,10 @@ use super::*;
 ///     DecoratedSignature legacy;
 /// case TX_SIGNATURE_ED25519:
 ///     Ed25519KeyedSignature ed25519;
+/// #ifdef CAP_0092_ML_DSA_SIGNATURES
+/// case TX_SIGNATURE_ML_DSA_65:
+///     MlDsa65Signature mlDsa65;
+/// #endif
 /// };
 /// ```
 ///
@@ -31,6 +35,11 @@ pub enum TransactionSignature {
     Legacy(DecoratedSignature),
     #[cfg(feature = "cap_0091_keyed_signatures")]
     Ed25519(Ed25519KeyedSignature),
+    #[cfg(all(
+        feature = "cap_0091_keyed_signatures",
+        feature = "cap_0092_ml_dsa_signatures"
+    ))]
+    MlDsa65(MlDsa65Signature),
 }
 
 #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -49,6 +58,11 @@ impl TransactionSignature {
         TransactionSignatureType::Legacy,
         #[cfg(feature = "cap_0091_keyed_signatures")]
         TransactionSignatureType::Ed25519,
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        TransactionSignatureType::MlDsa65,
     ];
     pub const VARIANTS: [TransactionSignatureType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
@@ -64,6 +78,11 @@ impl TransactionSignature {
         "Legacy",
         #[cfg(feature = "cap_0091_keyed_signatures")]
         "Ed25519",
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        "MlDsa65",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
@@ -82,6 +101,11 @@ impl TransactionSignature {
             Self::Legacy(_) => "Legacy",
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::Ed25519(_) => "Ed25519",
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::MlDsa65(_) => "MlDsa65",
         }
     }
 
@@ -93,6 +117,11 @@ impl TransactionSignature {
             Self::Legacy(_) => TransactionSignatureType::Legacy,
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::Ed25519(_) => TransactionSignatureType::Ed25519,
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::MlDsa65(_) => TransactionSignatureType::MlDsa65,
         }
     }
 
@@ -142,6 +171,11 @@ impl ReadXdr for TransactionSignature {
                 TransactionSignatureType::Ed25519 => {
                     Self::Ed25519(Ed25519KeyedSignature::read_xdr(r)?)
                 }
+                #[cfg(all(
+                    feature = "cap_0091_keyed_signatures",
+                    feature = "cap_0092_ml_dsa_signatures"
+                ))]
+                TransactionSignatureType::MlDsa65 => Self::MlDsa65(MlDsa65Signature::read_xdr(r)?),
                 #[allow(unreachable_patterns)]
                 _ => return Err(Error::Invalid),
             };
@@ -162,6 +196,11 @@ impl WriteXdr for TransactionSignature {
                 Self::Legacy(v) => v.write_xdr(w)?,
                 #[cfg(feature = "cap_0091_keyed_signatures")]
                 Self::Ed25519(v) => v.write_xdr(w)?,
+                #[cfg(all(
+                    feature = "cap_0091_keyed_signatures",
+                    feature = "cap_0092_ml_dsa_signatures"
+                ))]
+                Self::MlDsa65(v) => v.write_xdr(w)?,
             };
             Ok(())
         })

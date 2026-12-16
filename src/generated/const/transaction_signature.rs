@@ -12,6 +12,11 @@ pub enum TransactionSignature {
     Legacy(DecoratedSignature),
     #[cfg(feature = "cap_0091_keyed_signatures")]
     Ed25519(Ed25519KeyedSignature),
+    #[cfg(all(
+        feature = "cap_0091_keyed_signatures",
+        feature = "cap_0092_ml_dsa_signatures"
+    ))]
+    MlDsa65(MlDsa65Signature),
 }
 
 #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -24,6 +29,11 @@ impl TransactionSignature {
             Self::Legacy(_) => TransactionSignatureType::Legacy,
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::Ed25519(_) => TransactionSignatureType::Ed25519,
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::MlDsa65(_) => TransactionSignatureType::MlDsa65,
         }
     }
 }
@@ -81,6 +91,13 @@ impl ConstWriter<'_> {
             #[cfg(feature = "cap_0091_keyed_signatures")]
             TransactionSignature::Ed25519(value) => {
                 self.write_type_ed25519_keyed_signature(value);
+            }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TransactionSignature::MlDsa65(value) => {
+                self.write_type_ml_dsa65_signature(value);
             }
         }
     }

@@ -134,6 +134,8 @@ pub const VERSION: Version = Version {
         "test_feature",
         #[cfg(feature = "cap_0091_keyed_signatures")]
         "cap_0091_keyed_signatures",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "cap_0092_ml_dsa_signatures",
     ],
 };
 

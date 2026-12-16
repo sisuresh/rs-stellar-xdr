@@ -1,0 +1,50 @@
+#[allow(unused_imports, clippy::wildcard_imports)]
+use super::*;
+
+/// LedgerKeyMlDsaKey is an XDR NestedStruct defined as:
+///
+/// ```text
+/// struct
+///     {
+///         Hash keyID;
+///     }
+/// ```
+///
+#[cfg(feature = "cap_0092_ml_dsa_signatures")]
+#[cfg_attr(feature = "alloc", derive(Default))]
+#[derive(Clone, Debug, Hash, PartialEq, Eq, PartialOrd, Ord)]
+#[cfg_attr(feature = "serde", cfg_eval::cfg_eval)]
+#[cfg_attr(feature = "arbitrary", derive(Arbitrary))]
+#[cfg_attr(
+    all(feature = "serde", feature = "alloc"),
+    serde_with::serde_as,
+    derive(serde::Serialize, serde::Deserialize),
+    serde(rename_all = "snake_case")
+)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct LedgerKeyMlDsaKey {
+    pub key_id: Hash,
+}
+
+#[cfg(feature = "cap_0092_ml_dsa_signatures")]
+impl ReadXdr for LedgerKeyMlDsaKey {
+    #[cfg(feature = "std")]
+    fn read_xdr<R: Read>(r: &mut Limited<R>) -> Result<Self, Error> {
+        r.with_limited_depth(|r| {
+            Ok(Self {
+                key_id: Hash::read_xdr(r)?,
+            })
+        })
+    }
+}
+
+#[cfg(feature = "cap_0092_ml_dsa_signatures")]
+impl WriteXdr for LedgerKeyMlDsaKey {
+    #[cfg(feature = "std")]
+    fn write_xdr<W: Write>(&self, w: &mut Limited<W>) -> Result<(), Error> {
+        w.with_limited_depth(|w| {
+            self.key_id.write_xdr(w)?;
+            Ok(())
+        })
+    }
+}

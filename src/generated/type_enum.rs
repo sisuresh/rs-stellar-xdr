@@ -167,6 +167,10 @@ pub enum TypeVariant {
     ContractCodeEntryExt,
     ContractCodeEntryV1,
     TtlEntry,
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    MlDsaKeyEntry,
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    MlDsaKeyEntryExt,
     LedgerEntryExtensionV1,
     LedgerEntryExtensionV1Ext,
     LedgerEntry,
@@ -183,6 +187,8 @@ pub enum TypeVariant {
     LedgerKeyContractCode,
     LedgerKeyConfigSetting,
     LedgerKeyTtl,
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    LedgerKeyMlDsaKey,
     EnvelopeType,
     BucketListType,
     BucketEntryType,
@@ -348,14 +354,26 @@ pub enum TypeVariant {
     InvokeHostFunctionOp,
     ExtendFootprintTtlOp,
     RestoreFootprintOp,
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    RegisterMlDsaKeyOp,
     Operation,
     OperationBody,
+    #[cfg(all(
+        feature = "cap_0091_keyed_signatures",
+        feature = "cap_0092_ml_dsa_signatures"
+    ))]
+    SignatureScope,
     HashIdPreimage,
     HashIdPreimageOperationId,
     HashIdPreimageRevokeId,
     HashIdPreimageContractId,
     HashIdPreimageSorobanAuthorization,
     HashIdPreimageSorobanAuthorizationWithAddress,
+    #[cfg(all(
+        feature = "cap_0091_keyed_signatures",
+        feature = "cap_0092_ml_dsa_signatures"
+    ))]
+    HashIdPreimageScopedTxSignature,
     MemoType,
     Memo,
     TimeBounds,
@@ -378,6 +396,11 @@ pub enum TypeVariant {
     TransactionSignatureType,
     #[cfg(feature = "cap_0091_keyed_signatures")]
     Ed25519KeyedSignature,
+    #[cfg(all(
+        feature = "cap_0091_keyed_signatures",
+        feature = "cap_0092_ml_dsa_signatures"
+    ))]
+    MlDsa65Signature,
     #[cfg(feature = "cap_0091_keyed_signatures")]
     TransactionSignature,
     #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -455,6 +478,10 @@ pub enum TypeVariant {
     ExtendFootprintTtlResult,
     RestoreFootprintResultCode,
     RestoreFootprintResult,
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    RegisterMlDsaKeyResultCode,
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    RegisterMlDsaKeyResult,
     OperationResultCode,
     OperationResult,
     OperationResultTr,
@@ -657,6 +684,10 @@ impl TypeVariant {
         TypeVariant::ContractCodeEntryExt,
         TypeVariant::ContractCodeEntryV1,
         TypeVariant::TtlEntry,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        TypeVariant::MlDsaKeyEntry,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        TypeVariant::MlDsaKeyEntryExt,
         TypeVariant::LedgerEntryExtensionV1,
         TypeVariant::LedgerEntryExtensionV1Ext,
         TypeVariant::LedgerEntry,
@@ -673,6 +704,8 @@ impl TypeVariant {
         TypeVariant::LedgerKeyContractCode,
         TypeVariant::LedgerKeyConfigSetting,
         TypeVariant::LedgerKeyTtl,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        TypeVariant::LedgerKeyMlDsaKey,
         TypeVariant::EnvelopeType,
         TypeVariant::BucketListType,
         TypeVariant::BucketEntryType,
@@ -838,14 +871,26 @@ impl TypeVariant {
         TypeVariant::InvokeHostFunctionOp,
         TypeVariant::ExtendFootprintTtlOp,
         TypeVariant::RestoreFootprintOp,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        TypeVariant::RegisterMlDsaKeyOp,
         TypeVariant::Operation,
         TypeVariant::OperationBody,
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        TypeVariant::SignatureScope,
         TypeVariant::HashIdPreimage,
         TypeVariant::HashIdPreimageOperationId,
         TypeVariant::HashIdPreimageRevokeId,
         TypeVariant::HashIdPreimageContractId,
         TypeVariant::HashIdPreimageSorobanAuthorization,
         TypeVariant::HashIdPreimageSorobanAuthorizationWithAddress,
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        TypeVariant::HashIdPreimageScopedTxSignature,
         TypeVariant::MemoType,
         TypeVariant::Memo,
         TypeVariant::TimeBounds,
@@ -868,6 +913,11 @@ impl TypeVariant {
         TypeVariant::TransactionSignatureType,
         #[cfg(feature = "cap_0091_keyed_signatures")]
         TypeVariant::Ed25519KeyedSignature,
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        TypeVariant::MlDsa65Signature,
         #[cfg(feature = "cap_0091_keyed_signatures")]
         TypeVariant::TransactionSignature,
         #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -945,6 +995,10 @@ impl TypeVariant {
         TypeVariant::ExtendFootprintTtlResult,
         TypeVariant::RestoreFootprintResultCode,
         TypeVariant::RestoreFootprintResult,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        TypeVariant::RegisterMlDsaKeyResultCode,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        TypeVariant::RegisterMlDsaKeyResult,
         TypeVariant::OperationResultCode,
         TypeVariant::OperationResult,
         TypeVariant::OperationResultTr,
@@ -1153,6 +1207,10 @@ impl TypeVariant {
         "ContractCodeEntryExt",
         "ContractCodeEntryV1",
         "TtlEntry",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "MlDsaKeyEntry",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "MlDsaKeyEntryExt",
         "LedgerEntryExtensionV1",
         "LedgerEntryExtensionV1Ext",
         "LedgerEntry",
@@ -1169,6 +1227,8 @@ impl TypeVariant {
         "LedgerKeyContractCode",
         "LedgerKeyConfigSetting",
         "LedgerKeyTtl",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "LedgerKeyMlDsaKey",
         "EnvelopeType",
         "BucketListType",
         "BucketEntryType",
@@ -1334,14 +1394,26 @@ impl TypeVariant {
         "InvokeHostFunctionOp",
         "ExtendFootprintTtlOp",
         "RestoreFootprintOp",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "RegisterMlDsaKeyOp",
         "Operation",
         "OperationBody",
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        "SignatureScope",
         "HashIdPreimage",
         "HashIdPreimageOperationId",
         "HashIdPreimageRevokeId",
         "HashIdPreimageContractId",
         "HashIdPreimageSorobanAuthorization",
         "HashIdPreimageSorobanAuthorizationWithAddress",
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        "HashIdPreimageScopedTxSignature",
         "MemoType",
         "Memo",
         "TimeBounds",
@@ -1364,6 +1436,11 @@ impl TypeVariant {
         "TransactionSignatureType",
         #[cfg(feature = "cap_0091_keyed_signatures")]
         "Ed25519KeyedSignature",
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        "MlDsa65Signature",
         #[cfg(feature = "cap_0091_keyed_signatures")]
         "TransactionSignature",
         #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -1441,6 +1518,10 @@ impl TypeVariant {
         "ExtendFootprintTtlResult",
         "RestoreFootprintResultCode",
         "RestoreFootprintResult",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "RegisterMlDsaKeyResultCode",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "RegisterMlDsaKeyResult",
         "OperationResultCode",
         "OperationResult",
         "OperationResultTr",
@@ -1657,6 +1738,10 @@ impl TypeVariant {
             Self::ContractCodeEntryExt => "ContractCodeEntryExt",
             Self::ContractCodeEntryV1 => "ContractCodeEntryV1",
             Self::TtlEntry => "TtlEntry",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKeyEntry => "MlDsaKeyEntry",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKeyEntryExt => "MlDsaKeyEntryExt",
             Self::LedgerEntryExtensionV1 => "LedgerEntryExtensionV1",
             Self::LedgerEntryExtensionV1Ext => "LedgerEntryExtensionV1Ext",
             Self::LedgerEntry => "LedgerEntry",
@@ -1673,6 +1758,8 @@ impl TypeVariant {
             Self::LedgerKeyContractCode => "LedgerKeyContractCode",
             Self::LedgerKeyConfigSetting => "LedgerKeyConfigSetting",
             Self::LedgerKeyTtl => "LedgerKeyTtl",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::LedgerKeyMlDsaKey => "LedgerKeyMlDsaKey",
             Self::EnvelopeType => "EnvelopeType",
             Self::BucketListType => "BucketListType",
             Self::BucketEntryType => "BucketEntryType",
@@ -1846,8 +1933,15 @@ impl TypeVariant {
             Self::InvokeHostFunctionOp => "InvokeHostFunctionOp",
             Self::ExtendFootprintTtlOp => "ExtendFootprintTtlOp",
             Self::RestoreFootprintOp => "RestoreFootprintOp",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyOp => "RegisterMlDsaKeyOp",
             Self::Operation => "Operation",
             Self::OperationBody => "OperationBody",
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::SignatureScope => "SignatureScope",
             Self::HashIdPreimage => "HashIdPreimage",
             Self::HashIdPreimageOperationId => "HashIdPreimageOperationId",
             Self::HashIdPreimageRevokeId => "HashIdPreimageRevokeId",
@@ -1856,6 +1950,11 @@ impl TypeVariant {
             Self::HashIdPreimageSorobanAuthorizationWithAddress => {
                 "HashIdPreimageSorobanAuthorizationWithAddress"
             }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::HashIdPreimageScopedTxSignature => "HashIdPreimageScopedTxSignature",
             Self::MemoType => "MemoType",
             Self::Memo => "Memo",
             Self::TimeBounds => "TimeBounds",
@@ -1878,6 +1977,11 @@ impl TypeVariant {
             Self::TransactionSignatureType => "TransactionSignatureType",
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::Ed25519KeyedSignature => "Ed25519KeyedSignature",
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::MlDsa65Signature => "MlDsa65Signature",
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::TransactionSignature => "TransactionSignature",
             #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -1959,6 +2063,10 @@ impl TypeVariant {
             Self::ExtendFootprintTtlResult => "ExtendFootprintTtlResult",
             Self::RestoreFootprintResultCode => "RestoreFootprintResultCode",
             Self::RestoreFootprintResult => "RestoreFootprintResult",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyResultCode => "RegisterMlDsaKeyResultCode",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyResult => "RegisterMlDsaKeyResult",
             Self::OperationResultCode => "OperationResultCode",
             Self::OperationResult => "OperationResult",
             Self::OperationResultTr => "OperationResultTr",
@@ -2220,6 +2328,10 @@ impl TypeVariant {
             Self::ContractCodeEntryExt => gen.into_root_schema_for::<ContractCodeEntryExt>(),
             Self::ContractCodeEntryV1 => gen.into_root_schema_for::<ContractCodeEntryV1>(),
             Self::TtlEntry => gen.into_root_schema_for::<TtlEntry>(),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKeyEntry => gen.into_root_schema_for::<MlDsaKeyEntry>(),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKeyEntryExt => gen.into_root_schema_for::<MlDsaKeyEntryExt>(),
             Self::LedgerEntryExtensionV1 => gen.into_root_schema_for::<LedgerEntryExtensionV1>(),
             Self::LedgerEntryExtensionV1Ext => {
                 gen.into_root_schema_for::<LedgerEntryExtensionV1Ext>()
@@ -2240,6 +2352,8 @@ impl TypeVariant {
             Self::LedgerKeyContractCode => gen.into_root_schema_for::<LedgerKeyContractCode>(),
             Self::LedgerKeyConfigSetting => gen.into_root_schema_for::<LedgerKeyConfigSetting>(),
             Self::LedgerKeyTtl => gen.into_root_schema_for::<LedgerKeyTtl>(),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::LedgerKeyMlDsaKey => gen.into_root_schema_for::<LedgerKeyMlDsaKey>(),
             Self::EnvelopeType => gen.into_root_schema_for::<EnvelopeType>(),
             Self::BucketListType => gen.into_root_schema_for::<BucketListType>(),
             Self::BucketEntryType => gen.into_root_schema_for::<BucketEntryType>(),
@@ -2491,8 +2605,15 @@ impl TypeVariant {
             Self::InvokeHostFunctionOp => gen.into_root_schema_for::<InvokeHostFunctionOp>(),
             Self::ExtendFootprintTtlOp => gen.into_root_schema_for::<ExtendFootprintTtlOp>(),
             Self::RestoreFootprintOp => gen.into_root_schema_for::<RestoreFootprintOp>(),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyOp => gen.into_root_schema_for::<RegisterMlDsaKeyOp>(),
             Self::Operation => gen.into_root_schema_for::<Operation>(),
             Self::OperationBody => gen.into_root_schema_for::<OperationBody>(),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::SignatureScope => gen.into_root_schema_for::<SignatureScope>(),
             Self::HashIdPreimage => gen.into_root_schema_for::<HashIdPreimage>(),
             Self::HashIdPreimageOperationId => {
                 gen.into_root_schema_for::<HashIdPreimageOperationId>()
@@ -2506,6 +2627,13 @@ impl TypeVariant {
             }
             Self::HashIdPreimageSorobanAuthorizationWithAddress => {
                 gen.into_root_schema_for::<HashIdPreimageSorobanAuthorizationWithAddress>()
+            }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::HashIdPreimageScopedTxSignature => {
+                gen.into_root_schema_for::<HashIdPreimageScopedTxSignature>()
             }
             Self::MemoType => gen.into_root_schema_for::<MemoType>(),
             Self::Memo => gen.into_root_schema_for::<Memo>(),
@@ -2533,6 +2661,11 @@ impl TypeVariant {
             }
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::Ed25519KeyedSignature => gen.into_root_schema_for::<Ed25519KeyedSignature>(),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::MlDsa65Signature => gen.into_root_schema_for::<MlDsa65Signature>(),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::TransactionSignature => gen.into_root_schema_for::<TransactionSignature>(),
             #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -2682,6 +2815,12 @@ impl TypeVariant {
                 gen.into_root_schema_for::<RestoreFootprintResultCode>()
             }
             Self::RestoreFootprintResult => gen.into_root_schema_for::<RestoreFootprintResult>(),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyResultCode => {
+                gen.into_root_schema_for::<RegisterMlDsaKeyResultCode>()
+            }
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyResult => gen.into_root_schema_for::<RegisterMlDsaKeyResult>(),
             Self::OperationResultCode => gen.into_root_schema_for::<OperationResultCode>(),
             Self::OperationResult => gen.into_root_schema_for::<OperationResult>(),
             Self::OperationResultTr => gen.into_root_schema_for::<OperationResultTr>(),
@@ -2924,6 +3063,10 @@ impl core::str::FromStr for TypeVariant {
             "ContractCodeEntryExt" => Ok(Self::ContractCodeEntryExt),
             "ContractCodeEntryV1" => Ok(Self::ContractCodeEntryV1),
             "TtlEntry" => Ok(Self::TtlEntry),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            "MlDsaKeyEntry" => Ok(Self::MlDsaKeyEntry),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            "MlDsaKeyEntryExt" => Ok(Self::MlDsaKeyEntryExt),
             "LedgerEntryExtensionV1" => Ok(Self::LedgerEntryExtensionV1),
             "LedgerEntryExtensionV1Ext" => Ok(Self::LedgerEntryExtensionV1Ext),
             "LedgerEntry" => Ok(Self::LedgerEntry),
@@ -2940,6 +3083,8 @@ impl core::str::FromStr for TypeVariant {
             "LedgerKeyContractCode" => Ok(Self::LedgerKeyContractCode),
             "LedgerKeyConfigSetting" => Ok(Self::LedgerKeyConfigSetting),
             "LedgerKeyTtl" => Ok(Self::LedgerKeyTtl),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            "LedgerKeyMlDsaKey" => Ok(Self::LedgerKeyMlDsaKey),
             "EnvelopeType" => Ok(Self::EnvelopeType),
             "BucketListType" => Ok(Self::BucketListType),
             "BucketEntryType" => Ok(Self::BucketEntryType),
@@ -3119,8 +3264,15 @@ impl core::str::FromStr for TypeVariant {
             "InvokeHostFunctionOp" => Ok(Self::InvokeHostFunctionOp),
             "ExtendFootprintTtlOp" => Ok(Self::ExtendFootprintTtlOp),
             "RestoreFootprintOp" => Ok(Self::RestoreFootprintOp),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            "RegisterMlDsaKeyOp" => Ok(Self::RegisterMlDsaKeyOp),
             "Operation" => Ok(Self::Operation),
             "OperationBody" => Ok(Self::OperationBody),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            "SignatureScope" => Ok(Self::SignatureScope),
             "HashIdPreimage" => Ok(Self::HashIdPreimage),
             "HashIdPreimageOperationId" => Ok(Self::HashIdPreimageOperationId),
             "HashIdPreimageRevokeId" => Ok(Self::HashIdPreimageRevokeId),
@@ -3129,6 +3281,11 @@ impl core::str::FromStr for TypeVariant {
             "HashIdPreimageSorobanAuthorizationWithAddress" => {
                 Ok(Self::HashIdPreimageSorobanAuthorizationWithAddress)
             }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            "HashIdPreimageScopedTxSignature" => Ok(Self::HashIdPreimageScopedTxSignature),
             "MemoType" => Ok(Self::MemoType),
             "Memo" => Ok(Self::Memo),
             "TimeBounds" => Ok(Self::TimeBounds),
@@ -3151,6 +3308,11 @@ impl core::str::FromStr for TypeVariant {
             "TransactionSignatureType" => Ok(Self::TransactionSignatureType),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             "Ed25519KeyedSignature" => Ok(Self::Ed25519KeyedSignature),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            "MlDsa65Signature" => Ok(Self::MlDsa65Signature),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             "TransactionSignature" => Ok(Self::TransactionSignature),
             #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -3236,6 +3398,10 @@ impl core::str::FromStr for TypeVariant {
             "ExtendFootprintTtlResult" => Ok(Self::ExtendFootprintTtlResult),
             "RestoreFootprintResultCode" => Ok(Self::RestoreFootprintResultCode),
             "RestoreFootprintResult" => Ok(Self::RestoreFootprintResult),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            "RegisterMlDsaKeyResultCode" => Ok(Self::RegisterMlDsaKeyResultCode),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            "RegisterMlDsaKeyResult" => Ok(Self::RegisterMlDsaKeyResult),
             "OperationResultCode" => Ok(Self::OperationResultCode),
             "OperationResult" => Ok(Self::OperationResult),
             "OperationResultTr" => Ok(Self::OperationResultTr),
@@ -3448,6 +3614,10 @@ pub enum Type {
     ContractCodeEntryExt(Box<ContractCodeEntryExt>),
     ContractCodeEntryV1(Box<ContractCodeEntryV1>),
     TtlEntry(Box<TtlEntry>),
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    MlDsaKeyEntry(Box<MlDsaKeyEntry>),
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    MlDsaKeyEntryExt(Box<MlDsaKeyEntryExt>),
     LedgerEntryExtensionV1(Box<LedgerEntryExtensionV1>),
     LedgerEntryExtensionV1Ext(Box<LedgerEntryExtensionV1Ext>),
     LedgerEntry(Box<LedgerEntry>),
@@ -3464,6 +3634,8 @@ pub enum Type {
     LedgerKeyContractCode(Box<LedgerKeyContractCode>),
     LedgerKeyConfigSetting(Box<LedgerKeyConfigSetting>),
     LedgerKeyTtl(Box<LedgerKeyTtl>),
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    LedgerKeyMlDsaKey(Box<LedgerKeyMlDsaKey>),
     EnvelopeType(Box<EnvelopeType>),
     BucketListType(Box<BucketListType>),
     BucketEntryType(Box<BucketEntryType>),
@@ -3629,8 +3801,15 @@ pub enum Type {
     InvokeHostFunctionOp(Box<InvokeHostFunctionOp>),
     ExtendFootprintTtlOp(Box<ExtendFootprintTtlOp>),
     RestoreFootprintOp(Box<RestoreFootprintOp>),
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    RegisterMlDsaKeyOp(Box<RegisterMlDsaKeyOp>),
     Operation(Box<Operation>),
     OperationBody(Box<OperationBody>),
+    #[cfg(all(
+        feature = "cap_0091_keyed_signatures",
+        feature = "cap_0092_ml_dsa_signatures"
+    ))]
+    SignatureScope(Box<SignatureScope>),
     HashIdPreimage(Box<HashIdPreimage>),
     HashIdPreimageOperationId(Box<HashIdPreimageOperationId>),
     HashIdPreimageRevokeId(Box<HashIdPreimageRevokeId>),
@@ -3639,6 +3818,11 @@ pub enum Type {
     HashIdPreimageSorobanAuthorizationWithAddress(
         Box<HashIdPreimageSorobanAuthorizationWithAddress>,
     ),
+    #[cfg(all(
+        feature = "cap_0091_keyed_signatures",
+        feature = "cap_0092_ml_dsa_signatures"
+    ))]
+    HashIdPreimageScopedTxSignature(Box<HashIdPreimageScopedTxSignature>),
     MemoType(Box<MemoType>),
     Memo(Box<Memo>),
     TimeBounds(Box<TimeBounds>),
@@ -3661,6 +3845,11 @@ pub enum Type {
     TransactionSignatureType(Box<TransactionSignatureType>),
     #[cfg(feature = "cap_0091_keyed_signatures")]
     Ed25519KeyedSignature(Box<Ed25519KeyedSignature>),
+    #[cfg(all(
+        feature = "cap_0091_keyed_signatures",
+        feature = "cap_0092_ml_dsa_signatures"
+    ))]
+    MlDsa65Signature(Box<MlDsa65Signature>),
     #[cfg(feature = "cap_0091_keyed_signatures")]
     TransactionSignature(Box<TransactionSignature>),
     #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -3738,6 +3927,10 @@ pub enum Type {
     ExtendFootprintTtlResult(Box<ExtendFootprintTtlResult>),
     RestoreFootprintResultCode(Box<RestoreFootprintResultCode>),
     RestoreFootprintResult(Box<RestoreFootprintResult>),
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    RegisterMlDsaKeyResultCode(Box<RegisterMlDsaKeyResultCode>),
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    RegisterMlDsaKeyResult(Box<RegisterMlDsaKeyResult>),
     OperationResultCode(Box<OperationResultCode>),
     OperationResult(Box<OperationResult>),
     OperationResultTr(Box<OperationResultTr>),
@@ -3940,6 +4133,10 @@ impl Type {
         TypeVariant::ContractCodeEntryExt,
         TypeVariant::ContractCodeEntryV1,
         TypeVariant::TtlEntry,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        TypeVariant::MlDsaKeyEntry,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        TypeVariant::MlDsaKeyEntryExt,
         TypeVariant::LedgerEntryExtensionV1,
         TypeVariant::LedgerEntryExtensionV1Ext,
         TypeVariant::LedgerEntry,
@@ -3956,6 +4153,8 @@ impl Type {
         TypeVariant::LedgerKeyContractCode,
         TypeVariant::LedgerKeyConfigSetting,
         TypeVariant::LedgerKeyTtl,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        TypeVariant::LedgerKeyMlDsaKey,
         TypeVariant::EnvelopeType,
         TypeVariant::BucketListType,
         TypeVariant::BucketEntryType,
@@ -4121,14 +4320,26 @@ impl Type {
         TypeVariant::InvokeHostFunctionOp,
         TypeVariant::ExtendFootprintTtlOp,
         TypeVariant::RestoreFootprintOp,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        TypeVariant::RegisterMlDsaKeyOp,
         TypeVariant::Operation,
         TypeVariant::OperationBody,
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        TypeVariant::SignatureScope,
         TypeVariant::HashIdPreimage,
         TypeVariant::HashIdPreimageOperationId,
         TypeVariant::HashIdPreimageRevokeId,
         TypeVariant::HashIdPreimageContractId,
         TypeVariant::HashIdPreimageSorobanAuthorization,
         TypeVariant::HashIdPreimageSorobanAuthorizationWithAddress,
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        TypeVariant::HashIdPreimageScopedTxSignature,
         TypeVariant::MemoType,
         TypeVariant::Memo,
         TypeVariant::TimeBounds,
@@ -4151,6 +4362,11 @@ impl Type {
         TypeVariant::TransactionSignatureType,
         #[cfg(feature = "cap_0091_keyed_signatures")]
         TypeVariant::Ed25519KeyedSignature,
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        TypeVariant::MlDsa65Signature,
         #[cfg(feature = "cap_0091_keyed_signatures")]
         TypeVariant::TransactionSignature,
         #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -4228,6 +4444,10 @@ impl Type {
         TypeVariant::ExtendFootprintTtlResult,
         TypeVariant::RestoreFootprintResultCode,
         TypeVariant::RestoreFootprintResult,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        TypeVariant::RegisterMlDsaKeyResultCode,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        TypeVariant::RegisterMlDsaKeyResult,
         TypeVariant::OperationResultCode,
         TypeVariant::OperationResult,
         TypeVariant::OperationResultTr,
@@ -4436,6 +4656,10 @@ impl Type {
         "ContractCodeEntryExt",
         "ContractCodeEntryV1",
         "TtlEntry",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "MlDsaKeyEntry",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "MlDsaKeyEntryExt",
         "LedgerEntryExtensionV1",
         "LedgerEntryExtensionV1Ext",
         "LedgerEntry",
@@ -4452,6 +4676,8 @@ impl Type {
         "LedgerKeyContractCode",
         "LedgerKeyConfigSetting",
         "LedgerKeyTtl",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "LedgerKeyMlDsaKey",
         "EnvelopeType",
         "BucketListType",
         "BucketEntryType",
@@ -4617,14 +4843,26 @@ impl Type {
         "InvokeHostFunctionOp",
         "ExtendFootprintTtlOp",
         "RestoreFootprintOp",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "RegisterMlDsaKeyOp",
         "Operation",
         "OperationBody",
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        "SignatureScope",
         "HashIdPreimage",
         "HashIdPreimageOperationId",
         "HashIdPreimageRevokeId",
         "HashIdPreimageContractId",
         "HashIdPreimageSorobanAuthorization",
         "HashIdPreimageSorobanAuthorizationWithAddress",
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        "HashIdPreimageScopedTxSignature",
         "MemoType",
         "Memo",
         "TimeBounds",
@@ -4647,6 +4885,11 @@ impl Type {
         "TransactionSignatureType",
         #[cfg(feature = "cap_0091_keyed_signatures")]
         "Ed25519KeyedSignature",
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        "MlDsa65Signature",
         #[cfg(feature = "cap_0091_keyed_signatures")]
         "TransactionSignature",
         #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -4724,6 +4967,10 @@ impl Type {
         "ExtendFootprintTtlResult",
         "RestoreFootprintResultCode",
         "RestoreFootprintResult",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "RegisterMlDsaKeyResultCode",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "RegisterMlDsaKeyResult",
         "OperationResultCode",
         "OperationResult",
         "OperationResultTr",
@@ -5432,6 +5679,16 @@ impl Type {
             TypeVariant::TtlEntry => {
                 r.with_limited_depth(|r| Ok(Self::TtlEntry(Box::new(TtlEntry::read_xdr(r)?))))
             }
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntry => r.with_limited_depth(|r| {
+                Ok(Self::MlDsaKeyEntry(Box::new(MlDsaKeyEntry::read_xdr(r)?)))
+            }),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntryExt => r.with_limited_depth(|r| {
+                Ok(Self::MlDsaKeyEntryExt(Box::new(
+                    MlDsaKeyEntryExt::read_xdr(r)?,
+                )))
+            }),
             TypeVariant::LedgerEntryExtensionV1 => r.with_limited_depth(|r| {
                 Ok(Self::LedgerEntryExtensionV1(Box::new(
                     LedgerEntryExtensionV1::read_xdr(r)?,
@@ -5499,6 +5756,12 @@ impl Type {
             }),
             TypeVariant::LedgerKeyTtl => r.with_limited_depth(|r| {
                 Ok(Self::LedgerKeyTtl(Box::new(LedgerKeyTtl::read_xdr(r)?)))
+            }),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::LedgerKeyMlDsaKey => r.with_limited_depth(|r| {
+                Ok(Self::LedgerKeyMlDsaKey(Box::new(
+                    LedgerKeyMlDsaKey::read_xdr(r)?,
+                )))
             }),
             TypeVariant::EnvelopeType => r.with_limited_depth(|r| {
                 Ok(Self::EnvelopeType(Box::new(EnvelopeType::read_xdr(r)?)))
@@ -6247,11 +6510,24 @@ impl Type {
                     RestoreFootprintOp::read_xdr(r)?,
                 )))
             }),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyOp => r.with_limited_depth(|r| {
+                Ok(Self::RegisterMlDsaKeyOp(Box::new(
+                    RegisterMlDsaKeyOp::read_xdr(r)?,
+                )))
+            }),
             TypeVariant::Operation => {
                 r.with_limited_depth(|r| Ok(Self::Operation(Box::new(Operation::read_xdr(r)?))))
             }
             TypeVariant::OperationBody => r.with_limited_depth(|r| {
                 Ok(Self::OperationBody(Box::new(OperationBody::read_xdr(r)?)))
+            }),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::SignatureScope => r.with_limited_depth(|r| {
+                Ok(Self::SignatureScope(Box::new(SignatureScope::read_xdr(r)?)))
             }),
             TypeVariant::HashIdPreimage => r.with_limited_depth(|r| {
                 Ok(Self::HashIdPreimage(Box::new(HashIdPreimage::read_xdr(r)?)))
@@ -6283,6 +6559,15 @@ impl Type {
                     ))
                 })
             }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::HashIdPreimageScopedTxSignature => r.with_limited_depth(|r| {
+                Ok(Self::HashIdPreimageScopedTxSignature(Box::new(
+                    HashIdPreimageScopedTxSignature::read_xdr(r)?,
+                )))
+            }),
             TypeVariant::MemoType => {
                 r.with_limited_depth(|r| Ok(Self::MemoType(Box::new(MemoType::read_xdr(r)?))))
             }
@@ -6367,6 +6652,15 @@ impl Type {
             TypeVariant::Ed25519KeyedSignature => r.with_limited_depth(|r| {
                 Ok(Self::Ed25519KeyedSignature(Box::new(
                     Ed25519KeyedSignature::read_xdr(r)?,
+                )))
+            }),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::MlDsa65Signature => r.with_limited_depth(|r| {
+                Ok(Self::MlDsa65Signature(Box::new(
+                    MlDsa65Signature::read_xdr(r)?,
                 )))
             }),
             #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -6732,6 +7026,18 @@ impl Type {
             TypeVariant::RestoreFootprintResult => r.with_limited_depth(|r| {
                 Ok(Self::RestoreFootprintResult(Box::new(
                     RestoreFootprintResult::read_xdr(r)?,
+                )))
+            }),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResultCode => r.with_limited_depth(|r| {
+                Ok(Self::RegisterMlDsaKeyResultCode(Box::new(
+                    RegisterMlDsaKeyResultCode::read_xdr(r)?,
+                )))
+            }),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResult => r.with_limited_depth(|r| {
+                Ok(Self::RegisterMlDsaKeyResult(Box::new(
+                    RegisterMlDsaKeyResult::read_xdr(r)?,
                 )))
             }),
             TypeVariant::OperationResultCode => r.with_limited_depth(|r| {
@@ -7609,6 +7915,16 @@ impl Type {
                 ReadXdrIter::<_, TtlEntry>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::TtlEntry(Box::new(t)))),
             ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntry => Box::new(
+                ReadXdrIter::<_, MlDsaKeyEntry>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::MlDsaKeyEntry(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntryExt => Box::new(
+                ReadXdrIter::<_, MlDsaKeyEntryExt>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::MlDsaKeyEntryExt(Box::new(t)))),
+            ),
             TypeVariant::LedgerEntryExtensionV1 => Box::new(
                 ReadXdrIter::<_, LedgerEntryExtensionV1>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::LedgerEntryExtensionV1(Box::new(t)))),
@@ -7672,6 +7988,11 @@ impl Type {
             TypeVariant::LedgerKeyTtl => Box::new(
                 ReadXdrIter::<_, LedgerKeyTtl>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::LedgerKeyTtl(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::LedgerKeyMlDsaKey => Box::new(
+                ReadXdrIter::<_, LedgerKeyMlDsaKey>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::LedgerKeyMlDsaKey(Box::new(t)))),
             ),
             TypeVariant::EnvelopeType => Box::new(
                 ReadXdrIter::<_, EnvelopeType>::new(&mut r.inner, r.limits.clone())
@@ -8383,6 +8704,11 @@ impl Type {
                 ReadXdrIter::<_, RestoreFootprintOp>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::RestoreFootprintOp(Box::new(t)))),
             ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyOp => Box::new(
+                ReadXdrIter::<_, RegisterMlDsaKeyOp>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::RegisterMlDsaKeyOp(Box::new(t)))),
+            ),
             TypeVariant::Operation => Box::new(
                 ReadXdrIter::<_, Operation>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::Operation(Box::new(t)))),
@@ -8390,6 +8716,14 @@ impl Type {
             TypeVariant::OperationBody => Box::new(
                 ReadXdrIter::<_, OperationBody>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::OperationBody(Box::new(t)))),
+            ),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::SignatureScope => Box::new(
+                ReadXdrIter::<_, SignatureScope>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::SignatureScope(Box::new(t)))),
             ),
             TypeVariant::HashIdPreimage => Box::new(
                 ReadXdrIter::<_, HashIdPreimage>::new(&mut r.inner, r.limits.clone())
@@ -8422,6 +8756,17 @@ impl Type {
                 .map(|r| {
                     r.map(|t| Self::HashIdPreimageSorobanAuthorizationWithAddress(Box::new(t)))
                 }),
+            ),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::HashIdPreimageScopedTxSignature => Box::new(
+                ReadXdrIter::<_, HashIdPreimageScopedTxSignature>::new(
+                    &mut r.inner,
+                    r.limits.clone(),
+                )
+                .map(|r| r.map(|t| Self::HashIdPreimageScopedTxSignature(Box::new(t)))),
             ),
             TypeVariant::MemoType => Box::new(
                 ReadXdrIter::<_, MemoType>::new(&mut r.inner, r.limits.clone())
@@ -8504,6 +8849,14 @@ impl Type {
             TypeVariant::Ed25519KeyedSignature => Box::new(
                 ReadXdrIter::<_, Ed25519KeyedSignature>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::Ed25519KeyedSignature(Box::new(t)))),
+            ),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::MlDsa65Signature => Box::new(
+                ReadXdrIter::<_, MlDsa65Signature>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::MlDsa65Signature(Box::new(t)))),
             ),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             TypeVariant::TransactionSignature => Box::new(
@@ -8856,6 +9209,16 @@ impl Type {
             TypeVariant::RestoreFootprintResult => Box::new(
                 ReadXdrIter::<_, RestoreFootprintResult>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::RestoreFootprintResult(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResultCode => Box::new(
+                ReadXdrIter::<_, RegisterMlDsaKeyResultCode>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::RegisterMlDsaKeyResultCode(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResult => Box::new(
+                ReadXdrIter::<_, RegisterMlDsaKeyResult>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::RegisterMlDsaKeyResult(Box::new(t)))),
             ),
             TypeVariant::OperationResultCode => Box::new(
                 ReadXdrIter::<_, OperationResultCode>::new(&mut r.inner, r.limits.clone())
@@ -9763,6 +10126,16 @@ impl Type {
                 ReadXdrIter::<_, Frame<TtlEntry>>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::TtlEntry(Box::new(t.0)))),
             ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntry => Box::new(
+                ReadXdrIter::<_, Frame<MlDsaKeyEntry>>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::MlDsaKeyEntry(Box::new(t.0)))),
+            ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntryExt => Box::new(
+                ReadXdrIter::<_, Frame<MlDsaKeyEntryExt>>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::MlDsaKeyEntryExt(Box::new(t.0)))),
+            ),
             TypeVariant::LedgerEntryExtensionV1 => Box::new(
                 ReadXdrIter::<_, Frame<LedgerEntryExtensionV1>>::new(
                     &mut r.inner,
@@ -9841,6 +10214,11 @@ impl Type {
             TypeVariant::LedgerKeyTtl => Box::new(
                 ReadXdrIter::<_, Frame<LedgerKeyTtl>>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::LedgerKeyTtl(Box::new(t.0)))),
+            ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::LedgerKeyMlDsaKey => Box::new(
+                ReadXdrIter::<_, Frame<LedgerKeyMlDsaKey>>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::LedgerKeyMlDsaKey(Box::new(t.0)))),
             ),
             TypeVariant::EnvelopeType => Box::new(
                 ReadXdrIter::<_, Frame<EnvelopeType>>::new(&mut r.inner, r.limits.clone())
@@ -10677,6 +11055,11 @@ impl Type {
                 ReadXdrIter::<_, Frame<RestoreFootprintOp>>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::RestoreFootprintOp(Box::new(t.0)))),
             ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyOp => Box::new(
+                ReadXdrIter::<_, Frame<RegisterMlDsaKeyOp>>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::RegisterMlDsaKeyOp(Box::new(t.0)))),
+            ),
             TypeVariant::Operation => Box::new(
                 ReadXdrIter::<_, Frame<Operation>>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::Operation(Box::new(t.0)))),
@@ -10684,6 +11067,14 @@ impl Type {
             TypeVariant::OperationBody => Box::new(
                 ReadXdrIter::<_, Frame<OperationBody>>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::OperationBody(Box::new(t.0)))),
+            ),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::SignatureScope => Box::new(
+                ReadXdrIter::<_, Frame<SignatureScope>>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::SignatureScope(Box::new(t.0)))),
             ),
             TypeVariant::HashIdPreimage => Box::new(
                 ReadXdrIter::<_, Frame<HashIdPreimage>>::new(&mut r.inner, r.limits.clone())
@@ -10725,6 +11116,17 @@ impl Type {
                 .map(|r| {
                     r.map(|t| Self::HashIdPreimageSorobanAuthorizationWithAddress(Box::new(t.0)))
                 }),
+            ),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::HashIdPreimageScopedTxSignature => Box::new(
+                ReadXdrIter::<_, Frame<HashIdPreimageScopedTxSignature>>::new(
+                    &mut r.inner,
+                    r.limits.clone(),
+                )
+                .map(|r| r.map(|t| Self::HashIdPreimageScopedTxSignature(Box::new(t.0)))),
             ),
             TypeVariant::MemoType => Box::new(
                 ReadXdrIter::<_, Frame<MemoType>>::new(&mut r.inner, r.limits.clone())
@@ -10816,6 +11218,14 @@ impl Type {
             TypeVariant::Ed25519KeyedSignature => Box::new(
                 ReadXdrIter::<_, Frame<Ed25519KeyedSignature>>::new(&mut r.inner, r.limits.clone())
                     .map(|r| r.map(|t| Self::Ed25519KeyedSignature(Box::new(t.0)))),
+            ),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::MlDsa65Signature => Box::new(
+                ReadXdrIter::<_, Frame<MlDsa65Signature>>::new(&mut r.inner, r.limits.clone())
+                    .map(|r| r.map(|t| Self::MlDsa65Signature(Box::new(t.0)))),
             ),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             TypeVariant::TransactionSignature => Box::new(
@@ -11243,6 +11653,22 @@ impl Type {
                     r.limits.clone(),
                 )
                 .map(|r| r.map(|t| Self::RestoreFootprintResult(Box::new(t.0)))),
+            ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResultCode => Box::new(
+                ReadXdrIter::<_, Frame<RegisterMlDsaKeyResultCode>>::new(
+                    &mut r.inner,
+                    r.limits.clone(),
+                )
+                .map(|r| r.map(|t| Self::RegisterMlDsaKeyResultCode(Box::new(t.0)))),
+            ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResult => Box::new(
+                ReadXdrIter::<_, Frame<RegisterMlDsaKeyResult>>::new(
+                    &mut r.inner,
+                    r.limits.clone(),
+                )
+                .map(|r| r.map(|t| Self::RegisterMlDsaKeyResult(Box::new(t.0)))),
             ),
             TypeVariant::OperationResultCode => Box::new(
                 ReadXdrIter::<_, Frame<OperationResultCode>>::new(&mut r.inner, r.limits.clone())
@@ -12073,6 +12499,16 @@ impl Type {
                 ReadXdrIter::<_, TtlEntry>::new(dec, r.limits.clone())
                     .map(|r| r.map(|t| Self::TtlEntry(Box::new(t)))),
             ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntry => Box::new(
+                ReadXdrIter::<_, MlDsaKeyEntry>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::MlDsaKeyEntry(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntryExt => Box::new(
+                ReadXdrIter::<_, MlDsaKeyEntryExt>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::MlDsaKeyEntryExt(Box::new(t)))),
+            ),
             TypeVariant::LedgerEntryExtensionV1 => Box::new(
                 ReadXdrIter::<_, LedgerEntryExtensionV1>::new(dec, r.limits.clone())
                     .map(|r| r.map(|t| Self::LedgerEntryExtensionV1(Box::new(t)))),
@@ -12136,6 +12572,11 @@ impl Type {
             TypeVariant::LedgerKeyTtl => Box::new(
                 ReadXdrIter::<_, LedgerKeyTtl>::new(dec, r.limits.clone())
                     .map(|r| r.map(|t| Self::LedgerKeyTtl(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::LedgerKeyMlDsaKey => Box::new(
+                ReadXdrIter::<_, LedgerKeyMlDsaKey>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::LedgerKeyMlDsaKey(Box::new(t)))),
             ),
             TypeVariant::EnvelopeType => Box::new(
                 ReadXdrIter::<_, EnvelopeType>::new(dec, r.limits.clone())
@@ -12811,6 +13252,11 @@ impl Type {
                 ReadXdrIter::<_, RestoreFootprintOp>::new(dec, r.limits.clone())
                     .map(|r| r.map(|t| Self::RestoreFootprintOp(Box::new(t)))),
             ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyOp => Box::new(
+                ReadXdrIter::<_, RegisterMlDsaKeyOp>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::RegisterMlDsaKeyOp(Box::new(t)))),
+            ),
             TypeVariant::Operation => Box::new(
                 ReadXdrIter::<_, Operation>::new(dec, r.limits.clone())
                     .map(|r| r.map(|t| Self::Operation(Box::new(t)))),
@@ -12818,6 +13264,14 @@ impl Type {
             TypeVariant::OperationBody => Box::new(
                 ReadXdrIter::<_, OperationBody>::new(dec, r.limits.clone())
                     .map(|r| r.map(|t| Self::OperationBody(Box::new(t)))),
+            ),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::SignatureScope => Box::new(
+                ReadXdrIter::<_, SignatureScope>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::SignatureScope(Box::new(t)))),
             ),
             TypeVariant::HashIdPreimage => Box::new(
                 ReadXdrIter::<_, HashIdPreimage>::new(dec, r.limits.clone())
@@ -12847,6 +13301,14 @@ impl Type {
                 .map(|r| {
                     r.map(|t| Self::HashIdPreimageSorobanAuthorizationWithAddress(Box::new(t)))
                 }),
+            ),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::HashIdPreimageScopedTxSignature => Box::new(
+                ReadXdrIter::<_, HashIdPreimageScopedTxSignature>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::HashIdPreimageScopedTxSignature(Box::new(t)))),
             ),
             TypeVariant::MemoType => Box::new(
                 ReadXdrIter::<_, MemoType>::new(dec, r.limits.clone())
@@ -12929,6 +13391,14 @@ impl Type {
             TypeVariant::Ed25519KeyedSignature => Box::new(
                 ReadXdrIter::<_, Ed25519KeyedSignature>::new(dec, r.limits.clone())
                     .map(|r| r.map(|t| Self::Ed25519KeyedSignature(Box::new(t)))),
+            ),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::MlDsa65Signature => Box::new(
+                ReadXdrIter::<_, MlDsa65Signature>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::MlDsa65Signature(Box::new(t)))),
             ),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             TypeVariant::TransactionSignature => Box::new(
@@ -13236,6 +13706,16 @@ impl Type {
             TypeVariant::RestoreFootprintResult => Box::new(
                 ReadXdrIter::<_, RestoreFootprintResult>::new(dec, r.limits.clone())
                     .map(|r| r.map(|t| Self::RestoreFootprintResult(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResultCode => Box::new(
+                ReadXdrIter::<_, RegisterMlDsaKeyResultCode>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::RegisterMlDsaKeyResultCode(Box::new(t)))),
+            ),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResult => Box::new(
+                ReadXdrIter::<_, RegisterMlDsaKeyResult>::new(dec, r.limits.clone())
+                    .map(|r| r.map(|t| Self::RegisterMlDsaKeyResult(Box::new(t)))),
             ),
             TypeVariant::OperationResultCode => Box::new(
                 ReadXdrIter::<_, OperationResultCode>::new(dec, r.limits.clone())
@@ -13845,6 +14325,14 @@ impl Type {
                 serde_json::from_reader(r)?,
             ))),
             TypeVariant::TtlEntry => Ok(Self::TtlEntry(Box::new(serde_json::from_reader(r)?))),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntry => {
+                Ok(Self::MlDsaKeyEntry(Box::new(serde_json::from_reader(r)?)))
+            }
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntryExt => Ok(Self::MlDsaKeyEntryExt(Box::new(
+                serde_json::from_reader(r)?,
+            ))),
             TypeVariant::LedgerEntryExtensionV1 => Ok(Self::LedgerEntryExtensionV1(Box::new(
                 serde_json::from_reader(r)?,
             ))),
@@ -13891,6 +14379,10 @@ impl Type {
             TypeVariant::LedgerKeyTtl => {
                 Ok(Self::LedgerKeyTtl(Box::new(serde_json::from_reader(r)?)))
             }
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::LedgerKeyMlDsaKey => Ok(Self::LedgerKeyMlDsaKey(Box::new(
+                serde_json::from_reader(r)?,
+            ))),
             TypeVariant::EnvelopeType => {
                 Ok(Self::EnvelopeType(Box::new(serde_json::from_reader(r)?)))
             }
@@ -14368,9 +14860,20 @@ impl Type {
             TypeVariant::RestoreFootprintOp => Ok(Self::RestoreFootprintOp(Box::new(
                 serde_json::from_reader(r)?,
             ))),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyOp => Ok(Self::RegisterMlDsaKeyOp(Box::new(
+                serde_json::from_reader(r)?,
+            ))),
             TypeVariant::Operation => Ok(Self::Operation(Box::new(serde_json::from_reader(r)?))),
             TypeVariant::OperationBody => {
                 Ok(Self::OperationBody(Box::new(serde_json::from_reader(r)?)))
+            }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::SignatureScope => {
+                Ok(Self::SignatureScope(Box::new(serde_json::from_reader(r)?)))
             }
             TypeVariant::HashIdPreimage => {
                 Ok(Self::HashIdPreimage(Box::new(serde_json::from_reader(r)?)))
@@ -14392,6 +14895,13 @@ impl Type {
                     Box::new(serde_json::from_reader(r)?),
                 ))
             }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::HashIdPreimageScopedTxSignature => Ok(
+                Self::HashIdPreimageScopedTxSignature(Box::new(serde_json::from_reader(r)?)),
+            ),
             TypeVariant::MemoType => Ok(Self::MemoType(Box::new(serde_json::from_reader(r)?))),
             TypeVariant::Memo => Ok(Self::Memo(Box::new(serde_json::from_reader(r)?))),
             TypeVariant::TimeBounds => Ok(Self::TimeBounds(Box::new(serde_json::from_reader(r)?))),
@@ -14446,6 +14956,13 @@ impl Type {
             ))),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             TypeVariant::Ed25519KeyedSignature => Ok(Self::Ed25519KeyedSignature(Box::new(
+                serde_json::from_reader(r)?,
+            ))),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::MlDsa65Signature => Ok(Self::MlDsa65Signature(Box::new(
                 serde_json::from_reader(r)?,
             ))),
             #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -14673,6 +15190,14 @@ impl Type {
                 Box::new(serde_json::from_reader(r)?),
             )),
             TypeVariant::RestoreFootprintResult => Ok(Self::RestoreFootprintResult(Box::new(
+                serde_json::from_reader(r)?,
+            ))),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResultCode => Ok(Self::RegisterMlDsaKeyResultCode(
+                Box::new(serde_json::from_reader(r)?),
+            )),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResult => Ok(Self::RegisterMlDsaKeyResult(Box::new(
                 serde_json::from_reader(r)?,
             ))),
             TypeVariant::OperationResultCode => Ok(Self::OperationResultCode(Box::new(
@@ -15298,6 +15823,14 @@ impl Type {
             TypeVariant::TtlEntry => Ok(Self::TtlEntry(Box::new(
                 serde::de::Deserialize::deserialize(r)?,
             ))),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntry => Ok(Self::MlDsaKeyEntry(Box::new(
+                serde::de::Deserialize::deserialize(r)?,
+            ))),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntryExt => Ok(Self::MlDsaKeyEntryExt(Box::new(
+                serde::de::Deserialize::deserialize(r)?,
+            ))),
             TypeVariant::LedgerEntryExtensionV1 => Ok(Self::LedgerEntryExtensionV1(Box::new(
                 serde::de::Deserialize::deserialize(r)?,
             ))),
@@ -15344,6 +15877,10 @@ impl Type {
                 serde::de::Deserialize::deserialize(r)?,
             ))),
             TypeVariant::LedgerKeyTtl => Ok(Self::LedgerKeyTtl(Box::new(
+                serde::de::Deserialize::deserialize(r)?,
+            ))),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::LedgerKeyMlDsaKey => Ok(Self::LedgerKeyMlDsaKey(Box::new(
                 serde::de::Deserialize::deserialize(r)?,
             ))),
             TypeVariant::EnvelopeType => Ok(Self::EnvelopeType(Box::new(
@@ -15867,10 +16404,21 @@ impl Type {
             TypeVariant::RestoreFootprintOp => Ok(Self::RestoreFootprintOp(Box::new(
                 serde::de::Deserialize::deserialize(r)?,
             ))),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyOp => Ok(Self::RegisterMlDsaKeyOp(Box::new(
+                serde::de::Deserialize::deserialize(r)?,
+            ))),
             TypeVariant::Operation => Ok(Self::Operation(Box::new(
                 serde::de::Deserialize::deserialize(r)?,
             ))),
             TypeVariant::OperationBody => Ok(Self::OperationBody(Box::new(
+                serde::de::Deserialize::deserialize(r)?,
+            ))),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::SignatureScope => Ok(Self::SignatureScope(Box::new(
                 serde::de::Deserialize::deserialize(r)?,
             ))),
             TypeVariant::HashIdPreimage => Ok(Self::HashIdPreimage(Box::new(
@@ -15894,6 +16442,15 @@ impl Type {
                 Ok(Self::HashIdPreimageSorobanAuthorizationWithAddress(
                     Box::new(serde::de::Deserialize::deserialize(r)?),
                 ))
+            }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::HashIdPreimageScopedTxSignature => {
+                Ok(Self::HashIdPreimageScopedTxSignature(Box::new(
+                    serde::de::Deserialize::deserialize(r)?,
+                )))
             }
             TypeVariant::MemoType => Ok(Self::MemoType(Box::new(
                 serde::de::Deserialize::deserialize(r)?,
@@ -15955,6 +16512,13 @@ impl Type {
             ))),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             TypeVariant::Ed25519KeyedSignature => Ok(Self::Ed25519KeyedSignature(Box::new(
+                serde::de::Deserialize::deserialize(r)?,
+            ))),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::MlDsa65Signature => Ok(Self::MlDsa65Signature(Box::new(
                 serde::de::Deserialize::deserialize(r)?,
             ))),
             #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -16212,6 +16776,14 @@ impl Type {
                 Box::new(serde::de::Deserialize::deserialize(r)?),
             )),
             TypeVariant::RestoreFootprintResult => Ok(Self::RestoreFootprintResult(Box::new(
+                serde::de::Deserialize::deserialize(r)?,
+            ))),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResultCode => Ok(Self::RegisterMlDsaKeyResultCode(
+                Box::new(serde::de::Deserialize::deserialize(r)?),
+            )),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResult => Ok(Self::RegisterMlDsaKeyResult(Box::new(
                 serde::de::Deserialize::deserialize(r)?,
             ))),
             TypeVariant::OperationResultCode => Ok(Self::OperationResultCode(Box::new(
@@ -17170,6 +17742,18 @@ impl Type {
             })
             .map(|t| Self::TtlEntry(Box::new(t)))
             .map_err(Error::Json),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntry => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::MlDsaKeyEntry(Box::new(t)))
+            .map_err(Error::Json),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntryExt => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::MlDsaKeyEntryExt(Box::new(t)))
+            .map_err(Error::Json),
             TypeVariant::LedgerEntryExtensionV1 => serde_ignored::deserialize(r, |path| {
                 ignored.borrow_mut().push(path.to_string());
             })
@@ -17249,6 +17833,12 @@ impl Type {
                 ignored.borrow_mut().push(path.to_string());
             })
             .map(|t| Self::LedgerKeyTtl(Box::new(t)))
+            .map_err(Error::Json),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::LedgerKeyMlDsaKey => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::LedgerKeyMlDsaKey(Box::new(t)))
             .map_err(Error::Json),
             TypeVariant::EnvelopeType => serde_ignored::deserialize(r, |path| {
                 ignored.borrow_mut().push(path.to_string());
@@ -18095,6 +18685,12 @@ impl Type {
             })
             .map(|t| Self::RestoreFootprintOp(Box::new(t)))
             .map_err(Error::Json),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyOp => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::RegisterMlDsaKeyOp(Box::new(t)))
+            .map_err(Error::Json),
             TypeVariant::Operation => serde_ignored::deserialize(r, |path| {
                 ignored.borrow_mut().push(path.to_string());
             })
@@ -18104,6 +18700,15 @@ impl Type {
                 ignored.borrow_mut().push(path.to_string());
             })
             .map(|t| Self::OperationBody(Box::new(t)))
+            .map_err(Error::Json),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::SignatureScope => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::SignatureScope(Box::new(t)))
             .map_err(Error::Json),
             TypeVariant::HashIdPreimage => serde_ignored::deserialize(r, |path| {
                 ignored.borrow_mut().push(path.to_string());
@@ -18139,6 +18744,15 @@ impl Type {
                 .map(|t| Self::HashIdPreimageSorobanAuthorizationWithAddress(Box::new(t)))
                 .map_err(Error::Json)
             }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::HashIdPreimageScopedTxSignature => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::HashIdPreimageScopedTxSignature(Box::new(t)))
+            .map_err(Error::Json),
             TypeVariant::MemoType => serde_ignored::deserialize(r, |path| {
                 ignored.borrow_mut().push(path.to_string());
             })
@@ -18240,6 +18854,15 @@ impl Type {
                 ignored.borrow_mut().push(path.to_string());
             })
             .map(|t| Self::Ed25519KeyedSignature(Box::new(t)))
+            .map_err(Error::Json),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::MlDsa65Signature => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::MlDsa65Signature(Box::new(t)))
             .map_err(Error::Json),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             TypeVariant::TransactionSignature => serde_ignored::deserialize(r, |path| {
@@ -18633,6 +19256,18 @@ impl Type {
                 ignored.borrow_mut().push(path.to_string());
             })
             .map(|t| Self::RestoreFootprintResult(Box::new(t)))
+            .map_err(Error::Json),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResultCode => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::RegisterMlDsaKeyResultCode(Box::new(t)))
+            .map_err(Error::Json),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResult => serde_ignored::deserialize(r, |path| {
+                ignored.borrow_mut().push(path.to_string());
+            })
+            .map(|t| Self::RegisterMlDsaKeyResult(Box::new(t)))
             .map_err(Error::Json),
             TypeVariant::OperationResultCode => serde_ignored::deserialize(r, |path| {
                 ignored.borrow_mut().push(path.to_string());
@@ -19249,6 +19884,14 @@ impl Type {
                 ContractCodeEntryV1::arbitrary(u)?,
             ))),
             TypeVariant::TtlEntry => Ok(Self::TtlEntry(Box::new(TtlEntry::arbitrary(u)?))),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntry => {
+                Ok(Self::MlDsaKeyEntry(Box::new(MlDsaKeyEntry::arbitrary(u)?)))
+            }
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntryExt => Ok(Self::MlDsaKeyEntryExt(Box::new(
+                MlDsaKeyEntryExt::arbitrary(u)?,
+            ))),
             TypeVariant::LedgerEntryExtensionV1 => Ok(Self::LedgerEntryExtensionV1(Box::new(
                 LedgerEntryExtensionV1::arbitrary(u)?,
             ))),
@@ -19293,6 +19936,10 @@ impl Type {
             TypeVariant::LedgerKeyTtl => {
                 Ok(Self::LedgerKeyTtl(Box::new(LedgerKeyTtl::arbitrary(u)?)))
             }
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::LedgerKeyMlDsaKey => Ok(Self::LedgerKeyMlDsaKey(Box::new(
+                LedgerKeyMlDsaKey::arbitrary(u)?,
+            ))),
             TypeVariant::EnvelopeType => {
                 Ok(Self::EnvelopeType(Box::new(EnvelopeType::arbitrary(u)?)))
             }
@@ -19780,10 +20427,21 @@ impl Type {
             TypeVariant::RestoreFootprintOp => Ok(Self::RestoreFootprintOp(Box::new(
                 RestoreFootprintOp::arbitrary(u)?,
             ))),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyOp => Ok(Self::RegisterMlDsaKeyOp(Box::new(
+                RegisterMlDsaKeyOp::arbitrary(u)?,
+            ))),
             TypeVariant::Operation => Ok(Self::Operation(Box::new(Operation::arbitrary(u)?))),
             TypeVariant::OperationBody => {
                 Ok(Self::OperationBody(Box::new(OperationBody::arbitrary(u)?)))
             }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::SignatureScope => Ok(Self::SignatureScope(Box::new(
+                SignatureScope::arbitrary(u)?,
+            ))),
             TypeVariant::HashIdPreimage => Ok(Self::HashIdPreimage(Box::new(
                 HashIdPreimage::arbitrary(u)?,
             ))),
@@ -19805,6 +20463,15 @@ impl Type {
                 Ok(Self::HashIdPreimageSorobanAuthorizationWithAddress(
                     Box::new(HashIdPreimageSorobanAuthorizationWithAddress::arbitrary(u)?),
                 ))
+            }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::HashIdPreimageScopedTxSignature => {
+                Ok(Self::HashIdPreimageScopedTxSignature(Box::new(
+                    HashIdPreimageScopedTxSignature::arbitrary(u)?,
+                )))
             }
             TypeVariant::MemoType => Ok(Self::MemoType(Box::new(MemoType::arbitrary(u)?))),
             TypeVariant::Memo => Ok(Self::Memo(Box::new(Memo::arbitrary(u)?))),
@@ -19859,6 +20526,13 @@ impl Type {
             #[cfg(feature = "cap_0091_keyed_signatures")]
             TypeVariant::Ed25519KeyedSignature => Ok(Self::Ed25519KeyedSignature(Box::new(
                 Ed25519KeyedSignature::arbitrary(u)?,
+            ))),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::MlDsa65Signature => Ok(Self::MlDsa65Signature(Box::new(
+                MlDsa65Signature::arbitrary(u)?,
             ))),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             TypeVariant::TransactionSignature => Ok(Self::TransactionSignature(Box::new(
@@ -20114,6 +20788,14 @@ impl Type {
             )),
             TypeVariant::RestoreFootprintResult => Ok(Self::RestoreFootprintResult(Box::new(
                 RestoreFootprintResult::arbitrary(u)?,
+            ))),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResultCode => Ok(Self::RegisterMlDsaKeyResultCode(
+                Box::new(RegisterMlDsaKeyResultCode::arbitrary(u)?),
+            )),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResult => Ok(Self::RegisterMlDsaKeyResult(Box::new(
+                RegisterMlDsaKeyResult::arbitrary(u)?,
             ))),
             TypeVariant::OperationResultCode => Ok(Self::OperationResultCode(Box::new(
                 OperationResultCode::arbitrary(u)?,
@@ -20416,6 +21098,10 @@ impl Type {
             TypeVariant::ContractCodeEntryExt => Self::ContractCodeEntryExt(Box::default()),
             TypeVariant::ContractCodeEntryV1 => Self::ContractCodeEntryV1(Box::default()),
             TypeVariant::TtlEntry => Self::TtlEntry(Box::default()),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntry => Self::MlDsaKeyEntry(Box::default()),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::MlDsaKeyEntryExt => Self::MlDsaKeyEntryExt(Box::default()),
             TypeVariant::LedgerEntryExtensionV1 => Self::LedgerEntryExtensionV1(Box::default()),
             TypeVariant::LedgerEntryExtensionV1Ext => {
                 Self::LedgerEntryExtensionV1Ext(Box::default())
@@ -20436,6 +21122,8 @@ impl Type {
             TypeVariant::LedgerKeyContractCode => Self::LedgerKeyContractCode(Box::default()),
             TypeVariant::LedgerKeyConfigSetting => Self::LedgerKeyConfigSetting(Box::default()),
             TypeVariant::LedgerKeyTtl => Self::LedgerKeyTtl(Box::default()),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::LedgerKeyMlDsaKey => Self::LedgerKeyMlDsaKey(Box::default()),
             TypeVariant::EnvelopeType => Self::EnvelopeType(Box::default()),
             TypeVariant::BucketListType => Self::BucketListType(Box::default()),
             TypeVariant::BucketEntryType => Self::BucketEntryType(Box::default()),
@@ -20673,8 +21361,15 @@ impl Type {
             TypeVariant::InvokeHostFunctionOp => Self::InvokeHostFunctionOp(Box::default()),
             TypeVariant::ExtendFootprintTtlOp => Self::ExtendFootprintTtlOp(Box::default()),
             TypeVariant::RestoreFootprintOp => Self::RestoreFootprintOp(Box::default()),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyOp => Self::RegisterMlDsaKeyOp(Box::default()),
             TypeVariant::Operation => Self::Operation(Box::default()),
             TypeVariant::OperationBody => Self::OperationBody(Box::default()),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::SignatureScope => Self::SignatureScope(Box::default()),
             TypeVariant::HashIdPreimage => Self::HashIdPreimage(Box::default()),
             TypeVariant::HashIdPreimageOperationId => {
                 Self::HashIdPreimageOperationId(Box::default())
@@ -20686,6 +21381,13 @@ impl Type {
             }
             TypeVariant::HashIdPreimageSorobanAuthorizationWithAddress => {
                 Self::HashIdPreimageSorobanAuthorizationWithAddress(Box::default())
+            }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::HashIdPreimageScopedTxSignature => {
+                Self::HashIdPreimageScopedTxSignature(Box::default())
             }
             TypeVariant::MemoType => Self::MemoType(Box::default()),
             TypeVariant::Memo => Self::Memo(Box::default()),
@@ -20711,6 +21413,11 @@ impl Type {
             TypeVariant::TransactionSignatureType => Self::TransactionSignatureType(Box::default()),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             TypeVariant::Ed25519KeyedSignature => Self::Ed25519KeyedSignature(Box::default()),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            TypeVariant::MlDsa65Signature => Self::MlDsa65Signature(Box::default()),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             TypeVariant::TransactionSignature => Self::TransactionSignature(Box::default()),
             #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -20852,6 +21559,12 @@ impl Type {
                 Self::RestoreFootprintResultCode(Box::default())
             }
             TypeVariant::RestoreFootprintResult => Self::RestoreFootprintResult(Box::default()),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResultCode => {
+                Self::RegisterMlDsaKeyResultCode(Box::default())
+            }
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            TypeVariant::RegisterMlDsaKeyResult => Self::RegisterMlDsaKeyResult(Box::default()),
             TypeVariant::OperationResultCode => Self::OperationResultCode(Box::default()),
             TypeVariant::OperationResult => Self::OperationResult(Box::default()),
             TypeVariant::OperationResultTr => Self::OperationResultTr(Box::default()),
@@ -21068,6 +21781,10 @@ impl Type {
             Self::ContractCodeEntryExt(ref v) => v.as_ref(),
             Self::ContractCodeEntryV1(ref v) => v.as_ref(),
             Self::TtlEntry(ref v) => v.as_ref(),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKeyEntry(ref v) => v.as_ref(),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKeyEntryExt(ref v) => v.as_ref(),
             Self::LedgerEntryExtensionV1(ref v) => v.as_ref(),
             Self::LedgerEntryExtensionV1Ext(ref v) => v.as_ref(),
             Self::LedgerEntry(ref v) => v.as_ref(),
@@ -21084,6 +21801,8 @@ impl Type {
             Self::LedgerKeyContractCode(ref v) => v.as_ref(),
             Self::LedgerKeyConfigSetting(ref v) => v.as_ref(),
             Self::LedgerKeyTtl(ref v) => v.as_ref(),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::LedgerKeyMlDsaKey(ref v) => v.as_ref(),
             Self::EnvelopeType(ref v) => v.as_ref(),
             Self::BucketListType(ref v) => v.as_ref(),
             Self::BucketEntryType(ref v) => v.as_ref(),
@@ -21249,14 +21968,26 @@ impl Type {
             Self::InvokeHostFunctionOp(ref v) => v.as_ref(),
             Self::ExtendFootprintTtlOp(ref v) => v.as_ref(),
             Self::RestoreFootprintOp(ref v) => v.as_ref(),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyOp(ref v) => v.as_ref(),
             Self::Operation(ref v) => v.as_ref(),
             Self::OperationBody(ref v) => v.as_ref(),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::SignatureScope(ref v) => v.as_ref(),
             Self::HashIdPreimage(ref v) => v.as_ref(),
             Self::HashIdPreimageOperationId(ref v) => v.as_ref(),
             Self::HashIdPreimageRevokeId(ref v) => v.as_ref(),
             Self::HashIdPreimageContractId(ref v) => v.as_ref(),
             Self::HashIdPreimageSorobanAuthorization(ref v) => v.as_ref(),
             Self::HashIdPreimageSorobanAuthorizationWithAddress(ref v) => v.as_ref(),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::HashIdPreimageScopedTxSignature(ref v) => v.as_ref(),
             Self::MemoType(ref v) => v.as_ref(),
             Self::Memo(ref v) => v.as_ref(),
             Self::TimeBounds(ref v) => v.as_ref(),
@@ -21279,6 +22010,11 @@ impl Type {
             Self::TransactionSignatureType(ref v) => v.as_ref(),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::Ed25519KeyedSignature(ref v) => v.as_ref(),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::MlDsa65Signature(ref v) => v.as_ref(),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::TransactionSignature(ref v) => v.as_ref(),
             #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -21356,6 +22092,10 @@ impl Type {
             Self::ExtendFootprintTtlResult(ref v) => v.as_ref(),
             Self::RestoreFootprintResultCode(ref v) => v.as_ref(),
             Self::RestoreFootprintResult(ref v) => v.as_ref(),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyResultCode(ref v) => v.as_ref(),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyResult(ref v) => v.as_ref(),
             Self::OperationResultCode(ref v) => v.as_ref(),
             Self::OperationResult(ref v) => v.as_ref(),
             Self::OperationResultTr(ref v) => v.as_ref(),
@@ -21568,6 +22308,10 @@ impl Type {
             Self::ContractCodeEntryExt(_) => "ContractCodeEntryExt",
             Self::ContractCodeEntryV1(_) => "ContractCodeEntryV1",
             Self::TtlEntry(_) => "TtlEntry",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKeyEntry(_) => "MlDsaKeyEntry",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKeyEntryExt(_) => "MlDsaKeyEntryExt",
             Self::LedgerEntryExtensionV1(_) => "LedgerEntryExtensionV1",
             Self::LedgerEntryExtensionV1Ext(_) => "LedgerEntryExtensionV1Ext",
             Self::LedgerEntry(_) => "LedgerEntry",
@@ -21584,6 +22328,8 @@ impl Type {
             Self::LedgerKeyContractCode(_) => "LedgerKeyContractCode",
             Self::LedgerKeyConfigSetting(_) => "LedgerKeyConfigSetting",
             Self::LedgerKeyTtl(_) => "LedgerKeyTtl",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::LedgerKeyMlDsaKey(_) => "LedgerKeyMlDsaKey",
             Self::EnvelopeType(_) => "EnvelopeType",
             Self::BucketListType(_) => "BucketListType",
             Self::BucketEntryType(_) => "BucketEntryType",
@@ -21761,8 +22507,15 @@ impl Type {
             Self::InvokeHostFunctionOp(_) => "InvokeHostFunctionOp",
             Self::ExtendFootprintTtlOp(_) => "ExtendFootprintTtlOp",
             Self::RestoreFootprintOp(_) => "RestoreFootprintOp",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyOp(_) => "RegisterMlDsaKeyOp",
             Self::Operation(_) => "Operation",
             Self::OperationBody(_) => "OperationBody",
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::SignatureScope(_) => "SignatureScope",
             Self::HashIdPreimage(_) => "HashIdPreimage",
             Self::HashIdPreimageOperationId(_) => "HashIdPreimageOperationId",
             Self::HashIdPreimageRevokeId(_) => "HashIdPreimageRevokeId",
@@ -21771,6 +22524,11 @@ impl Type {
             Self::HashIdPreimageSorobanAuthorizationWithAddress(_) => {
                 "HashIdPreimageSorobanAuthorizationWithAddress"
             }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::HashIdPreimageScopedTxSignature(_) => "HashIdPreimageScopedTxSignature",
             Self::MemoType(_) => "MemoType",
             Self::Memo(_) => "Memo",
             Self::TimeBounds(_) => "TimeBounds",
@@ -21793,6 +22551,11 @@ impl Type {
             Self::TransactionSignatureType(_) => "TransactionSignatureType",
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::Ed25519KeyedSignature(_) => "Ed25519KeyedSignature",
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::MlDsa65Signature(_) => "MlDsa65Signature",
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::TransactionSignature(_) => "TransactionSignature",
             #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -21878,6 +22641,10 @@ impl Type {
             Self::ExtendFootprintTtlResult(_) => "ExtendFootprintTtlResult",
             Self::RestoreFootprintResultCode(_) => "RestoreFootprintResultCode",
             Self::RestoreFootprintResult(_) => "RestoreFootprintResult",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyResultCode(_) => "RegisterMlDsaKeyResultCode",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyResult(_) => "RegisterMlDsaKeyResult",
             Self::OperationResultCode(_) => "OperationResultCode",
             Self::OperationResult(_) => "OperationResult",
             Self::OperationResultTr(_) => "OperationResultTr",
@@ -22108,6 +22875,10 @@ impl Type {
             Self::ContractCodeEntryExt(_) => TypeVariant::ContractCodeEntryExt,
             Self::ContractCodeEntryV1(_) => TypeVariant::ContractCodeEntryV1,
             Self::TtlEntry(_) => TypeVariant::TtlEntry,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKeyEntry(_) => TypeVariant::MlDsaKeyEntry,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKeyEntryExt(_) => TypeVariant::MlDsaKeyEntryExt,
             Self::LedgerEntryExtensionV1(_) => TypeVariant::LedgerEntryExtensionV1,
             Self::LedgerEntryExtensionV1Ext(_) => TypeVariant::LedgerEntryExtensionV1Ext,
             Self::LedgerEntry(_) => TypeVariant::LedgerEntry,
@@ -22124,6 +22895,8 @@ impl Type {
             Self::LedgerKeyContractCode(_) => TypeVariant::LedgerKeyContractCode,
             Self::LedgerKeyConfigSetting(_) => TypeVariant::LedgerKeyConfigSetting,
             Self::LedgerKeyTtl(_) => TypeVariant::LedgerKeyTtl,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::LedgerKeyMlDsaKey(_) => TypeVariant::LedgerKeyMlDsaKey,
             Self::EnvelopeType(_) => TypeVariant::EnvelopeType,
             Self::BucketListType(_) => TypeVariant::BucketListType,
             Self::BucketEntryType(_) => TypeVariant::BucketEntryType,
@@ -22313,8 +23086,15 @@ impl Type {
             Self::InvokeHostFunctionOp(_) => TypeVariant::InvokeHostFunctionOp,
             Self::ExtendFootprintTtlOp(_) => TypeVariant::ExtendFootprintTtlOp,
             Self::RestoreFootprintOp(_) => TypeVariant::RestoreFootprintOp,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyOp(_) => TypeVariant::RegisterMlDsaKeyOp,
             Self::Operation(_) => TypeVariant::Operation,
             Self::OperationBody(_) => TypeVariant::OperationBody,
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::SignatureScope(_) => TypeVariant::SignatureScope,
             Self::HashIdPreimage(_) => TypeVariant::HashIdPreimage,
             Self::HashIdPreimageOperationId(_) => TypeVariant::HashIdPreimageOperationId,
             Self::HashIdPreimageRevokeId(_) => TypeVariant::HashIdPreimageRevokeId,
@@ -22324,6 +23104,13 @@ impl Type {
             }
             Self::HashIdPreimageSorobanAuthorizationWithAddress(_) => {
                 TypeVariant::HashIdPreimageSorobanAuthorizationWithAddress
+            }
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::HashIdPreimageScopedTxSignature(_) => {
+                TypeVariant::HashIdPreimageScopedTxSignature
             }
             Self::MemoType(_) => TypeVariant::MemoType,
             Self::Memo(_) => TypeVariant::Memo,
@@ -22347,6 +23134,11 @@ impl Type {
             Self::TransactionSignatureType(_) => TypeVariant::TransactionSignatureType,
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::Ed25519KeyedSignature(_) => TypeVariant::Ed25519KeyedSignature,
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::MlDsa65Signature(_) => TypeVariant::MlDsa65Signature,
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::TransactionSignature(_) => TypeVariant::TransactionSignature,
             #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -22450,6 +23242,10 @@ impl Type {
             Self::ExtendFootprintTtlResult(_) => TypeVariant::ExtendFootprintTtlResult,
             Self::RestoreFootprintResultCode(_) => TypeVariant::RestoreFootprintResultCode,
             Self::RestoreFootprintResult(_) => TypeVariant::RestoreFootprintResult,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyResultCode(_) => TypeVariant::RegisterMlDsaKeyResultCode,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyResult(_) => TypeVariant::RegisterMlDsaKeyResult,
             Self::OperationResultCode(_) => TypeVariant::OperationResultCode,
             Self::OperationResult(_) => TypeVariant::OperationResult,
             Self::OperationResultTr(_) => TypeVariant::OperationResultTr,
@@ -22672,6 +23468,10 @@ impl WriteXdr for Type {
             Self::ContractCodeEntryExt(v) => v.write_xdr(w),
             Self::ContractCodeEntryV1(v) => v.write_xdr(w),
             Self::TtlEntry(v) => v.write_xdr(w),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKeyEntry(v) => v.write_xdr(w),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKeyEntryExt(v) => v.write_xdr(w),
             Self::LedgerEntryExtensionV1(v) => v.write_xdr(w),
             Self::LedgerEntryExtensionV1Ext(v) => v.write_xdr(w),
             Self::LedgerEntry(v) => v.write_xdr(w),
@@ -22688,6 +23488,8 @@ impl WriteXdr for Type {
             Self::LedgerKeyContractCode(v) => v.write_xdr(w),
             Self::LedgerKeyConfigSetting(v) => v.write_xdr(w),
             Self::LedgerKeyTtl(v) => v.write_xdr(w),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::LedgerKeyMlDsaKey(v) => v.write_xdr(w),
             Self::EnvelopeType(v) => v.write_xdr(w),
             Self::BucketListType(v) => v.write_xdr(w),
             Self::BucketEntryType(v) => v.write_xdr(w),
@@ -22853,14 +23655,26 @@ impl WriteXdr for Type {
             Self::InvokeHostFunctionOp(v) => v.write_xdr(w),
             Self::ExtendFootprintTtlOp(v) => v.write_xdr(w),
             Self::RestoreFootprintOp(v) => v.write_xdr(w),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyOp(v) => v.write_xdr(w),
             Self::Operation(v) => v.write_xdr(w),
             Self::OperationBody(v) => v.write_xdr(w),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::SignatureScope(v) => v.write_xdr(w),
             Self::HashIdPreimage(v) => v.write_xdr(w),
             Self::HashIdPreimageOperationId(v) => v.write_xdr(w),
             Self::HashIdPreimageRevokeId(v) => v.write_xdr(w),
             Self::HashIdPreimageContractId(v) => v.write_xdr(w),
             Self::HashIdPreimageSorobanAuthorization(v) => v.write_xdr(w),
             Self::HashIdPreimageSorobanAuthorizationWithAddress(v) => v.write_xdr(w),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::HashIdPreimageScopedTxSignature(v) => v.write_xdr(w),
             Self::MemoType(v) => v.write_xdr(w),
             Self::Memo(v) => v.write_xdr(w),
             Self::TimeBounds(v) => v.write_xdr(w),
@@ -22883,6 +23697,11 @@ impl WriteXdr for Type {
             Self::TransactionSignatureType(v) => v.write_xdr(w),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::Ed25519KeyedSignature(v) => v.write_xdr(w),
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::MlDsa65Signature(v) => v.write_xdr(w),
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::TransactionSignature(v) => v.write_xdr(w),
             #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -22960,6 +23779,10 @@ impl WriteXdr for Type {
             Self::ExtendFootprintTtlResult(v) => v.write_xdr(w),
             Self::RestoreFootprintResultCode(v) => v.write_xdr(w),
             Self::RestoreFootprintResult(v) => v.write_xdr(w),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyResultCode(v) => v.write_xdr(w),
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::RegisterMlDsaKeyResult(v) => v.write_xdr(w),
             Self::OperationResultCode(v) => v.write_xdr(w),
             Self::OperationResult(v) => v.write_xdr(w),
             Self::OperationResultTr(v) => v.write_xdr(w),

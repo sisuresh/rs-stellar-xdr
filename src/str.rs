@@ -233,9 +233,23 @@ impl core::str::FromStr for SignerKeyEd25519SignedPayload {
     }
 }
 
+// Placeholder `R…` strkey for ML-DSA-65 signer keys (experiment only; not in
+// SEP-23 or stellar-strkey).
+#[cfg(feature = "cap_0092_ml_dsa_signatures")]
+const ML_DSA_65_STRKEY_VERSION: u8 = 17 << 3;
+
 impl core::str::FromStr for SignerKey {
     type Err = Error;
     fn from_str(s: &str) -> core::result::Result<Self, Self::Err> {
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        if s.starts_with('R') {
+            let (ver, payload) = stellar_strkey::convert::decode::<32, 35>(s.as_bytes())?;
+            if ver != ML_DSA_65_STRKEY_VERSION {
+                return Err(Error::Invalid);
+            }
+            let h: [u8; 32] = payload.as_slice().try_into().map_err(|_| Error::Invalid)?;
+            return Ok(SignerKey::MlDsa65(Hash(h)));
+        }
         let strkey = stellar_strkey::Strkey::from_str(s)?;
         match strkey {
             stellar_strkey::Strkey::PublicKeyEd25519(stellar_strkey::ed25519::PublicKey(k)) => {
@@ -286,6 +300,11 @@ impl core::fmt::Display for SignerKey {
                 f.write_str(&s)?;
             }
             SignerKey::Ed25519SignedPayload(p) => p.fmt(f)?,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            SignerKey::MlDsa65(Hash(h)) => {
+                let s = stellar_strkey::convert::encode::<32, 35, 56>(ML_DSA_65_STRKEY_VERSION, h);
+                f.write_str(&s)?;
+            }
         }
         Ok(())
     }

@@ -30,6 +30,10 @@ use super::*;
 ///         ConfigSettingEntry configSetting;
 ///     case TTL:
 ///         TTLEntry ttl;
+/// #ifdef CAP_0092_ML_DSA_SIGNATURES
+///     case ML_DSA_KEY:
+///         MlDsaKeyEntry mlDsaKey;
+/// #endif
 ///     }
 ///     data;
 ///

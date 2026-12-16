@@ -22,6 +22,11 @@ use super::*;
 ///         /* Payload to be raw signed by ed25519. */
 ///         opaque payload<64>;
 ///     } ed25519SignedPayload;
+/// #ifdef CAP_0092_ML_DSA_SIGNATURES
+/// case SIGNER_KEY_TYPE_ML_DSA_65:
+///     /* SHA-256 hash of the 1,952-byte ML-DSA-65 public key */
+///     Hash mlDsa65;
+/// #endif
 /// };
 /// ```
 ///
@@ -39,6 +44,8 @@ pub enum SignerKey {
     PreAuthTx(Uint256),
     HashX(Uint256),
     Ed25519SignedPayload(SignerKeyEd25519SignedPayload),
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    MlDsa65(Hash),
 }
 
 #[cfg(feature = "alloc")]
@@ -54,6 +61,8 @@ impl SignerKey {
         SignerKeyType::PreAuthTx,
         SignerKeyType::HashX,
         SignerKeyType::Ed25519SignedPayload,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        SignerKeyType::MlDsa65,
     ];
     pub const VARIANTS: [SignerKeyType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
@@ -64,7 +73,14 @@ impl SignerKey {
         }
         arr
     };
-    const _VARIANTS_STR: &[&str] = &["Ed25519", "PreAuthTx", "HashX", "Ed25519SignedPayload"];
+    const _VARIANTS_STR: &[&str] = &[
+        "Ed25519",
+        "PreAuthTx",
+        "HashX",
+        "Ed25519SignedPayload",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "MlDsa65",
+    ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
         let mut i = 1;
@@ -82,6 +98,8 @@ impl SignerKey {
             Self::PreAuthTx(_) => "PreAuthTx",
             Self::HashX(_) => "HashX",
             Self::Ed25519SignedPayload(_) => "Ed25519SignedPayload",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsa65(_) => "MlDsa65",
         }
     }
 
@@ -93,6 +111,8 @@ impl SignerKey {
             Self::PreAuthTx(_) => SignerKeyType::PreAuthTx,
             Self::HashX(_) => SignerKeyType::HashX,
             Self::Ed25519SignedPayload(_) => SignerKeyType::Ed25519SignedPayload,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsa65(_) => SignerKeyType::MlDsa65,
         }
     }
 
@@ -137,6 +157,8 @@ impl ReadXdr for SignerKey {
                 SignerKeyType::Ed25519SignedPayload => {
                     Self::Ed25519SignedPayload(SignerKeyEd25519SignedPayload::read_xdr(r)?)
                 }
+                #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+                SignerKeyType::MlDsa65 => Self::MlDsa65(Hash::read_xdr(r)?),
                 #[allow(unreachable_patterns)]
                 _ => return Err(Error::Invalid),
             };
@@ -156,6 +178,8 @@ impl WriteXdr for SignerKey {
                 Self::PreAuthTx(v) => v.write_xdr(w)?,
                 Self::HashX(v) => v.write_xdr(w)?,
                 Self::Ed25519SignedPayload(v) => v.write_xdr(w)?,
+                #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+                Self::MlDsa65(v) => v.write_xdr(w)?,
             };
             Ok(())
         })

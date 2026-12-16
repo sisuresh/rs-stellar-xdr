@@ -67,6 +67,13 @@ use super::*;
 ///         // Hash of the LedgerKey that is associated with this TTLEntry
 ///         Hash keyHash;
 ///     } ttl;
+/// #ifdef CAP_0092_ML_DSA_SIGNATURES
+/// case ML_DSA_KEY:
+///     struct
+///     {
+///         Hash keyID;
+///     } mlDsaKey;
+/// #endif
 /// };
 /// ```
 ///
@@ -93,6 +100,8 @@ pub enum LedgerKey {
     ContractCode(LedgerKeyContractCode),
     ConfigSetting(LedgerKeyConfigSetting),
     Ttl(LedgerKeyTtl),
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    MlDsaKey(LedgerKeyMlDsaKey),
 }
 
 #[cfg(feature = "alloc")]
@@ -114,6 +123,8 @@ impl LedgerKey {
         LedgerEntryType::ContractCode,
         LedgerEntryType::ConfigSetting,
         LedgerEntryType::Ttl,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        LedgerEntryType::MlDsaKey,
     ];
     pub const VARIANTS: [LedgerEntryType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
@@ -135,6 +146,8 @@ impl LedgerKey {
         "ContractCode",
         "ConfigSetting",
         "Ttl",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "MlDsaKey",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
@@ -159,6 +172,8 @@ impl LedgerKey {
             Self::ContractCode(_) => "ContractCode",
             Self::ConfigSetting(_) => "ConfigSetting",
             Self::Ttl(_) => "Ttl",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKey(_) => "MlDsaKey",
         }
     }
 
@@ -176,6 +191,8 @@ impl LedgerKey {
             Self::ContractCode(_) => LedgerEntryType::ContractCode,
             Self::ConfigSetting(_) => LedgerEntryType::ConfigSetting,
             Self::Ttl(_) => LedgerEntryType::Ttl,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKey(_) => LedgerEntryType::MlDsaKey,
         }
     }
 
@@ -234,6 +251,8 @@ impl ReadXdr for LedgerKey {
                     Self::ConfigSetting(LedgerKeyConfigSetting::read_xdr(r)?)
                 }
                 LedgerEntryType::Ttl => Self::Ttl(LedgerKeyTtl::read_xdr(r)?),
+                #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+                LedgerEntryType::MlDsaKey => Self::MlDsaKey(LedgerKeyMlDsaKey::read_xdr(r)?),
                 #[allow(unreachable_patterns)]
                 _ => return Err(Error::Invalid),
             };
@@ -259,6 +278,8 @@ impl WriteXdr for LedgerKey {
                 Self::ContractCode(v) => v.write_xdr(w)?,
                 Self::ConfigSetting(v) => v.write_xdr(w)?,
                 Self::Ttl(v) => v.write_xdr(w)?,
+                #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+                Self::MlDsaKey(v) => v.write_xdr(w)?,
             };
             Ok(())
         })

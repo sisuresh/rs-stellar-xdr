@@ -17,6 +17,8 @@ pub enum LedgerEntryData {
     ContractCode(ContractCodeEntry),
     ConfigSetting(ConfigSettingEntry),
     Ttl(TtlEntry),
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    MlDsaKey(MlDsaKeyEntry),
 }
 
 impl LedgerEntryData {
@@ -34,6 +36,8 @@ impl LedgerEntryData {
             Self::ContractCode(_) => LedgerEntryType::ContractCode,
             Self::ConfigSetting(_) => LedgerEntryType::ConfigSetting,
             Self::Ttl(_) => LedgerEntryType::Ttl,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::MlDsaKey(_) => LedgerEntryType::MlDsaKey,
         }
     }
 }
@@ -111,6 +115,10 @@ impl ConstWriter<'_> {
             }
             LedgerEntryData::Ttl(value) => {
                 self.write_type_ttl_entry(value);
+            }
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            LedgerEntryData::MlDsaKey(value) => {
+                self.write_type_ml_dsa_key_entry(value);
             }
         }
     }

@@ -68,7 +68,7 @@ pub const XDR_FILES_SHA256: [(&str, &str); 13] = [
     ),
     (
         "xdr/Stellar-transaction.x",
-        "840ee5f5216c8e35ded4590e2976d246fa5f8b4e60670051b8373e7282c20278",
+        "b9e5e33c4306163b86bfbf13e155e44ab31e9428ba3b3d7380a619df66da4781",
     ),
     (
         "xdr/Stellar-types.x",
@@ -5049,6 +5049,12 @@ pub use contract_code_entry::*;
 mod ttl_entry;
 #[allow(unused_imports)]
 pub use ttl_entry::*;
+mod ml_dsa_key_entry_ext;
+#[allow(unused_imports)]
+pub use ml_dsa_key_entry_ext::*;
+mod ml_dsa_key_entry;
+#[allow(unused_imports)]
+pub use ml_dsa_key_entry::*;
 mod ledger_entry_extension_v1_ext;
 #[allow(unused_imports)]
 pub use ledger_entry_extension_v1_ext::*;
@@ -5094,6 +5100,9 @@ pub use ledger_key_config_setting::*;
 mod ledger_key_ttl;
 #[allow(unused_imports)]
 pub use ledger_key_ttl::*;
+mod ledger_key_ml_dsa_key;
+#[allow(unused_imports)]
+pub use ledger_key_ml_dsa_key::*;
 mod ledger_key;
 #[allow(unused_imports)]
 pub use ledger_key::*;
@@ -5610,12 +5619,18 @@ pub use extend_footprint_ttl_op::*;
 mod restore_footprint_op;
 #[allow(unused_imports)]
 pub use restore_footprint_op::*;
+mod register_ml_dsa_key_op;
+#[allow(unused_imports)]
+pub use register_ml_dsa_key_op::*;
 mod operation_body;
 #[allow(unused_imports)]
 pub use operation_body::*;
 mod operation;
 #[allow(unused_imports)]
 pub use operation::*;
+mod signature_scope;
+#[allow(unused_imports)]
+pub use signature_scope::*;
 mod hash_id_preimage_operation_id;
 #[allow(unused_imports)]
 pub use hash_id_preimage_operation_id::*;
@@ -5631,6 +5646,9 @@ pub use hash_id_preimage_soroban_authorization::*;
 mod hash_id_preimage_soroban_authorization_with_address;
 #[allow(unused_imports)]
 pub use hash_id_preimage_soroban_authorization_with_address::*;
+mod hash_id_preimage_scoped_tx_signature;
+#[allow(unused_imports)]
+pub use hash_id_preimage_scoped_tx_signature::*;
 mod hash_id_preimage;
 #[allow(unused_imports)]
 pub use hash_id_preimage::*;
@@ -5694,6 +5712,9 @@ pub use transaction_signature_type::*;
 mod ed25519_keyed_signature;
 #[allow(unused_imports)]
 pub use ed25519_keyed_signature::*;
+mod ml_dsa65_signature;
+#[allow(unused_imports)]
+pub use ml_dsa65_signature::*;
 mod transaction_signature;
 #[allow(unused_imports)]
 pub use transaction_signature::*;
@@ -5916,6 +5937,12 @@ pub use restore_footprint_result_code::*;
 mod restore_footprint_result;
 #[allow(unused_imports)]
 pub use restore_footprint_result::*;
+mod register_ml_dsa_key_result_code;
+#[allow(unused_imports)]
+pub use register_ml_dsa_key_result_code::*;
+mod register_ml_dsa_key_result;
+#[allow(unused_imports)]
+pub use register_ml_dsa_key_result::*;
 mod operation_result_code;
 #[allow(unused_imports)]
 pub use operation_result_code::*;

@@ -8,6 +8,10 @@ use super::*;
 /// {
 ///     TX_SIGNATURE_LEGACY = 0,
 ///     TX_SIGNATURE_ED25519 = 1
+/// #ifdef CAP_0092_ML_DSA_SIGNATURES
+///     ,
+///     TX_SIGNATURE_ML_DSA_65 = 2
+/// #endif
 /// };
 /// ```
 ///
@@ -29,6 +33,11 @@ pub enum TransactionSignatureType {
     Legacy = 0,
     #[cfg(feature = "cap_0091_keyed_signatures")]
     Ed25519 = 1,
+    #[cfg(all(
+        feature = "cap_0091_keyed_signatures",
+        feature = "cap_0092_ml_dsa_signatures"
+    ))]
+    MlDsa65 = 2,
 }
 
 #[cfg(feature = "cap_0091_keyed_signatures")]
@@ -38,6 +47,11 @@ impl TransactionSignatureType {
         TransactionSignatureType::Legacy,
         #[cfg(feature = "cap_0091_keyed_signatures")]
         TransactionSignatureType::Ed25519,
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        TransactionSignatureType::MlDsa65,
     ];
     pub const VARIANTS: [TransactionSignatureType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
@@ -53,6 +67,11 @@ impl TransactionSignatureType {
         "Legacy",
         #[cfg(feature = "cap_0091_keyed_signatures")]
         "Ed25519",
+        #[cfg(all(
+            feature = "cap_0091_keyed_signatures",
+            feature = "cap_0092_ml_dsa_signatures"
+        ))]
+        "MlDsa65",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
@@ -71,6 +90,11 @@ impl TransactionSignatureType {
             Self::Legacy => "Legacy",
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::Ed25519 => "Ed25519",
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            Self::MlDsa65 => "MlDsa65",
         }
     }
 
@@ -115,6 +139,11 @@ impl TryFrom<i32> for TransactionSignatureType {
             0 => TransactionSignatureType::Legacy,
             #[cfg(feature = "cap_0091_keyed_signatures")]
             1 => TransactionSignatureType::Ed25519,
+            #[cfg(all(
+                feature = "cap_0091_keyed_signatures",
+                feature = "cap_0092_ml_dsa_signatures"
+            ))]
+            2 => TransactionSignatureType::MlDsa65,
             #[allow(unreachable_patterns)]
             _ => return Err(Error::Invalid),
         };
