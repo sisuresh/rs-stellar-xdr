@@ -12,10 +12,7 @@ use super::*;
 ///     }
 /// ```
 ///
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 #[cfg_attr(feature = "alloc", derive(Default))]
 #[derive(Clone, Debug, Hash, PartialEq, Eq, PartialOrd, Ord)]
 #[cfg_attr(feature = "serde", cfg_eval::cfg_eval)]
@@ -33,10 +30,7 @@ pub struct HashIdPreimageScopedTxSignature {
     pub scope: SignatureScope,
 }
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 impl ReadXdr for HashIdPreimageScopedTxSignature {
     #[cfg(feature = "std")]
     fn read_xdr<R: Read>(r: &mut Limited<R>) -> Result<Self, Error> {
@@ -50,10 +44,7 @@ impl ReadXdr for HashIdPreimageScopedTxSignature {
     }
 }
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 impl WriteXdr for HashIdPreimageScopedTxSignature {
     #[cfg(feature = "std")]
     fn write_xdr<W: Write>(&self, w: &mut Limited<W>) -> Result<(), Error> {

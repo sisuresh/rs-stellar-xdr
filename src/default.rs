@@ -15,27 +15,8 @@ impl Default for super::Ed25519KeyedSignature {
     fn default() -> Self {
         Self {
             ed25519: super::Uint256::default(),
+            scope: super::SignatureScope::default(),
             signature: [0; 64],
-        }
-    }
-}
-
-#[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl Default for super::MlDsaKeyEntry {
-    fn default() -> Self {
-        Self {
-            key_id: super::Hash::default(),
-            public_key: [0; 1952],
-            ext: super::MlDsaKeyEntryExt::default(),
-        }
-    }
-}
-
-#[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl Default for super::RegisterMlDsaKeyOp {
-    fn default() -> Self {
-        Self {
-            public_key: [0; 1952],
         }
     }
 }

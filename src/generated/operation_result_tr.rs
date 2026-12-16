@@ -60,10 +60,6 @@ use super::*;
 ///         ExtendFootprintTTLResult extendFootprintTTLResult;
 ///     case RESTORE_FOOTPRINT:
 ///         RestoreFootprintResult restoreFootprintResult;
-/// #ifdef CAP_0092_ML_DSA_SIGNATURES
-///     case REGISTER_ML_DSA_KEY:
-///         RegisterMlDsaKeyResult registerMlDsaKeyResult;
-/// #endif
 ///     }
 /// ```
 ///
@@ -107,8 +103,6 @@ pub enum OperationResultTr {
     InvokeHostFunction(InvokeHostFunctionResult),
     ExtendFootprintTtl(ExtendFootprintTtlResult),
     RestoreFootprint(RestoreFootprintResult),
-    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-    RegisterMlDsaKey(RegisterMlDsaKeyResult),
 }
 
 #[cfg(feature = "alloc")]
@@ -147,8 +141,6 @@ impl OperationResultTr {
         OperationType::InvokeHostFunction,
         OperationType::ExtendFootprintTtl,
         OperationType::RestoreFootprint,
-        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-        OperationType::RegisterMlDsaKey,
     ];
     pub const VARIANTS: [OperationType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
@@ -187,8 +179,6 @@ impl OperationResultTr {
         "InvokeHostFunction",
         "ExtendFootprintTtl",
         "RestoreFootprint",
-        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-        "RegisterMlDsaKey",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
@@ -230,8 +220,6 @@ impl OperationResultTr {
             Self::InvokeHostFunction(_) => "InvokeHostFunction",
             Self::ExtendFootprintTtl(_) => "ExtendFootprintTtl",
             Self::RestoreFootprint(_) => "RestoreFootprint",
-            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            Self::RegisterMlDsaKey(_) => "RegisterMlDsaKey",
         }
     }
 
@@ -266,8 +254,6 @@ impl OperationResultTr {
             Self::InvokeHostFunction(_) => OperationType::InvokeHostFunction,
             Self::ExtendFootprintTtl(_) => OperationType::ExtendFootprintTtl,
             Self::RestoreFootprint(_) => OperationType::RestoreFootprint,
-            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            Self::RegisterMlDsaKey(_) => OperationType::RegisterMlDsaKey,
         }
     }
 
@@ -371,10 +357,6 @@ impl ReadXdr for OperationResultTr {
                 OperationType::RestoreFootprint => {
                     Self::RestoreFootprint(RestoreFootprintResult::read_xdr(r)?)
                 }
-                #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-                OperationType::RegisterMlDsaKey => {
-                    Self::RegisterMlDsaKey(RegisterMlDsaKeyResult::read_xdr(r)?)
-                }
                 #[allow(unreachable_patterns)]
                 _ => return Err(Error::Invalid),
             };
@@ -417,8 +399,6 @@ impl WriteXdr for OperationResultTr {
                 Self::InvokeHostFunction(v) => v.write_xdr(w)?,
                 Self::ExtendFootprintTtl(v) => v.write_xdr(w)?,
                 Self::RestoreFootprint(v) => v.write_xdr(w)?,
-                #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-                Self::RegisterMlDsaKey(v) => v.write_xdr(w)?,
             };
             Ok(())
         })

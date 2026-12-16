@@ -34,8 +34,6 @@ pub enum OperationResultTr {
     InvokeHostFunction(InvokeHostFunctionResult),
     ExtendFootprintTtl(ExtendFootprintTtlResult),
     RestoreFootprint(RestoreFootprintResult),
-    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-    RegisterMlDsaKey(RegisterMlDsaKeyResult),
 }
 
 impl OperationResultTr {
@@ -70,8 +68,6 @@ impl OperationResultTr {
             Self::InvokeHostFunction(_) => OperationType::InvokeHostFunction,
             Self::ExtendFootprintTtl(_) => OperationType::ExtendFootprintTtl,
             Self::RestoreFootprint(_) => OperationType::RestoreFootprint,
-            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            Self::RegisterMlDsaKey(_) => OperationType::RegisterMlDsaKey,
         }
     }
 }
@@ -200,10 +196,6 @@ impl ConstWriter<'_> {
             }
             OperationResultTr::RestoreFootprint(value) => {
                 self.write_type_restore_footprint_result(value);
-            }
-            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            OperationResultTr::RegisterMlDsaKey(value) => {
-                self.write_type_register_ml_dsa_key_result(value);
             }
         }
     }

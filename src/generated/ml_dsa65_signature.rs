@@ -6,7 +6,7 @@ use super::*;
 /// ```text
 /// struct MlDsa65Signature
 /// {
-///     Hash keyID; // SHA-256 of the signer's public key
+///     Hash keyID; // key ID of the signer's SignerPublicKey
 ///     SignatureScope scope;
 ///     opaque signature[3309];
 /// };

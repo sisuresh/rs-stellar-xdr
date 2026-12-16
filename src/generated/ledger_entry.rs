@@ -31,8 +31,8 @@ use super::*;
 ///     case TTL:
 ///         TTLEntry ttl;
 /// #ifdef CAP_0092_ML_DSA_SIGNATURES
-///     case ML_DSA_KEY:
-///         MlDsaKeyEntry mlDsaKey;
+///     case SIGNER_PUBLIC_KEY:
+///         SignerPublicKeyEntry signerPublicKey;
 /// #endif
 ///     }
 ///     data;

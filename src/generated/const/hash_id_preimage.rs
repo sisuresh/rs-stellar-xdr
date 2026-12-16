@@ -12,10 +12,7 @@ pub enum HashIdPreimage {
     ContractId(HashIdPreimageContractId),
     SorobanAuthorization(HashIdPreimageSorobanAuthorization),
     SorobanAuthorizationWithAddress(HashIdPreimageSorobanAuthorizationWithAddress),
-    #[cfg(all(
-        feature = "cap_0091_keyed_signatures",
-        feature = "cap_0092_ml_dsa_signatures"
-    ))]
+    #[cfg(feature = "cap_0091_keyed_signatures")]
     ScopedTxSignature(HashIdPreimageScopedTxSignature),
 }
 
@@ -31,10 +28,7 @@ impl HashIdPreimage {
             Self::SorobanAuthorizationWithAddress(_) => {
                 EnvelopeType::SorobanAuthorizationWithAddress
             }
-            #[cfg(all(
-                feature = "cap_0091_keyed_signatures",
-                feature = "cap_0092_ml_dsa_signatures"
-            ))]
+            #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::ScopedTxSignature(_) => EnvelopeType::ScopedTxSignature,
         }
     }
@@ -99,10 +93,7 @@ impl ConstWriter<'_> {
             HashIdPreimage::SorobanAuthorizationWithAddress(value) => {
                 self.write_type_hash_id_preimage_soroban_authorization_with_address(value);
             }
-            #[cfg(all(
-                feature = "cap_0091_keyed_signatures",
-                feature = "cap_0092_ml_dsa_signatures"
-            ))]
+            #[cfg(feature = "cap_0091_keyed_signatures")]
             HashIdPreimage::ScopedTxSignature(value) => {
                 self.write_type_hash_id_preimage_scoped_tx_signature(value);
             }

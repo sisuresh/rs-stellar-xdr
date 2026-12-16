@@ -28,7 +28,7 @@ impl LedgerEntryData {
             LedgerEntryData::ContractCode(e) => e.to_key().into(),
             LedgerEntryData::ConfigSetting(e) => e.to_key().into(),
             #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            LedgerEntryData::MlDsaKey(e) => e.to_key().into(),
+            LedgerEntryData::SignerPublicKey(e) => e.to_key().into(),
         }
     }
 }
@@ -129,10 +129,11 @@ impl ConfigSettingEntry {
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl super::MlDsaKeyEntry {
+impl super::SignerPublicKeyEntry {
     #[must_use]
-    pub fn to_key(&self) -> super::LedgerKeyMlDsaKey {
-        super::LedgerKeyMlDsaKey {
+    pub fn to_key(&self) -> super::LedgerKeySignerPublicKey {
+        super::LedgerKeySignerPublicKey {
+            account_id: self.account_id.clone(),
             key_id: self.key_id.clone(),
         }
     }
@@ -199,8 +200,8 @@ impl From<LedgerKeyConfigSetting> for LedgerKey {
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl From<super::LedgerKeyMlDsaKey> for LedgerKey {
-    fn from(key: super::LedgerKeyMlDsaKey) -> Self {
-        LedgerKey::MlDsaKey(key)
+impl From<super::LedgerKeySignerPublicKey> for LedgerKey {
+    fn from(key: super::LedgerKeySignerPublicKey) -> Self {
+        LedgerKey::SignerPublicKey(key)
     }
 }

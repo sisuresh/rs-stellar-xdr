@@ -2,7 +2,7 @@
 use super::*;
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl RegisterMlDsaKeyResult {
+impl SignerPublicKeyType {
     /// The exact XDR-encoded length of this value, in bytes.
     ///
     /// Evaluable in a const context, so a caller (such as a proc-macro) can
@@ -11,7 +11,7 @@ impl RegisterMlDsaKeyResult {
     pub const fn const_xdr_len(&self) -> usize {
         let mut empty: [u8; 0] = [];
         let mut w = ConstWriter::new(&mut empty);
-        w.write_type_register_ml_dsa_key_result(self);
+        w.write_type_signer_public_key_type(self);
         w.len()
     }
 
@@ -30,7 +30,7 @@ impl RegisterMlDsaKeyResult {
     pub const fn const_to_xdr<const N: usize>(&self) -> [u8; N] {
         let mut buf = [0u8; N];
         let mut w = ConstWriter::new(&mut buf);
-        w.write_type_register_ml_dsa_key_result(self);
+        w.write_type_signer_public_key_type(self);
         assert!(
             w.len() == N,
             "const_to_xdr: N does not equal the XDR-encoded length"
@@ -41,14 +41,8 @@ impl RegisterMlDsaKeyResult {
 
 impl ConstWriter<'_> {
     #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-    /// Serializes a [`RegisterMlDsaKeyResult`], mirroring `<RegisterMlDsaKeyResult as WriteXdr>::write_xdr`.
-    pub const fn write_type_register_ml_dsa_key_result(&mut self, v: &RegisterMlDsaKeyResult) {
-        let d = v.discriminant();
-        self.write_type_register_ml_dsa_key_result_code(&d);
-        #[allow(clippy::match_same_arms)]
-        match v {
-            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            RegisterMlDsaKeyResult::RegisterMlDsaKeySuccess => {}
-        }
+    /// Serializes a [`SignerPublicKeyType`], mirroring `<SignerPublicKeyType as WriteXdr>::write_xdr`.
+    pub const fn write_type_signer_public_key_type(&mut self, v: &SignerPublicKeyType) {
+        self.write_i32(*v as i32);
     }
 }

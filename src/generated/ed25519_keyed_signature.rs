@@ -7,6 +7,7 @@ use super::*;
 /// struct Ed25519KeyedSignature
 /// {
 ///     uint256 ed25519; // full public key of the signer
+///     SignatureScope scope;
 ///     opaque signature[64];
 /// };
 /// ```
@@ -24,6 +25,7 @@ use super::*;
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Ed25519KeyedSignature {
     pub ed25519: Uint256,
+    pub scope: SignatureScope,
     #[cfg_attr(all(feature = "serde", feature = "alloc"), serde_as(as = "ArrayOrHex"))]
     pub signature: [u8; 64],
 }
@@ -35,6 +37,7 @@ impl ReadXdr for Ed25519KeyedSignature {
         r.with_limited_depth(|r| {
             Ok(Self {
                 ed25519: Uint256::read_xdr(r)?,
+                scope: SignatureScope::read_xdr(r)?,
                 signature: <[u8; 64]>::read_xdr(r)?,
             })
         })
@@ -47,6 +50,7 @@ impl WriteXdr for Ed25519KeyedSignature {
     fn write_xdr<W: Write>(&self, w: &mut Limited<W>) -> Result<(), Error> {
         w.with_limited_depth(|w| {
             self.ed25519.write_xdr(w)?;
+            self.scope.write_xdr(w)?;
             self.signature.write_xdr(w)?;
             Ok(())
         })

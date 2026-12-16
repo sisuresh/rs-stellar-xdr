@@ -920,34 +920,52 @@ where
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-#[test]
-fn signer_key_to_string_with_ml_dsa_65() {
-    let s = SignerKey::MlDsa65(Hash([
+fn test_key_id() -> Hash {
+    Hash([
         0x3f, 0x0c, 0x34, 0xbf, 0x93, 0xad, 0x0d, 0x99, 0x71, 0xd0, 0x4c, 0xcc, 0x90, 0xf7, 0x05,
         0x51, 0x1c, 0x83, 0x8a, 0xad, 0x97, 0x34, 0xa4, 0xa2, 0xfb, 0x0d, 0x7a, 0x03, 0xfc, 0x7f,
         0xe8, 0x9a,
-    ]))
-    .to_string();
-    assert_eq!(
-        s,
-        "RA7QYNF7SOWQ3GLR2BGMZEHXAVIRZA4KVWLTJJFC7MGXUA74P7UJV5WU"
-    );
+    ])
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
 #[test]
-fn signer_key_from_str_with_ml_dsa_65() {
-    let v = SignerKey::from_str("RA7QYNF7SOWQ3GLR2BGMZEHXAVIRZA4KVWLTJJFC7MGXUA74P7UJV5WU");
+fn signer_key_public_key_hash_strkey() {
+    use crate::{SignerPublicKeyHash, SignerPublicKeyType};
+    let s = "RAAAAAAAH4GDJP4TVUGZS4OQJTGJB5YFKEOIHCVNS42KJIX3BV5AH7D75CNHEFA";
+    let v = SignerKey::PublicKeyHash(SignerPublicKeyHash {
+        type_: SignerPublicKeyType::SignerPublicKeyMlDsa65,
+        key_id: test_key_id(),
+    });
+    assert_eq!(v.to_string(), s);
+    assert_eq!(SignerKey::from_str(s), Ok(v));
+    for bad in [
+        "RAAAAAABH4GDJP4TVUGZS4OQJTGJB5YFKEOIHCVNS42KJIX3BV5AH7D75CNK5GI",
+        "RA7QYNF7SOWQ3GLR2BGMZEHXAVIRZA4KVWLTJJFC7MGXUA74P7UJV5WU",
+        "RAAAAAAAH4GDJP4TVUGZS4OQJTGJB5YFKEOIHCVNS42KJIX3BV5AH7D75CNHEFB",
+    ] {
+        assert_eq!(SignerKey::from_str(bad), Err(Error::Invalid));
+    }
+}
+
+#[cfg(feature = "cap_0092_ml_dsa_signatures")]
+#[test]
+fn signer_key_public_key_hex() {
+    use crate::SignerPublicKey;
+    let full = SignerKey::PublicKey(SignerPublicKey::SignerPublicKeyMlDsa65(
+        vec![0xab; 1952].try_into().unwrap(),
+    ));
+    let s = format!("00000000000007a0{}", "ab".repeat(1952));
+    assert_eq!(full.to_string(), s);
+    assert_eq!(SignerKey::from_str(&s), Ok(full));
+
+    let short = SignerKey::PublicKey(SignerPublicKey::SignerPublicKeyMlDsa65(
+        vec![1, 2, 3].try_into().unwrap(),
+    ));
+    assert_eq!(short.to_string(), "000000000000000301020300");
+    assert_eq!(SignerKey::from_str("000000000000000301020300"), Ok(short));
     assert_eq!(
-        v,
-        Ok(SignerKey::MlDsa65(Hash([
-            0x3f, 0x0c, 0x34, 0xbf, 0x93, 0xad, 0x0d, 0x99, 0x71, 0xd0, 0x4c, 0xcc, 0x90, 0xf7,
-            0x05, 0x51, 0x1c, 0x83, 0x8a, 0xad, 0x97, 0x34, 0xa4, 0xa2, 0xfb, 0x0d, 0x7a, 0x03,
-            0xfc, 0x7f, 0xe8, 0x9a,
-        ]),)),
-    );
-    assert_eq!(
-        SignerKey::from_str("RA7QYNF7SOWQ3GLR2BGMZEHXAVIRZA4KVWLTJJFC7MGXUA74P7UJV5WV"),
-        Err(Error::Invalid),
+        SignerKey::from_str("000000000000000301020301"),
+        Err(Error::Invalid)
     );
 }

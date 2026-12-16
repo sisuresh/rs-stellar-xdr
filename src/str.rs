@@ -233,22 +233,55 @@ impl core::str::FromStr for SignerKeyEd25519SignedPayload {
     }
 }
 
-// Placeholder `R…` strkey for ML-DSA-65 signer keys (experiment only; not in
-// SEP-23 or stellar-strkey).
+// Placeholder `R…` strkey for `SignerKey::PublicKeyHash` (experiment only; not
+// in SEP-23 or stellar-strkey). Payload: 4-byte big-endian SignerPublicKeyType
+// then the 32-byte keyID.
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-const ML_DSA_65_STRKEY_VERSION: u8 = 17 << 3;
+const SIGNER_PUBLIC_KEY_HASH_STRKEY_VERSION: u8 = 17 << 3;
+
+#[cfg(feature = "cap_0092_ml_dsa_signatures")]
+fn signer_public_key_from_hex(s: &str) -> Result<super::SignerPublicKey, Error> {
+    let b = hex::decode(s).map_err(|_| Error::InvalidHex)?;
+    if b.len() < 8 {
+        return Err(Error::Invalid);
+    }
+    let (head, rest) = b.split_at(8);
+    let type_ = super::SignerPublicKeyType::try_from(i32::from_be_bytes([
+        head[0], head[1], head[2], head[3],
+    ]))?;
+    let len = u32::from_be_bytes([head[4], head[5], head[6], head[7]]) as usize;
+    let pad = (4 - len % 4) % 4;
+    if rest.len() < len || rest.len() - len != pad || rest[len..].iter().any(|&x| x != 0) {
+        return Err(Error::Invalid);
+    }
+    match type_ {
+        super::SignerPublicKeyType::SignerPublicKeyMlDsa65 => Ok(
+            super::SignerPublicKey::SignerPublicKeyMlDsa65(super::BytesM::try_from(&rest[..len])?),
+        ),
+    }
+}
 
 impl core::str::FromStr for SignerKey {
     type Err = Error;
     fn from_str(s: &str) -> core::result::Result<Self, Self::Err> {
         #[cfg(feature = "cap_0092_ml_dsa_signatures")]
         if s.starts_with('R') {
-            let (ver, payload) = stellar_strkey::convert::decode::<32, 35>(s.as_bytes())?;
-            if ver != ML_DSA_65_STRKEY_VERSION {
+            let (ver, payload) = stellar_strkey::convert::decode::<36, 39>(s.as_bytes())?;
+            if ver != SIGNER_PUBLIC_KEY_HASH_STRKEY_VERSION || payload.len() != 36 {
                 return Err(Error::Invalid);
             }
-            let h: [u8; 32] = payload.as_slice().try_into().map_err(|_| Error::Invalid)?;
-            return Ok(SignerKey::MlDsa65(Hash(h)));
+            let (t, h) = payload.split_at(4);
+            let type_ =
+                super::SignerPublicKeyType::try_from(i32::from_be_bytes([t[0], t[1], t[2], t[3]]))?;
+            let key_id: [u8; 32] = h.try_into().map_err(|_| Error::Invalid)?;
+            return Ok(SignerKey::PublicKeyHash(super::SignerPublicKeyHash {
+                type_,
+                key_id: Hash(key_id),
+            }));
+        }
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        if s.starts_with(|c: char| c.is_ascii_digit()) {
+            return signer_public_key_from_hex(s).map(SignerKey::PublicKey);
         }
         let strkey = stellar_strkey::Strkey::from_str(s)?;
         match strkey {
@@ -278,6 +311,9 @@ impl core::str::FromStr for SignerKey {
 
 /// Formats the signer key as a strkey.
 ///
+/// A full signer public key (`SignerKey::PublicKey`) has no strkey and is
+/// formatted as the lowercase hex of its XDR-encoded `SignerPublicKey`.
+///
 /// A signed payload with an empty payload cannot be rendered as a strkey and is
 /// formatted as `<INVALID:G...:EMPTY_PAYLOAD>`. See the
 /// [XDR-JSON exceptions](crate::_xdrjson).
@@ -301,8 +337,32 @@ impl core::fmt::Display for SignerKey {
             }
             SignerKey::Ed25519SignedPayload(p) => p.fmt(f)?,
             #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            SignerKey::MlDsa65(Hash(h)) => {
-                let s = stellar_strkey::convert::encode::<32, 35, 56>(ML_DSA_65_STRKEY_VERSION, h);
+            SignerKey::PublicKey(super::SignerPublicKey::SignerPublicKeyMlDsa65(k)) => {
+                write!(
+                    f,
+                    "{:08x}{:08x}",
+                    i32::from(super::SignerPublicKeyType::SignerPublicKeyMlDsa65),
+                    k.len()
+                )?;
+                for b in k.iter() {
+                    write!(f, "{b:02x}")?;
+                }
+                for _ in 0..(4 - k.len() % 4) % 4 {
+                    f.write_str("00")?;
+                }
+            }
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            SignerKey::PublicKeyHash(super::SignerPublicKeyHash {
+                type_,
+                key_id: Hash(h),
+            }) => {
+                let mut payload = [0u8; 36];
+                payload[..4].copy_from_slice(&i32::from(*type_).to_be_bytes());
+                payload[4..].copy_from_slice(h);
+                let s = stellar_strkey::convert::encode::<36, 39, 63>(
+                    SIGNER_PUBLIC_KEY_HASH_STRKEY_VERSION,
+                    &payload,
+                );
                 f.write_str(&s)?;
             }
         }

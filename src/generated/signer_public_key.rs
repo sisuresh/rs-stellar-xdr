@@ -1,17 +1,18 @@
 #[allow(unused_imports, clippy::wildcard_imports)]
 use super::*;
 
-/// MlDsaKeyEntryExt is an XDR NestedUnion defined as:
+/// SignerPublicKey is an XDR Union defined as:
 ///
 /// ```text
-/// union switch (int v)
-///     {
-///     case 0:
-///         void;
-///     }
+/// union SignerPublicKey switch (SignerPublicKeyType type)
+/// {
+/// case SIGNER_PUBLIC_KEY_ML_DSA_65:
+///     /* FIPS 204 pkEncode, exactly 1,952 bytes (enforced by core) */
+///     opaque mlDsa65<1952>;
+/// };
 /// ```
 ///
-// union with discriminant i32
+// union with discriminant SignerPublicKeyType
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
 #[cfg_attr(feature = "serde", cfg_eval::cfg_eval)]
 #[derive(Clone, Debug, Hash, PartialEq, Eq, PartialOrd, Ord)]
@@ -24,27 +25,27 @@ use super::*;
 )]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[allow(clippy::large_enum_variant)]
-pub enum MlDsaKeyEntryExt {
+pub enum SignerPublicKey {
     #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-    V0,
+    SignerPublicKeyMlDsa65(BytesM<1952>),
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
 #[cfg(feature = "alloc")]
-impl Default for MlDsaKeyEntryExt {
+impl Default for SignerPublicKey {
     fn default() -> Self {
-        Self::V0
+        Self::SignerPublicKeyMlDsa65(BytesM::<1952>::default())
     }
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl MlDsaKeyEntryExt {
-    const _VARIANTS: &[i32] = &[
+impl SignerPublicKey {
+    const _VARIANTS: &[SignerPublicKeyType] = &[
         #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-        0,
+        SignerPublicKeyType::SignerPublicKeyMlDsa65,
     ];
-    pub const VARIANTS: [i32; Self::_VARIANTS.len()] = {
+    pub const VARIANTS: [SignerPublicKeyType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
         let mut i = 1;
         while i < Self::_VARIANTS.len() {
@@ -55,7 +56,7 @@ impl MlDsaKeyEntryExt {
     };
     const _VARIANTS_STR: &[&str] = &[
         #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-        "V0",
+        "SignerPublicKeyMlDsa65",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
@@ -71,27 +72,27 @@ impl MlDsaKeyEntryExt {
     pub const fn name(&self) -> &'static str {
         match self {
             #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            Self::V0 => "V0",
+            Self::SignerPublicKeyMlDsa65(_) => "SignerPublicKeyMlDsa65",
         }
     }
 
     #[must_use]
-    pub const fn discriminant(&self) -> i32 {
+    pub const fn discriminant(&self) -> SignerPublicKeyType {
         #[allow(clippy::match_same_arms)]
         match self {
             #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            Self::V0 => 0,
+            Self::SignerPublicKeyMlDsa65(_) => SignerPublicKeyType::SignerPublicKeyMlDsa65,
         }
     }
 
     #[must_use]
-    pub const fn variants() -> [i32; Self::_VARIANTS.len()] {
+    pub const fn variants() -> [SignerPublicKeyType; Self::_VARIANTS.len()] {
         Self::VARIANTS
     }
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl Name for MlDsaKeyEntryExt {
+impl Name for SignerPublicKey {
     #[must_use]
     fn name(&self) -> &'static str {
         Self::name(self)
@@ -99,33 +100,35 @@ impl Name for MlDsaKeyEntryExt {
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl Discriminant<i32> for MlDsaKeyEntryExt {
+impl Discriminant<SignerPublicKeyType> for SignerPublicKey {
     #[must_use]
-    fn discriminant(&self) -> i32 {
+    fn discriminant(&self) -> SignerPublicKeyType {
         Self::discriminant(self)
     }
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl Variants<i32> for MlDsaKeyEntryExt {
-    fn variants() -> slice::Iter<'static, i32> {
+impl Variants<SignerPublicKeyType> for SignerPublicKey {
+    fn variants() -> slice::Iter<'static, SignerPublicKeyType> {
         Self::VARIANTS.iter()
     }
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl Union<i32> for MlDsaKeyEntryExt {}
+impl Union<SignerPublicKeyType> for SignerPublicKey {}
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl ReadXdr for MlDsaKeyEntryExt {
+impl ReadXdr for SignerPublicKey {
     #[cfg(feature = "std")]
     fn read_xdr<R: Read>(r: &mut Limited<R>) -> Result<Self, Error> {
         r.with_limited_depth(|r| {
-            let dv: i32 = <i32 as ReadXdr>::read_xdr(r)?;
+            let dv: SignerPublicKeyType = <SignerPublicKeyType as ReadXdr>::read_xdr(r)?;
             #[allow(clippy::match_same_arms, clippy::match_wildcard_for_single_variants)]
             let v = match dv {
                 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-                0 => Self::V0,
+                SignerPublicKeyType::SignerPublicKeyMlDsa65 => {
+                    Self::SignerPublicKeyMlDsa65(BytesM::<1952>::read_xdr(r)?)
+                }
                 #[allow(unreachable_patterns)]
                 _ => return Err(Error::Invalid),
             };
@@ -135,7 +138,7 @@ impl ReadXdr for MlDsaKeyEntryExt {
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl WriteXdr for MlDsaKeyEntryExt {
+impl WriteXdr for SignerPublicKey {
     #[cfg(feature = "std")]
     fn write_xdr<W: Write>(&self, w: &mut Limited<W>) -> Result<(), Error> {
         w.with_limited_depth(|w| {
@@ -143,7 +146,7 @@ impl WriteXdr for MlDsaKeyEntryExt {
             #[allow(clippy::match_same_arms)]
             match self {
                 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-                Self::V0 => ().write_xdr(w)?,
+                Self::SignerPublicKeyMlDsa65(v) => v.write_xdr(w)?,
             };
             Ok(())
         })

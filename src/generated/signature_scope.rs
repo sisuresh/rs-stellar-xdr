@@ -7,10 +7,7 @@ use super::*;
 /// typedef opaque SignatureScope[16];
 /// ```
 ///
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 #[cfg_attr(feature = "serde", cfg_eval::cfg_eval)]
 #[cfg_attr(feature = "alloc", derive(Default))]
 #[derive(Clone, Hash, PartialEq, Eq, PartialOrd, Ord)]
@@ -21,10 +18,7 @@ use super::*;
 )]
 pub struct SignatureScope(pub [u8; 16]);
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 impl core::fmt::Debug for SignatureScope {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         let v = &self.0;
@@ -36,10 +30,7 @@ impl core::fmt::Debug for SignatureScope {
         Ok(())
     }
 }
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 impl core::fmt::Display for SignatureScope {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         let v = &self.0;
@@ -50,10 +41,7 @@ impl core::fmt::Display for SignatureScope {
     }
 }
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 #[cfg(feature = "alloc")]
 impl core::str::FromStr for SignatureScope {
     type Err = Error;
@@ -61,10 +49,7 @@ impl core::str::FromStr for SignatureScope {
         hex::decode(s).map_err(|_| Error::InvalidHex)?.try_into()
     }
 }
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 #[cfg(feature = "schemars")]
 impl schemars::JsonSchema for SignatureScope {
     fn schema_name() -> String {
@@ -98,10 +83,7 @@ impl schemars::JsonSchema for SignatureScope {
         }
     }
 }
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 impl From<SignatureScope> for [u8; 16] {
     #[must_use]
     fn from(x: SignatureScope) -> Self {
@@ -109,10 +91,7 @@ impl From<SignatureScope> for [u8; 16] {
     }
 }
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 impl From<[u8; 16]> for SignatureScope {
     #[must_use]
     fn from(x: [u8; 16]) -> Self {
@@ -120,10 +99,7 @@ impl From<[u8; 16]> for SignatureScope {
     }
 }
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 impl AsRef<[u8; 16]> for SignatureScope {
     #[must_use]
     fn as_ref(&self) -> &[u8; 16] {
@@ -131,10 +107,7 @@ impl AsRef<[u8; 16]> for SignatureScope {
     }
 }
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 impl ReadXdr for SignatureScope {
     #[cfg(feature = "std")]
     fn read_xdr<R: Read>(r: &mut Limited<R>) -> Result<Self, Error> {
@@ -146,10 +119,7 @@ impl ReadXdr for SignatureScope {
     }
 }
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 impl WriteXdr for SignatureScope {
     #[cfg(feature = "std")]
     fn write_xdr<W: Write>(&self, w: &mut Limited<W>) -> Result<(), Error> {
@@ -157,10 +127,7 @@ impl WriteXdr for SignatureScope {
     }
 }
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 impl SignatureScope {
     #[must_use]
     pub fn as_slice(&self) -> &[u8] {
@@ -168,10 +135,7 @@ impl SignatureScope {
     }
 }
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 #[cfg(feature = "alloc")]
 impl TryFrom<Vec<u8>> for SignatureScope {
     type Error = Error;
@@ -180,10 +144,7 @@ impl TryFrom<Vec<u8>> for SignatureScope {
     }
 }
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 #[cfg(feature = "alloc")]
 impl TryFrom<&Vec<u8>> for SignatureScope {
     type Error = Error;
@@ -192,10 +153,7 @@ impl TryFrom<&Vec<u8>> for SignatureScope {
     }
 }
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 impl TryFrom<&[u8]> for SignatureScope {
     type Error = Error;
     fn try_from(x: &[u8]) -> Result<Self, Error> {
@@ -203,10 +161,7 @@ impl TryFrom<&[u8]> for SignatureScope {
     }
 }
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 impl AsRef<[u8]> for SignatureScope {
     #[must_use]
     fn as_ref(&self) -> &[u8] {

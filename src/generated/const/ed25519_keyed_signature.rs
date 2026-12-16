@@ -44,6 +44,7 @@ impl ConstWriter<'_> {
     /// Serializes a [`Ed25519KeyedSignature`], mirroring `<Ed25519KeyedSignature as WriteXdr>::write_xdr`.
     pub const fn write_type_ed25519_keyed_signature(&mut self, v: &Ed25519KeyedSignature) {
         self.write_type_uint256(&v.ed25519);
+        self.write_type_signature_scope(&v.scope);
         self.write_fixed_opaque(&v.signature);
     }
 }

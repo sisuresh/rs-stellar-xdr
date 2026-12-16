@@ -27,8 +27,8 @@ use super::*;
 ///     case TTL:
 ///         TTLEntry ttl;
 /// #ifdef CAP_0092_ML_DSA_SIGNATURES
-///     case ML_DSA_KEY:
-///         MlDsaKeyEntry mlDsaKey;
+///     case SIGNER_PUBLIC_KEY:
+///         SignerPublicKeyEntry signerPublicKey;
 /// #endif
 ///     }
 /// ```
@@ -57,7 +57,7 @@ pub enum LedgerEntryData {
     ConfigSetting(ConfigSettingEntry),
     Ttl(TtlEntry),
     #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-    MlDsaKey(MlDsaKeyEntry),
+    SignerPublicKey(SignerPublicKeyEntry),
 }
 
 #[cfg(feature = "alloc")]
@@ -80,7 +80,7 @@ impl LedgerEntryData {
         LedgerEntryType::ConfigSetting,
         LedgerEntryType::Ttl,
         #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-        LedgerEntryType::MlDsaKey,
+        LedgerEntryType::SignerPublicKey,
     ];
     pub const VARIANTS: [LedgerEntryType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
@@ -103,7 +103,7 @@ impl LedgerEntryData {
         "ConfigSetting",
         "Ttl",
         #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-        "MlDsaKey",
+        "SignerPublicKey",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
@@ -129,7 +129,7 @@ impl LedgerEntryData {
             Self::ConfigSetting(_) => "ConfigSetting",
             Self::Ttl(_) => "Ttl",
             #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            Self::MlDsaKey(_) => "MlDsaKey",
+            Self::SignerPublicKey(_) => "SignerPublicKey",
         }
     }
 
@@ -148,7 +148,7 @@ impl LedgerEntryData {
             Self::ConfigSetting(_) => LedgerEntryType::ConfigSetting,
             Self::Ttl(_) => LedgerEntryType::Ttl,
             #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            Self::MlDsaKey(_) => LedgerEntryType::MlDsaKey,
+            Self::SignerPublicKey(_) => LedgerEntryType::SignerPublicKey,
         }
     }
 
@@ -208,7 +208,9 @@ impl ReadXdr for LedgerEntryData {
                 }
                 LedgerEntryType::Ttl => Self::Ttl(TtlEntry::read_xdr(r)?),
                 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-                LedgerEntryType::MlDsaKey => Self::MlDsaKey(MlDsaKeyEntry::read_xdr(r)?),
+                LedgerEntryType::SignerPublicKey => {
+                    Self::SignerPublicKey(SignerPublicKeyEntry::read_xdr(r)?)
+                }
                 #[allow(unreachable_patterns)]
                 _ => return Err(Error::Invalid),
             };
@@ -235,7 +237,7 @@ impl WriteXdr for LedgerEntryData {
                 Self::ConfigSetting(v) => v.write_xdr(w)?,
                 Self::Ttl(v) => v.write_xdr(w)?,
                 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-                Self::MlDsaKey(v) => v.write_xdr(w)?,
+                Self::SignerPublicKey(v) => v.write_xdr(w)?,
             };
             Ok(())
         })

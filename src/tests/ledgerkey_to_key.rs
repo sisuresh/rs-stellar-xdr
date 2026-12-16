@@ -344,23 +344,28 @@ fn test_config_setting_entry_to_key() {
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
 #[test]
-fn test_ml_dsa_key_entry_to_key() {
-    let entry = crate::MlDsaKeyEntry {
+fn test_signer_public_key_entry_to_key() {
+    let account_id = AccountId(PublicKey::PublicKeyTypeEd25519(Uint256([3u8; 32])));
+    let entry = crate::SignerPublicKeyEntry {
+        account_id: account_id.clone(),
         key_id: Hash([7u8; 32]),
-        public_key: [1u8; 1952],
-        ext: crate::MlDsaKeyEntryExt::V0,
+        public_key: crate::SignerPublicKey::SignerPublicKeyMlDsa65(
+            vec![1u8; 1952].try_into().unwrap(),
+        ),
+        ext: crate::SignerPublicKeyEntryExt::V0,
     };
     let key = entry.to_key();
     assert_eq!(
         key,
-        crate::LedgerKeyMlDsaKey {
+        crate::LedgerKeySignerPublicKey {
+            account_id,
             key_id: Hash([7u8; 32]),
         }
     );
     let ledger_entry = LedgerEntry {
-        data: LedgerEntryData::MlDsaKey(entry),
+        data: LedgerEntryData::SignerPublicKey(entry),
         ext: LedgerEntryExt::V0,
         last_modified_ledger_seq: 0,
     };
-    assert_eq!(ledger_entry.to_key(), LedgerKey::MlDsaKey(key));
+    assert_eq!(ledger_entry.to_key(), LedgerKey::SignerPublicKey(key));
 }

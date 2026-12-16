@@ -67,10 +67,6 @@ use super::*;
 ///         ExtendFootprintTTLOp extendFootprintTTLOp;
 ///     case RESTORE_FOOTPRINT:
 ///         RestoreFootprintOp restoreFootprintOp;
-/// #ifdef CAP_0092_ML_DSA_SIGNATURES
-///     case REGISTER_ML_DSA_KEY:
-///         RegisterMlDsaKeyOp registerMlDsaKeyOp;
-/// #endif
 ///     }
 ///     body;
 /// };

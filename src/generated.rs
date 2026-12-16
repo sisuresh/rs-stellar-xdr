@@ -68,7 +68,7 @@ pub const XDR_FILES_SHA256: [(&str, &str); 13] = [
     ),
     (
         "xdr/Stellar-transaction.x",
-        "b9e5e33c4306163b86bfbf13e155e44ab31e9428ba3b3d7380a619df66da4781",
+        "4097db0a9a93d84ba54523a23d7ede6cae60b37e02fd1d6a547f3077d5b1cfb1",
     ),
     (
         "xdr/Stellar-types.x",
@@ -5049,12 +5049,12 @@ pub use contract_code_entry::*;
 mod ttl_entry;
 #[allow(unused_imports)]
 pub use ttl_entry::*;
-mod ml_dsa_key_entry_ext;
+mod signer_public_key_entry_ext;
 #[allow(unused_imports)]
-pub use ml_dsa_key_entry_ext::*;
-mod ml_dsa_key_entry;
+pub use signer_public_key_entry_ext::*;
+mod signer_public_key_entry;
 #[allow(unused_imports)]
-pub use ml_dsa_key_entry::*;
+pub use signer_public_key_entry::*;
 mod ledger_entry_extension_v1_ext;
 #[allow(unused_imports)]
 pub use ledger_entry_extension_v1_ext::*;
@@ -5100,9 +5100,9 @@ pub use ledger_key_config_setting::*;
 mod ledger_key_ttl;
 #[allow(unused_imports)]
 pub use ledger_key_ttl::*;
-mod ledger_key_ml_dsa_key;
+mod ledger_key_signer_public_key;
 #[allow(unused_imports)]
-pub use ledger_key_ml_dsa_key::*;
+pub use ledger_key_signer_public_key::*;
 mod ledger_key;
 #[allow(unused_imports)]
 pub use ledger_key::*;
@@ -5619,9 +5619,6 @@ pub use extend_footprint_ttl_op::*;
 mod restore_footprint_op;
 #[allow(unused_imports)]
 pub use restore_footprint_op::*;
-mod register_ml_dsa_key_op;
-#[allow(unused_imports)]
-pub use register_ml_dsa_key_op::*;
 mod operation_body;
 #[allow(unused_imports)]
 pub use operation_body::*;
@@ -5937,12 +5934,6 @@ pub use restore_footprint_result_code::*;
 mod restore_footprint_result;
 #[allow(unused_imports)]
 pub use restore_footprint_result::*;
-mod register_ml_dsa_key_result_code;
-#[allow(unused_imports)]
-pub use register_ml_dsa_key_result_code::*;
-mod register_ml_dsa_key_result;
-#[allow(unused_imports)]
-pub use register_ml_dsa_key_result::*;
 mod operation_result_code;
 #[allow(unused_imports)]
 pub use operation_result_code::*;
@@ -6006,6 +5997,15 @@ pub use signer_key_type::*;
 mod public_key;
 #[allow(unused_imports)]
 pub use public_key::*;
+mod signer_public_key_type;
+#[allow(unused_imports)]
+pub use signer_public_key_type::*;
+mod signer_public_key;
+#[allow(unused_imports)]
+pub use signer_public_key::*;
+mod signer_public_key_hash;
+#[allow(unused_imports)]
+pub use signer_public_key_hash::*;
 mod signer_key_ed25519_signed_payload;
 #[allow(unused_imports)]
 pub use signer_key_ed25519_signed_payload::*;

@@ -143,6 +143,7 @@ fn test_transaction_v2_hashes_like_v1() -> Result<(), crate::Error> {
         tx,
         signatures: [TransactionSignature::Ed25519(Ed25519KeyedSignature {
             ed25519: Uint256([1; 32]),
+            scope: crate::SignatureScope([0xff; 16]),
             signature: [2; 64],
         })]
         .try_into()?,

@@ -2,7 +2,7 @@
 use super::*;
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl MlDsaKeyEntry {
+impl SignerPublicKeyEntryExt {
     /// The exact XDR-encoded length of this value, in bytes.
     ///
     /// Evaluable in a const context, so a caller (such as a proc-macro) can
@@ -11,7 +11,7 @@ impl MlDsaKeyEntry {
     pub const fn const_xdr_len(&self) -> usize {
         let mut empty: [u8; 0] = [];
         let mut w = ConstWriter::new(&mut empty);
-        w.write_type_ml_dsa_key_entry(self);
+        w.write_type_signer_public_key_entry_ext(self);
         w.len()
     }
 
@@ -30,7 +30,7 @@ impl MlDsaKeyEntry {
     pub const fn const_to_xdr<const N: usize>(&self) -> [u8; N] {
         let mut buf = [0u8; N];
         let mut w = ConstWriter::new(&mut buf);
-        w.write_type_ml_dsa_key_entry(self);
+        w.write_type_signer_public_key_entry_ext(self);
         assert!(
             w.len() == N,
             "const_to_xdr: N does not equal the XDR-encoded length"
@@ -41,10 +41,14 @@ impl MlDsaKeyEntry {
 
 impl ConstWriter<'_> {
     #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-    /// Serializes a [`MlDsaKeyEntry`], mirroring `<MlDsaKeyEntry as WriteXdr>::write_xdr`.
-    pub const fn write_type_ml_dsa_key_entry(&mut self, v: &MlDsaKeyEntry) {
-        self.write_type_hash(&v.key_id);
-        self.write_fixed_opaque(&v.public_key);
-        self.write_type_ml_dsa_key_entry_ext(&v.ext);
+    /// Serializes a [`SignerPublicKeyEntryExt`], mirroring `<SignerPublicKeyEntryExt as WriteXdr>::write_xdr`.
+    pub const fn write_type_signer_public_key_entry_ext(&mut self, v: &SignerPublicKeyEntryExt) {
+        let d = v.discriminant();
+        self.write_i32(d);
+        #[allow(clippy::match_same_arms)]
+        match v {
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            SignerPublicKeyEntryExt::V0 => {}
+        }
     }
 }

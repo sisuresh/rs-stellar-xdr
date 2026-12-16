@@ -12,7 +12,8 @@ use super::*;
 ///     SIGNER_KEY_TYPE_ED25519_SIGNED_PAYLOAD = KEY_TYPE_ED25519_SIGNED_PAYLOAD
 /// #ifdef CAP_0092_ML_DSA_SIGNATURES
 ///     ,
-///     SIGNER_KEY_TYPE_ML_DSA_65 = KEY_TYPE_ML_DSA_65
+///     SIGNER_KEY_TYPE_PUBLIC_KEY = KEY_TYPE_SIGNER_PUBLIC_KEY,
+///     SIGNER_KEY_TYPE_PUBLIC_KEY_HASH = KEY_TYPE_SIGNER_PUBLIC_KEY_HASH
 /// #endif
 /// };
 /// ```
@@ -35,7 +36,9 @@ pub enum SignerKeyType {
     HashX = 2,
     Ed25519SignedPayload = 3,
     #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-    MlDsa65 = 4,
+    PublicKey = 4,
+    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+    PublicKeyHash = 5,
 }
 
 impl SignerKeyType {
@@ -45,7 +48,9 @@ impl SignerKeyType {
         SignerKeyType::HashX,
         SignerKeyType::Ed25519SignedPayload,
         #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-        SignerKeyType::MlDsa65,
+        SignerKeyType::PublicKey,
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        SignerKeyType::PublicKeyHash,
     ];
     pub const VARIANTS: [SignerKeyType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
@@ -62,7 +67,9 @@ impl SignerKeyType {
         "HashX",
         "Ed25519SignedPayload",
         #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-        "MlDsa65",
+        "PublicKey",
+        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+        "PublicKeyHash",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
@@ -82,7 +89,9 @@ impl SignerKeyType {
             Self::HashX => "HashX",
             Self::Ed25519SignedPayload => "Ed25519SignedPayload",
             #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            Self::MlDsa65 => "MlDsa65",
+            Self::PublicKey => "PublicKey",
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            Self::PublicKeyHash => "PublicKeyHash",
         }
     }
 
@@ -123,7 +132,9 @@ impl TryFrom<i32> for SignerKeyType {
             2 => SignerKeyType::HashX,
             3 => SignerKeyType::Ed25519SignedPayload,
             #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            4 => SignerKeyType::MlDsa65,
+            4 => SignerKeyType::PublicKey,
+            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+            5 => SignerKeyType::PublicKeyHash,
             #[allow(unreachable_patterns)]
             _ => return Err(Error::Invalid),
         };

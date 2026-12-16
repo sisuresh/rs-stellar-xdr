@@ -2,7 +2,7 @@
 use super::*;
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl LedgerKeyMlDsaKey {
+impl SignerPublicKeyHash {
     /// The exact XDR-encoded length of this value, in bytes.
     ///
     /// Evaluable in a const context, so a caller (such as a proc-macro) can
@@ -11,7 +11,7 @@ impl LedgerKeyMlDsaKey {
     pub const fn const_xdr_len(&self) -> usize {
         let mut empty: [u8; 0] = [];
         let mut w = ConstWriter::new(&mut empty);
-        w.write_type_ledger_key_ml_dsa_key(self);
+        w.write_type_signer_public_key_hash(self);
         w.len()
     }
 
@@ -30,7 +30,7 @@ impl LedgerKeyMlDsaKey {
     pub const fn const_to_xdr<const N: usize>(&self) -> [u8; N] {
         let mut buf = [0u8; N];
         let mut w = ConstWriter::new(&mut buf);
-        w.write_type_ledger_key_ml_dsa_key(self);
+        w.write_type_signer_public_key_hash(self);
         assert!(
             w.len() == N,
             "const_to_xdr: N does not equal the XDR-encoded length"
@@ -41,8 +41,9 @@ impl LedgerKeyMlDsaKey {
 
 impl ConstWriter<'_> {
     #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-    /// Serializes a [`LedgerKeyMlDsaKey`], mirroring `<LedgerKeyMlDsaKey as WriteXdr>::write_xdr`.
-    pub const fn write_type_ledger_key_ml_dsa_key(&mut self, v: &LedgerKeyMlDsaKey) {
+    /// Serializes a [`SignerPublicKeyHash`], mirroring `<SignerPublicKeyHash as WriteXdr>::write_xdr`.
+    pub const fn write_type_signer_public_key_hash(&mut self, v: &SignerPublicKeyHash) {
+        self.write_type_signer_public_key_type(&v.type_);
         self.write_type_hash(&v.key_id);
     }
 }

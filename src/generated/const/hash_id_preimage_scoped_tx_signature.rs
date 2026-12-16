@@ -1,10 +1,7 @@
 #[allow(unused_imports, clippy::wildcard_imports)]
 use super::*;
 
-#[cfg(all(
-    feature = "cap_0091_keyed_signatures",
-    feature = "cap_0092_ml_dsa_signatures"
-))]
+#[cfg(feature = "cap_0091_keyed_signatures")]
 impl HashIdPreimageScopedTxSignature {
     /// The exact XDR-encoded length of this value, in bytes.
     ///
@@ -43,10 +40,7 @@ impl HashIdPreimageScopedTxSignature {
 }
 
 impl ConstWriter<'_> {
-    #[cfg(all(
-        feature = "cap_0091_keyed_signatures",
-        feature = "cap_0092_ml_dsa_signatures"
-    ))]
+    #[cfg(feature = "cap_0091_keyed_signatures")]
     /// Serializes a [`HashIdPreimageScopedTxSignature`], mirroring `<HashIdPreimageScopedTxSignature as WriteXdr>::write_xdr`.
     pub const fn write_type_hash_id_preimage_scoped_tx_signature(
         &mut self,

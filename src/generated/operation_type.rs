@@ -33,10 +33,6 @@ use super::*;
 ///     INVOKE_HOST_FUNCTION = 24,
 ///     EXTEND_FOOTPRINT_TTL = 25,
 ///     RESTORE_FOOTPRINT = 26
-/// #ifdef CAP_0092_ML_DSA_SIGNATURES
-///     ,
-///     REGISTER_ML_DSA_KEY = 27
-/// #endif
 /// };
 /// ```
 ///
@@ -80,8 +76,6 @@ pub enum OperationType {
     InvokeHostFunction = 24,
     ExtendFootprintTtl = 25,
     RestoreFootprint = 26,
-    #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-    RegisterMlDsaKey = 27,
 }
 
 impl OperationType {
@@ -113,8 +107,6 @@ impl OperationType {
         OperationType::InvokeHostFunction,
         OperationType::ExtendFootprintTtl,
         OperationType::RestoreFootprint,
-        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-        OperationType::RegisterMlDsaKey,
     ];
     pub const VARIANTS: [OperationType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
@@ -153,8 +145,6 @@ impl OperationType {
         "InvokeHostFunction",
         "ExtendFootprintTtl",
         "RestoreFootprint",
-        #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-        "RegisterMlDsaKey",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
@@ -196,8 +186,6 @@ impl OperationType {
             Self::InvokeHostFunction => "InvokeHostFunction",
             Self::ExtendFootprintTtl => "ExtendFootprintTtl",
             Self::RestoreFootprint => "RestoreFootprint",
-            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            Self::RegisterMlDsaKey => "RegisterMlDsaKey",
         }
     }
 
@@ -260,8 +248,6 @@ impl TryFrom<i32> for OperationType {
             24 => OperationType::InvokeHostFunction,
             25 => OperationType::ExtendFootprintTtl,
             26 => OperationType::RestoreFootprint,
-            #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            27 => OperationType::RegisterMlDsaKey,
             #[allow(unreachable_patterns)]
             _ => return Err(Error::Invalid),
         };

@@ -1,13 +1,14 @@
 #[allow(unused_imports, clippy::wildcard_imports)]
 use super::*;
 
-/// MlDsaKeyEntry is an XDR Struct defined as:
+/// SignerPublicKeyEntry is an XDR Struct defined as:
 ///
 /// ```text
-/// struct MlDsaKeyEntry
+/// struct SignerPublicKeyEntry
 /// {
-///     Hash keyID;             // SHA-256 of publicKey
-///     opaque publicKey[1952]; // FIPS 204 pkEncode, ML-DSA-65
+///     AccountID accountID;
+///     Hash keyID; // key ID of publicKey
+///     SignerPublicKey publicKey;
 ///     union switch (int v)
 ///     {
 ///     case 0:
@@ -18,6 +19,7 @@ use super::*;
 /// ```
 ///
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
+#[cfg_attr(feature = "alloc", derive(Default))]
 #[derive(Clone, Debug, Hash, PartialEq, Eq, PartialOrd, Ord)]
 #[cfg_attr(feature = "serde", cfg_eval::cfg_eval)]
 #[cfg_attr(feature = "arbitrary", derive(Arbitrary))]
@@ -28,32 +30,34 @@ use super::*;
     serde(rename_all = "snake_case")
 )]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
-pub struct MlDsaKeyEntry {
+pub struct SignerPublicKeyEntry {
+    pub account_id: AccountId,
     pub key_id: Hash,
-    #[cfg_attr(all(feature = "serde", feature = "alloc"), serde_as(as = "ArrayOrHex"))]
-    pub public_key: [u8; 1952],
-    pub ext: MlDsaKeyEntryExt,
+    pub public_key: SignerPublicKey,
+    pub ext: SignerPublicKeyEntryExt,
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl ReadXdr for MlDsaKeyEntry {
+impl ReadXdr for SignerPublicKeyEntry {
     #[cfg(feature = "std")]
     fn read_xdr<R: Read>(r: &mut Limited<R>) -> Result<Self, Error> {
         r.with_limited_depth(|r| {
             Ok(Self {
+                account_id: AccountId::read_xdr(r)?,
                 key_id: Hash::read_xdr(r)?,
-                public_key: <[u8; 1952]>::read_xdr(r)?,
-                ext: MlDsaKeyEntryExt::read_xdr(r)?,
+                public_key: SignerPublicKey::read_xdr(r)?,
+                ext: SignerPublicKeyEntryExt::read_xdr(r)?,
             })
         })
     }
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl WriteXdr for MlDsaKeyEntry {
+impl WriteXdr for SignerPublicKeyEntry {
     #[cfg(feature = "std")]
     fn write_xdr<W: Write>(&self, w: &mut Limited<W>) -> Result<(), Error> {
         w.with_limited_depth(|w| {
+            self.account_id.write_xdr(w)?;
             self.key_id.write_xdr(w)?;
             self.public_key.write_xdr(w)?;
             self.ext.write_xdr(w)?;

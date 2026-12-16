@@ -1,13 +1,12 @@
 #[allow(unused_imports, clippy::wildcard_imports)]
 use super::*;
 
-/// RegisterMlDsaKeyResultCode is an XDR Enum defined as:
+/// SignerPublicKeyType is an XDR Enum defined as:
 ///
 /// ```text
-/// enum RegisterMlDsaKeyResultCode
+/// enum SignerPublicKeyType
 /// {
-///     // codes considered as "success" for the operation
-///     REGISTER_ML_DSA_KEY_SUCCESS = 0
+///     SIGNER_PUBLIC_KEY_ML_DSA_65 = 0
 /// };
 /// ```
 ///
@@ -23,19 +22,19 @@ use super::*;
 )]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[repr(i32)]
-pub enum RegisterMlDsaKeyResultCode {
+pub enum SignerPublicKeyType {
     #[cfg(feature = "cap_0092_ml_dsa_signatures")]
     #[cfg_attr(feature = "alloc", default)]
-    RegisterMlDsaKeySuccess = 0,
+    SignerPublicKeyMlDsa65 = 0,
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl RegisterMlDsaKeyResultCode {
-    const _VARIANTS: &[RegisterMlDsaKeyResultCode] = &[
+impl SignerPublicKeyType {
+    const _VARIANTS: &[SignerPublicKeyType] = &[
         #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-        RegisterMlDsaKeyResultCode::RegisterMlDsaKeySuccess,
+        SignerPublicKeyType::SignerPublicKeyMlDsa65,
     ];
-    pub const VARIANTS: [RegisterMlDsaKeyResultCode; Self::_VARIANTS.len()] = {
+    pub const VARIANTS: [SignerPublicKeyType; Self::_VARIANTS.len()] = {
         let mut arr = [Self::_VARIANTS[0]; Self::_VARIANTS.len()];
         let mut i = 1;
         while i < Self::_VARIANTS.len() {
@@ -46,7 +45,7 @@ impl RegisterMlDsaKeyResultCode {
     };
     const _VARIANTS_STR: &[&str] = &[
         #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-        "RegisterMlDsaKeySuccess",
+        "SignerPublicKeyMlDsa65",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
         let mut arr = [Self::_VARIANTS_STR[0]; Self::_VARIANTS_STR.len()];
@@ -62,18 +61,18 @@ impl RegisterMlDsaKeyResultCode {
     pub const fn name(&self) -> &'static str {
         match self {
             #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            Self::RegisterMlDsaKeySuccess => "RegisterMlDsaKeySuccess",
+            Self::SignerPublicKeyMlDsa65 => "SignerPublicKeyMlDsa65",
         }
     }
 
     #[must_use]
-    pub const fn variants() -> [RegisterMlDsaKeyResultCode; Self::_VARIANTS.len()] {
+    pub const fn variants() -> [SignerPublicKeyType; Self::_VARIANTS.len()] {
         Self::VARIANTS
     }
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl Name for RegisterMlDsaKeyResultCode {
+impl Name for SignerPublicKeyType {
     #[must_use]
     fn name(&self) -> &'static str {
         Self::name(self)
@@ -81,30 +80,30 @@ impl Name for RegisterMlDsaKeyResultCode {
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl Variants<RegisterMlDsaKeyResultCode> for RegisterMlDsaKeyResultCode {
-    fn variants() -> slice::Iter<'static, RegisterMlDsaKeyResultCode> {
+impl Variants<SignerPublicKeyType> for SignerPublicKeyType {
+    fn variants() -> slice::Iter<'static, SignerPublicKeyType> {
         Self::VARIANTS.iter()
     }
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl Enum for RegisterMlDsaKeyResultCode {}
+impl Enum for SignerPublicKeyType {}
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl fmt::Display for RegisterMlDsaKeyResultCode {
+impl fmt::Display for SignerPublicKeyType {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(self.name())
     }
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl TryFrom<i32> for RegisterMlDsaKeyResultCode {
+impl TryFrom<i32> for SignerPublicKeyType {
     type Error = Error;
 
     fn try_from(i: i32) -> Result<Self, Error> {
         let e = match i {
             #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            0 => RegisterMlDsaKeyResultCode::RegisterMlDsaKeySuccess,
+            0 => SignerPublicKeyType::SignerPublicKeyMlDsa65,
             #[allow(unreachable_patterns)]
             _ => return Err(Error::Invalid),
         };
@@ -113,15 +112,15 @@ impl TryFrom<i32> for RegisterMlDsaKeyResultCode {
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl From<RegisterMlDsaKeyResultCode> for i32 {
+impl From<SignerPublicKeyType> for i32 {
     #[must_use]
-    fn from(e: RegisterMlDsaKeyResultCode) -> Self {
+    fn from(e: SignerPublicKeyType) -> Self {
         e as Self
     }
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl ReadXdr for RegisterMlDsaKeyResultCode {
+impl ReadXdr for SignerPublicKeyType {
     #[cfg(feature = "std")]
     fn read_xdr<R: Read>(r: &mut Limited<R>) -> Result<Self, Error> {
         r.with_limited_depth(|r| {
@@ -133,7 +132,7 @@ impl ReadXdr for RegisterMlDsaKeyResultCode {
 }
 
 #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-impl WriteXdr for RegisterMlDsaKeyResultCode {
+impl WriteXdr for SignerPublicKeyType {
     #[cfg(feature = "std")]
     fn write_xdr<W: Write>(&self, w: &mut Limited<W>) -> Result<(), Error> {
         w.with_limited_depth(|w| {

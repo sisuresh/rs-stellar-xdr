@@ -20,11 +20,8 @@ use super::*;
 /// #ifdef CAP_0091_KEYED_SIGNATURES
 ///     ,
 ///     ENVELOPE_TYPE_TX_V2 = 11,
-///     ENVELOPE_TYPE_TX_FEE_BUMP_V2 = 12
-/// #ifdef CAP_0092_ML_DSA_SIGNATURES
-///     ,
+///     ENVELOPE_TYPE_TX_FEE_BUMP_V2 = 12,
 ///     ENVELOPE_TYPE_SCOPED_TX_SIGNATURE = 13
-/// #endif
 /// #endif
 /// };
 /// ```
@@ -57,10 +54,7 @@ pub enum EnvelopeType {
     TxV2 = 11,
     #[cfg(feature = "cap_0091_keyed_signatures")]
     TxFeeBumpV2 = 12,
-    #[cfg(all(
-        feature = "cap_0091_keyed_signatures",
-        feature = "cap_0092_ml_dsa_signatures"
-    ))]
+    #[cfg(feature = "cap_0091_keyed_signatures")]
     ScopedTxSignature = 13,
 }
 
@@ -81,10 +75,7 @@ impl EnvelopeType {
         EnvelopeType::TxV2,
         #[cfg(feature = "cap_0091_keyed_signatures")]
         EnvelopeType::TxFeeBumpV2,
-        #[cfg(all(
-            feature = "cap_0091_keyed_signatures",
-            feature = "cap_0092_ml_dsa_signatures"
-        ))]
+        #[cfg(feature = "cap_0091_keyed_signatures")]
         EnvelopeType::ScopedTxSignature,
     ];
     pub const VARIANTS: [EnvelopeType; Self::_VARIANTS.len()] = {
@@ -112,10 +103,7 @@ impl EnvelopeType {
         "TxV2",
         #[cfg(feature = "cap_0091_keyed_signatures")]
         "TxFeeBumpV2",
-        #[cfg(all(
-            feature = "cap_0091_keyed_signatures",
-            feature = "cap_0092_ml_dsa_signatures"
-        ))]
+        #[cfg(feature = "cap_0091_keyed_signatures")]
         "ScopedTxSignature",
     ];
     pub const VARIANTS_STR: [&'static str; Self::_VARIANTS_STR.len()] = {
@@ -146,10 +134,7 @@ impl EnvelopeType {
             Self::TxV2 => "TxV2",
             #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::TxFeeBumpV2 => "TxFeeBumpV2",
-            #[cfg(all(
-                feature = "cap_0091_keyed_signatures",
-                feature = "cap_0092_ml_dsa_signatures"
-            ))]
+            #[cfg(feature = "cap_0091_keyed_signatures")]
             Self::ScopedTxSignature => "ScopedTxSignature",
         }
     }
@@ -201,10 +186,7 @@ impl TryFrom<i32> for EnvelopeType {
             11 => EnvelopeType::TxV2,
             #[cfg(feature = "cap_0091_keyed_signatures")]
             12 => EnvelopeType::TxFeeBumpV2,
-            #[cfg(all(
-                feature = "cap_0091_keyed_signatures",
-                feature = "cap_0092_ml_dsa_signatures"
-            ))]
+            #[cfg(feature = "cap_0091_keyed_signatures")]
             13 => EnvelopeType::ScopedTxSignature,
             #[allow(unreachable_patterns)]
             _ => return Err(Error::Invalid),

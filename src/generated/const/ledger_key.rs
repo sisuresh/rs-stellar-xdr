@@ -18,7 +18,7 @@ pub enum LedgerKey {
     ConfigSetting(LedgerKeyConfigSetting),
     Ttl(LedgerKeyTtl),
     #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-    MlDsaKey(LedgerKeyMlDsaKey),
+    SignerPublicKey(LedgerKeySignerPublicKey),
 }
 
 impl LedgerKey {
@@ -37,7 +37,7 @@ impl LedgerKey {
             Self::ConfigSetting(_) => LedgerEntryType::ConfigSetting,
             Self::Ttl(_) => LedgerEntryType::Ttl,
             #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            Self::MlDsaKey(_) => LedgerEntryType::MlDsaKey,
+            Self::SignerPublicKey(_) => LedgerEntryType::SignerPublicKey,
         }
     }
 }
@@ -117,8 +117,8 @@ impl ConstWriter<'_> {
                 self.write_type_ledger_key_ttl(value);
             }
             #[cfg(feature = "cap_0092_ml_dsa_signatures")]
-            LedgerKey::MlDsaKey(value) => {
-                self.write_type_ledger_key_ml_dsa_key(value);
+            LedgerKey::SignerPublicKey(value) => {
+                self.write_type_ledger_key_signer_public_key(value);
             }
         }
     }
